@@ -1,1327 +1,1156 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doctor Paul - English Classes | Professor Paulo</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        navy: {
-                            800: '#1E3A5F',
-                            900: '#142842',
-                            950: '#0D1B2E',
-                        },
-                        amberwarm: {
-                            500: '#D97706',
-                            600: '#B45309',
-                            100: '#FEF3C7',
-                        },
-                        terracotta: {
-                            500: '#E07A5F',
-                            600: '#C86247',
-                        }
-                    }
-                }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Paul – English Classes | Professor Paulo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1e3a5f',
+              900: '#0f233c',
+              950: '#091526',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
             }
+          }
         }
-    </script>
-    <style>
-        /* Estilos customizados suaves para transições e barra de rolagem */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F8FAFC;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94A3B8;
-        }
-        .fade-in {
-            animation: fadeIn 0.35s ease-out forwards;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    .tab-active {
+      background-color: #0f233c;
+      color: #ffffff;
+      border-color: #0f233c;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-700 font-sans antialiased selection:bg-amber-200 selection:text-navy-900">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-navy-900">
 
-    <!-- ==================== NAVEGAÇÃO PRINCIPAL ==================== -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo Doctor Paul -->
-                <a href="#" onclick="switchView('public')" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-2xl bg-navy-800 text-white flex items-center justify-center shadow-md group-hover:bg-navy-900 transition">
-                        <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="block font-serif font-bold text-xl text-navy-900 tracking-tight leading-none">Doctor Paul</span>
-                        <span class="block text-xs font-semibold uppercase tracking-widest text-amber-600 mt-1">English Classes</span>
-                    </div>
-                </a>
+  <!-- NAVEGAÇÃO PRINCIPAL -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Logo -->
+        <a href="#" onclick="switchView('public')" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center font-serif font-bold text-xl shadow-md group-hover:bg-navy-800 transition">
+            DP
+          </div>
+          <div>
+            <span class="block font-serif font-bold text-xl text-navy-900 leading-none">Doctor Paul</span>
+            <span class="block text-xs font-semibold tracking-widest uppercase text-amber-600 mt-1">English Classes</span>
+          </div>
+        </a>
 
-                <!-- Links Desktop (Área Aberta) -->
-                <nav id="public-nav-links" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
-                    <a href="#sobre" onclick="ensurePublicView()" class="hover:text-navy-800 transition">Sobre o Doctor</a>
-                    <a href="#metodologia" onclick="ensurePublicView()" class="hover:text-navy-800 transition">Metodologia & Planos</a>
-                    <a href="#nivelamento" onclick="ensurePublicView()" class="hover:text-navy-800 transition">Teste de Nivelamento</a>
-                    <a href="#amostra" onclick="ensurePublicView()" class="hover:text-navy-800 transition">Amostra Grátis</a>
-                    <a href="#contato" onclick="ensurePublicView()" class="hover:text-navy-800 transition">Contato</a>
-                </nav>
+        <!-- Links Área Aberta -->
+        <nav id="public-nav-links" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#sobre" class="hover:text-navy-900 transition">Sobre o Doctor</a>
+          <a href="#metodologia" class="hover:text-navy-900 transition">Metodologia & Planos</a>
+          <a href="#nivelamento" class="hover:text-navy-900 transition">Teste de Nivelamento</a>
+          <a href="#amostra" class="hover:text-navy-900 transition">Amostra Grátis</a>
+          <a href="#contato" class="hover:text-navy-900 transition">Contato</a>
+        </nav>
 
-                <!-- Botões de Ação / Alternância de Ambiente -->
-                <div class="flex items-center gap-3">
-                    <button id="btn-back-public" onclick="switchView('public')" class="hidden px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-800 bg-slate-100 hover:bg-slate-200 transition items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-                        <span>Voltar ao Site</span>
-                    </button>
+        <!-- Botão de Alternância Área do Aluno / Site -->
+        <div class="flex items-center gap-3">
+          <button id="btn-member-area" onclick="openMemberLogin()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>Área do Aluno</span>
+          </button>
 
-                    <button id="btn-student-portal" onclick="openMemberAccess()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-navy-800 hover:bg-navy-900 shadow-sm hover:shadow transition flex items-center gap-2">
-                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                        </svg>
-                        <span id="btn-portal-label">Área do Aluno</span>
-                    </button>
-
-                    <!-- Menu Mobile -->
-                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Abrir menu">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Dropdown Mobile -->
-            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-2">
-                <a href="#sobre" onclick="toggleMobileMenu(); ensurePublicView()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Sobre o Doctor</a>
-                <a href="#metodologia" onclick="toggleMobileMenu(); ensurePublicView()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Metodologia & Planos</a>
-                <a href="#nivelamento" onclick="toggleMobileMenu(); ensurePublicView()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Teste de Nivelamento</a>
-                <a href="#amostra" onclick="toggleMobileMenu(); ensurePublicView()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Amostra Grátis</a>
-                <a href="#contato" onclick="toggleMobileMenu(); ensurePublicView()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Contato</a>
-            </div>
+          <button id="btn-back-public" onclick="switchView('public')" class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            <span>Voltar ao Site</span>
+          </button>
         </div>
-    </header>
+      </div>
+    </div>
+  </header>
 
-    <!-- =========================================================================
-         1. ÁREA ABERTA (VITRINE E CAPTAÇÃO)
-    ========================================================================== -->
-    <main id="public-view" class="fade-in">
-        
-        <!-- HERO SECTION -->
-        <section class="relative overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white py-16 sm:py-24">
-            <div class="absolute inset-0 opacity-10 pointer-events-none">
-                <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-400 blur-3xl"></div>
-                <div class="absolute bottom-0 left-10 w-80 h-80 rounded-full bg-terracotta-500 blur-3xl"></div>
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: ÁREA ABERTA (VITRINE E CAPTAÇÃO)                              -->
+  <!-- ===================================================================== -->
+  <main id="public-view">
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-navy-950 text-white overflow-hidden">
+      <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fbbf24_1px,transparent_1px)] [background-size:24px_24px]"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-navy-700 text-gold-400 text-xs font-semibold tracking-wide uppercase">
+              <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+              Atibaia - SP & Online • 10+ anos transformando alunos
             </div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="grid lg:grid-cols-12 gap-12 items-center">
-                    <div class="lg:col-span-7 space-y-6">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-semibold tracking-wide">
-                            <span>📍 Atibaia - SP & Online</span>
-                            <span>•</span>
-                            <span>10+ anos transformando alunos</span>
-                        </div>
-
-                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-                            Inglês real, focado em <span class="text-amber-400">conversação</span> e nos seus objetivos.
-                        </h1>
-
-                        <p class="text-lg sm:text-xl text-slate-200 leading-relaxed max-w-2xl">
-                            Do primeiro <em>"Hey, Hi, Hello"</em> até entrevistas de emprego, viagens internacionais e negócios. Aulas personalizadas com o <strong>Professor Paulo</strong> para adolescentes, adultos e público 50+.
-                        </p>
-
-                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
-                            <a href="#contato" class="px-7 py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-navy-950 font-bold text-center shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
-                                <span>Agendar Aula Experimental</span>
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-                            </a>
-                            <a href="#nivelamento" class="px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-center transition">
-                                Fazer Teste de Nivelamento
-                            </a>
-                        </div>
-
-                        <div class="pt-4 flex flex-wrap items-center gap-6 text-sm text-slate-300">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                <span>Material de apoio exclusivo</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                <span>Portal com vídeos do Doctor</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card de Destaque Lateral -->
-                    <div class="lg:col-span-5">
-                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl">
-                            <div class="flex items-center gap-4 mb-6">
-                                <img src="https://placehold.co/120x120/1E3A5F/FBBF24?text=Dr.+Paul" alt="Professor Paulo - Doctor Paul" class="w-20 h-20 rounded-2xl object-cover border-2 border-amber-400 shadow-md" onerror="this.src='https://placehold.co/120x120/1E3A5F/FFFFFF?text=Paulo'">
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Seu Professor</span>
-                                    <h2 class="text-2xl font-serif font-bold text-white">Professor Paulo</h2>
-                                    <p class="text-sm text-slate-300">Docente ETEC Atibaia & Colégio Terra Brasil</p>
-                                </div>
-                            </div>
-
-                            <blockquote class="text-slate-200 italic text-sm sm:text-base border-l-2 border-amber-400 pl-4 mb-6">
-                                "Acredito que aprender inglês não precisa ser engessado. Cada aluno tem uma história e um objetivo — seja viajar tranquilo, conquistar uma vaga ou falar com confiança no trabalho."
-                            </blockquote>
-
-                            <div class="grid grid-cols-3 gap-3 text-center">
-                                <div class="bg-navy-950/60 rounded-2xl p-3">
-                                    <span class="block text-2xl font-bold text-amber-400">10+</span>
-                                    <span class="text-xs text-slate-300">Anos de Aula Particular</span>
-                                </div>
-                                <div class="bg-navy-950/60 rounded-2xl p-3">
-                                    <span class="block text-2xl font-bold text-amber-400">50+</span>
-                                    <span class="text-xs text-slate-300">Especialista Público Maduros</span>
-                                </div>
-                                <div class="bg-navy-950/60 rounded-2xl p-3">
-                                    <span class="block text-2xl font-bold text-amber-400">100%</span>
-                                    <span class="text-xs text-slate-300">Foco na Conversação</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+              Inglês real, focado em <span class="text-gold-400">conversação</span> e nos seus objetivos.
+            </h1>
+            <p class="text-lg text-slate-300 max-w-2xl leading-relaxed">
+              Do primeiro <em>"Hey, Hi, Hello"</em> até entrevistas de emprego, viagens internacionais e negócios. Aulas personalizadas com o <strong>Professor Paulo</strong> para adolescentes, adultos e público 50+.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-2">
+              <a href="#contato" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-base shadow-lg shadow-amber-500/20 transition">
+                Agendar Aula Experimental →
+              </a>
+              <a href="#nivelamento" class="px-6 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-navy-600 font-semibold text-base transition">
+                Fazer Teste de Nivelamento
+              </a>
             </div>
-        </section>
-
-        <!-- APRESENTAÇÃO E EXPERIÊNCIA (SOBRE O DOCTOR) -->
-        <section id="sobre" class="py-20 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-16">
-                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Trajetória & Experiência</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Quem é o Doctor Paul?</h2>
-                    <p class="text-slate-600 mt-4 text-lg">
-                        Uma combinação sólida entre o ensino acadêmico de excelência em Atibaia e uma década de mentoria personalizada para diferentes gerações.
-                    </p>
-                </div>
-
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Card 1: ETEC Atibaia -->
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-navy-800 text-amber-400 flex items-center justify-center mb-5">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-                        </div>
-                        <h3 class="font-bold text-lg text-navy-900 mb-2">ETEC Atibaia (Centro Paula Souza)</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Professor de Inglês para jovens de 15 a 18 anos. Durante <strong>2 anos</strong>, liderou um projeto extraclasse focado exclusivamente em <strong>conversação prática</strong> com os estudantes.
-                        </p>
-                    </div>
-
-                    <!-- Card 2: Colégio Terra Brasil -->
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-navy-800 text-amber-400 flex items-center justify-center mb-5">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                        </div>
-                        <h3 class="font-bold text-lg text-navy-900 mb-2">Colégio Terra Brasil</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Atuação no Ensino Fundamental II (6º ao 9º ano), construindo bases sólidas de compreensão, leitura e comunicação desde cedo de forma dinâmica e participativa.
-                        </p>
-                    </div>
-
-                    <!-- Card 3: 10 Anos Aulas Particulares -->
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center mb-5">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                        </div>
-                        <h3 class="font-bold text-lg text-navy-900 mb-2">Carreira, Business & Admissões</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Há <strong>10 anos</strong> preparando alunos particulares para entrevistas de emprego, inglês corporativo (Business) e processos de admissão em instituições educacionais.
-                        </p>
-                    </div>
-
-                    <!-- Card 4: Público 50+ -->
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-terracotta-500 text-white flex items-center justify-center mb-5">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        </div>
-                        <h3 class="font-bold text-lg text-navy-900 mb-2">Experiência Expressiva 50+</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Didática acolhedora e respeitosa para o público <strong>50+</strong> com foco em viagens internacionais, projetos pessoais e atualização profissional, sem pressa e com muita prática.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Faixa de Níveis -->
-                <div class="mt-12 bg-navy-900 rounded-3xl p-8 text-white flex flex-col lg:flex-row items-center justify-between gap-6">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Para Todos os Perfis</span>
-                        <h3 class="text-2xl font-serif font-bold mt-1">Do zero absoluto ("Hey, Hi, Hello") à fluência profissional</h3>
-                        <p class="text-slate-300 text-sm mt-2 max-w-2xl">
-                            Nunca estudou inglês ou já tentou várias vezes e travou na hora de falar? As aulas são adaptadas ao seu ponto de partida, priorizando sempre a comunicação real do dia a dia.
-                        </p>
-                    </div>
-                    <a href="#nivelamento" class="shrink-0 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-navy-950 font-bold text-sm transition">
-                        Descobrir Meu Nível Agora
-                    </a>
-                </div>
+            <div class="pt-4 flex flex-wrap items-center gap-6 text-sm text-slate-400">
+              <span class="flex items-center gap-2"><strong class="text-gold-400">✓</strong> Material de apoio exclusivo</span>
+              <span class="flex items-center gap-2"><strong class="text-gold-400">✓</strong> Portal com vídeos do Doctor</span>
             </div>
-        </section>
+          </div>
 
-        <!-- METODOLOGIA & MODALIDADES -->
-        <section id="metodologia" class="py-20 bg-slate-50 border-t border-slate-200/70">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-16">
-                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Como Funciona</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Metodologia & Modalidades de Aula</h2>
-                    <p class="text-slate-600 mt-4">
-                        Você fala inglês desde o primeiro encontro, apoiado por nossa plataforma exclusiva de revisão com vídeos, áudios e exercícios do Doctor Paul.
-                    </p>
+          <!-- Card Destaque Professor -->
+          <div class="lg:col-span-5">
+            <div class="bg-navy-900 border border-navy-700/80 rounded-2xl p-8 shadow-2xl relative">
+              <div class="flex items-center gap-4 mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-amber-600 text-navy-950 flex items-center justify-center font-serif font-bold text-2xl shadow-inner">
+                  Dr. Paul
                 </div>
-
-                <div class="grid md:grid-cols-3 gap-8">
-                    <!-- Plano 1: Individual -->
-                    <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
-                        <div>
-                            <div class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-4">100% Personalizado</div>
-                            <h3 class="text-2xl font-serif font-bold text-navy-900">Aulas Particulares Individuais</h3>
-                            <p class="text-slate-600 text-sm mt-3 leading-relaxed">
-                                Ritmo exclusivo e planejamento desenhado sob medida para o seu objetivo específico (viagem marcada, entrevista, negócios ou reforço).
-                            </p>
-                            <ul class="mt-6 space-y-3 text-sm text-slate-700">
-                                <li class="flex items-center gap-2.5">
-                                    <span class="text-emerald-600 font-bold">✓</span> Atenção integral do Professor Paulo
-                                </li>
-                                <li class="flex items-center gap-2.5">
-                                    <span class="text-emerald-600 font-bold">✓</span> Horários flexíveis (Presencial ou Online)
-                                </li>
-                                <li class="flex items-center gap-2.5">
-                                    <span class="text-emerald-600 font-bold">✓</span> Acesso completo à Área de Membros
-                                </li>
-                            </ul>
-                        </div>
-                        <a href="#contato" class="mt-8 block w-full py-3.5 rounded-2xl bg-navy-800 hover:bg-navy-900 text-white text-center font-semibold text-sm transition">
-                            Consultar Disponibilidade
-                        </a>
-                    </div>
-
-                    <!-- Plano 2: Pequenos Grupos -->
-                    <div class="bg-white rounded-3xl p-8 border-2 border-amber-500 shadow-lg relative flex flex-col justify-between">
-                        <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-amber-500 text-navy-950 text-xs font-bold shadow">
-                            Mais Procurado
-                        </div>
-                        <div>
-                            <div class="inline-block px-3 py-1 rounded-full bg-navy-800/10 text-navy-800 text-xs font-bold mb-4">Interação Dinâmica</div>
-                            <h3 class="text-2xl font-serif font-bold text-navy-900">Pequenos Grupos</h3>
-                            <p class="text-slate-600 text-sm mt-3 leading-relaxed">
-                                Turmas reduzidas niveladas por perfil e faixa etária (Adolescentes, Adultos ou Turmas 50+) para praticar conversação em conjunto com excelente custo-benefício.
-                            </p>
-                            <ul class="mt-6 space-y-3 text-sm text-slate-700">
-                                <li class="flex items-center gap-2.5">
-                                    <span class="text-emerald-600 font-bold">✓</span> Simulações reais de diálogo em grupo
-                                </li>
-                                <li class="flex items-center gap-2.5">
-                                    <span class="text-emerald-600 font-bold">✓</span> Turmas separadas por nível e objetivo
-                                </li>
-                                <li class="flex items-center gap-2.5">
-                                    <span class="text-emerald-600 font-bold">✓</span> Acesso completo à Área de Membros
-                                </li>
-                            </ul>
-                        </div>
-                        <a href="#contato" class="mt-8 block w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-navy-950 text-center font-bold text-sm transition">
-                            Entrar na Lista de Turmas
-                        </a>
-                    </div>
-
-                    <!-- Plano 3: Espaço Próprio -->
-                    <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
-                        <div>
-                            <div class="inline-block px-3 py-1 rounded-full bg-terracotta-500/15 text-terracotta-600 text-xs font-bold mb-4">Novidade em Atibaia</div>
-                            <h3 class="text-2xl font-serif font-bold text-navy-900">Espaço Próprio Doctor Paul</h3>
-                            <p class="text-slate-600 text-sm mt-3 leading-relaxed">
-                                Estamos preparando um ambiente exclusivo, confortável e acolhedor em Atibaia dedicado às nossas aulas presenciais e encontros de conversação.
-                            </p>
-                            <div class="mt-5 p-4 rounded-2xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900">
-                                <strong>📍 Endereço em breve:</strong> Local próprio em fase de preparação em Atibaia - SP (a ser divulgado oficialmente aos alunos e interessados).
-                            </div>
-                        </div>
-                        <a href="#contato" class="mt-8 block w-full py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-center font-semibold text-sm transition">
-                            Receber Aviso de Inauguração
-                        </a>
-                    </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Seu Professor</span>
+                  <h2 class="text-2xl font-bold text-white">Professor Paulo</h2>
+                  <p class="text-sm text-slate-300">Docente ETEC Atibaia & Colégio Terra Brasil</p>
                 </div>
+              </div>
+              <blockquote class="text-slate-300 italic border-l-2 border-gold-400 pl-4 mb-6 text-sm leading-relaxed">
+                "Acredito que aprender inglês não precisa ser engessado. Cada aluno tem uma história e um objetivo — seja viajar tranquilo, conquistar uma vaga ou falar com confiança no trabalho."
+              </blockquote>
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="bg-navy-950/70 rounded-xl p-3 border border-navy-800">
+                  <span class="block text-2xl font-bold text-gold-400">10+</span>
+                  <span class="text-xs text-slate-400">Anos de Aula Particular</span>
+                </div>
+                <div class="bg-navy-950/70 rounded-xl p-3 border border-navy-800">
+                  <span class="block text-2xl font-bold text-gold-400">50+</span>
+                  <span class="text-xs text-slate-400">Especialista Público Maduro</span>
+                </div>
+                <div class="bg-navy-950/70 rounded-xl p-3 border border-navy-800">
+                  <span class="block text-2xl font-bold text-gold-400">100%</span>
+                  <span class="text-xs text-slate-400">Foco na Conversação</span>
+                </div>
+              </div>
             </div>
-        </section>
-
-        <!-- TESTE DE NIVELAMENTO GRATUITO -->
-        <section id="nivelamento" class="py-20 bg-white border-t border-slate-200/70">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-10">
-                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Autoavaliação Rápida</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Teste de Nivelamento Gratuito</h2>
-                    <p class="text-slate-600 mt-3">
-                        Responda a 6 perguntas rápidas para ter uma estimativa do seu nível atual antes da nossa aula experimental.
-                    </p>
-                </div>
-
-                <div id="quiz-container" class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm">
-                    <!-- Barra de Progresso do Quiz -->
-                    <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
-                        <span id="quiz-step-label">Questão 1 de 6</span>
-                        <span id="quiz-percent-label">16%</span>
-                    </div>
-                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-8">
-                        <div id="quiz-progress-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 16.6%"></div>
-                    </div>
-
-                    <!-- Área da Pergunta -->
-                    <div id="quiz-question-box">
-                        <h3 id="quiz-question-text" class="text-xl font-bold text-navy-900 mb-6">Carregando pergunta...</h3>
-                        <div id="quiz-options" class="space-y-3"></div>
-                    </div>
-
-                    <!-- Resultado do Quiz (Oculto inicialmente) -->
-                    <div id="quiz-result-box" class="hidden text-center space-y-6 py-4">
-                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 text-2xl font-bold mx-auto">
-                            ★
-                        </div>
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Seu Resultado Estimado</span>
-                            <h3 id="result-level-title" class="font-serif text-3xl font-bold text-navy-900 mt-1">Nível Intermediário</h3>
-                            <p id="result-score-text" class="text-sm text-slate-500 mt-1">Você acertou X de 6 questões.</p>
-                        </div>
-                        <p id="result-recommendation" class="text-slate-700 max-w-xl mx-auto leading-relaxed bg-white p-5 rounded-2xl border border-slate-200"></p>
-                        <div class="flex flex-col sm:flex-row justify-center gap-4 pt-2">
-                            <a id="result-whatsapp-link" href="#contato" class="px-7 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-navy-950 font-bold text-sm transition">
-                                Agendar Aula Experimental com esse Resultado
-                            </a>
-                            <button onclick="resetQuiz()" class="px-6 py-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm transition">
-                                Refazer Teste
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- AMOSTRA GRÁTIS (VÍDEOS CURTOS DO DOCTOR) -->
-        <section id="amostra" class="py-20 bg-slate-50 border-t border-slate-200/70">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Conheça Minha Didática</span>
-                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Amostra Grátis: Dicas do Doctor</h2>
-                        <p class="text-slate-600 mt-2 max-w-2xl">
-                            Assista a duas pílulas rápidas de como descomplicamos o inglês no dia a dia. Na Área de Membros, os alunos têm acesso a dezenas de vídeos organizados por tema.
-                        </p>
-                    </div>
-                    <button onclick="openMemberAccess()" class="self-start md:self-auto px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-sm font-semibold transition">
-                        Ver Biblioteca Completa (Membros) →
-                    </button>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-8">
-                    <!-- Vídeo Amostra 1 -->
-                    <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm group">
-                        <div class="relative aspect-video bg-navy-900 flex items-center justify-center cursor-pointer" onclick="openSampleVideoModal(0)">
-                            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/40 to-transparent"></div>
-                            <div class="relative z-10 text-center px-6">
-                                <div class="w-16 h-16 rounded-full bg-amber-500 text-navy-950 flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:scale-110 transition">
-                                    <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                </div>
-                                <span class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-medium">Dica Rápida • 04:15</span>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <span class="text-xs font-bold text-amber-600 uppercase">Vocabulário & Conversação</span>
-                            <h3 class="text-xl font-bold text-navy-900 mt-1">Pare de traduzir ao pé da letra: Make vs. Do</h3>
-                            <p class="text-sm text-slate-600 mt-2">
-                                Entenda de uma vez por todas quando usar "make" e "do" em situações reais de trabalho, casa e viagens sem precisar decorar listas gigantes.
-                            </p>
-                            <button onclick="openSampleVideoModal(0)" class="mt-4 text-sm font-bold text-navy-800 hover:text-amber-600 flex items-center gap-1 transition">
-                                <span>Assistir aula demonstrativa</span>
-                                <span>→</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Vídeo Amostra 2 -->
-                    <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm group">
-                        <div class="relative aspect-video bg-navy-900 flex items-center justify-center cursor-pointer" onclick="openSampleVideoModal(1)">
-                            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/40 to-transparent"></div>
-                            <div class="relative z-10 text-center px-6">
-                                <div class="w-16 h-16 rounded-full bg-amber-500 text-navy-950 flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:scale-110 transition">
-                                    <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                </div>
-                                <span class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-medium">Viagens & Primeiros Passos • 05:30</span>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <span class="text-xs font-bold text-terracotta-600 uppercase">Iniciantes & Público 50+</span>
-                            <h3 class="text-xl font-bold text-navy-900 mt-1">Como destravar no primeiro "Hello" em viagens e reuniões</h3>
-                            <p class="text-sm text-slate-600 mt-2">
-                                Estruturas simples e elegantes para se apresentar, pedir informações no aeroporto ou iniciar uma reunião com segurança desde a primeira aula.
-                            </p>
-                            <button onclick="openSampleVideoModal(1)" class="mt-4 text-sm font-bold text-navy-800 hover:text-amber-600 flex items-center gap-1 transition">
-                                <span>Assistir aula demonstrativa</span>
-                                <span>→</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- AGENDAMENTO E CONTATO -->
-        <section id="contato" class="py-20 bg-white border-t border-slate-200/70">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-navy-900 rounded-3xl overflow-hidden shadow-xl grid lg:grid-cols-12">
-                    <!-- Lado Esquerdo: Info & WhatsApp Direto -->
-                    <div class="lg:col-span-5 p-8 sm:p-12 text-white flex flex-col justify-between bg-gradient-to-b from-navy-800 to-navy-950">
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Vamos Conversar</span>
-                            <h2 class="font-serif text-3xl font-bold mt-2">Agende sua Aula Experimental</h2>
-                            <p class="text-slate-300 text-sm mt-4 leading-relaxed">
-                                Conte-me qual é o seu objetivo com o inglês. Faremos um bate-papo leve para alinhar seu nível, horários e o melhor formato de acompanhamento.
-                            </p>
-
-                            <div class="mt-8 space-y-4 text-sm">
-                                <div class="flex items-start gap-3">
-                                    <span class="text-amber-400 text-lg">📍</span>
-                                    <div>
-                                        <strong class="block text-white">Atibaia - SP & Online</strong>
-                                        <span class="text-slate-400">Aulas presenciais (espaço próprio em breve) ou por videochamada.</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <span class="text-amber-400 text-lg">🎯</span>
-                                    <div>
-                                        <strong class="block text-white">Públicos Atendidos</strong>
-                                        <span class="text-slate-400">Adolescentes, Adultos, Profissionais e Público 50+.</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-10 pt-6 border-t border-white/10">
-                            <a href="https://wa.me/5511999999999?text=Ol%C3%A1%20Professor%20Paulo%20(Doctor%20Paul)!%20Visitei%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20aula%20experimental%20de%20ingl%C3%AAs." target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-center flex items-center justify-center gap-2.5 shadow-lg transition">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-                                <span>Chamar no WhatsApp Agora</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Lado Direito: Formulário de Contato -->
-                    <div class="lg:col-span-7 p-8 sm:p-12 bg-white">
-                        <h3 class="text-2xl font-bold text-navy-900 mb-2">Ou envie uma mensagem por aqui</h3>
-                        <p class="text-sm text-slate-500 mb-6">Preencha seus dados e retornarei em breve com opções de horários.</p>
-
-                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
-                            <div class="grid sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Seu Nome</label>
-                                    <input type="text" required placeholder="Ex: Mariana Silva" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">WhatsApp / Telefone</label>
-                                    <input type="tel" required placeholder="(11) 99999-9999" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none text-sm">
-                                </div>
-                            </div>
-
-                            <div class="grid sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Principal Objetivo</label>
-                                    <select class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy-800 outline-none text-sm bg-white">
-                                        <option>Conversação no dia a dia</option>
-                                        <option>Viagens Internacionais</option>
-                                        <option>Entrevista de Emprego / Business</option>
-                                        <option>Inglês para Público 50+</option>
-                                        <option>Reforço Escolar / Vestibular</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Modalidade Preferida</label>
-                                    <select class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy-800 outline-none text-sm bg-white">
-                                        <option>Particular Individual (Online)</option>
-                                        <option>Particular Individual (Atibaia)</option>
-                                        <option>Pequenos Grupos</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Mensagem ou Nível Atual (Opcional)</label>
-                                <textarea rows="3" placeholder="Conte um pouco sobre sua experiência com inglês ou melhores horários..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy-800 outline-none text-sm"></textarea>
-                            </div>
-
-                            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm shadow transition">
-                                Enviar Solicitação de Aula
-                            </button>
-
-                            <div id="contact-feedback" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">
-                                ✅ Mensagem enviada com sucesso! O Professor Paulo entrará em contato em breve.
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- =========================================================================
-         2. ÁREA DE MEMBROS (PORTAL DO ALUNO - ESPAÇO DO ESTUDANTE)
-    ========================================================================== -->
-    <section id="member-view" class="hidden fade-in min-h-screen bg-slate-100 pb-20">
-        <!-- Cabeçalho do Portal do Aluno -->
-        <div class="bg-navy-900 text-white py-10 border-b border-navy-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-2">
-                            <span>🎓 Espaço Exclusivo do Estudante</span>
-                        </div>
-                        <h1 class="font-serif text-3xl sm:text-4xl font-bold">Welcome back, Student!</h1>
-                        <p class="text-slate-300 text-sm mt-1">Seu material de apoio entre as aulas com o Doctor Paul.</p>
-                    </div>
-
-                    <!-- Barra de Progresso do Aluno -->
-                    <div class="bg-navy-950/70 border border-white/10 rounded-2xl p-4 min-w-[260px]">
-                        <div class="flex justify-between text-xs font-semibold mb-2">
-                            <span class="text-slate-300">Seu Progresso de Revisão</span>
-                            <span id="member-progress-text" class="text-amber-400">1 de 4 vídeos concluídos</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-navy-800 rounded-full overflow-hidden">
-                            <div id="member-progress-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 25%"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Abas das 4 Seções Principais Solicitadas -->
-                <div class="flex flex-wrap gap-2 mt-8 pt-6 border-t border-white/10">
-                    <button onclick="switchMemberTab('videos')" id="tab-videos" class="member-tab px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2 bg-amber-500 text-navy-950 shadow transition">
-                        <span>🎬</span> Vídeos do Doctor
-                    </button>
-                    <button onclick="switchMemberTab('grammar')" id="tab-grammar" class="member-tab px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2 bg-white/10 text-white hover:bg-white/20 transition">
-                        <span>📘</span> Gramática (Grammar)
-                    </button>
-                    <button onclick="switchMemberTab('listening')" id="tab-listening" class="member-tab px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2 bg-white/10 text-white hover:bg-white/20 transition">
-                        <span>🎧</span> Listening
-                    </button>
-                    <button onclick="switchMemberTab('reading')" id="tab-reading" class="member-tab px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2 bg-white/10 text-white hover:bg-white/20 transition">
-                        <span>📖</span> Reading
-                    </button>
-                </div>
-            </div>
+          </div>
         </div>
-
-        <!-- Conteúdo Dinâmico das Abas -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-
-            <!-- ABA 1: VÍDEOS DO DOCTOR -->
-            <div id="panel-videos" class="member-panel space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200">
-                    <div>
-                        <h2 class="text-xl font-bold text-navy-900">Vídeos Explicativos do Doctor</h2>
-                        <p class="text-xs text-slate-500">Assista às explicações curtas e marque como concluído para acompanhar seus estudos.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2" id="video-filters">
-                        <button onclick="filterVideos('all')" class="vfilter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-800 text-white">Todos</button>
-                        <button onclick="filterVideos('Iniciante')" class="vfilter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Iniciante</button>
-                        <button onclick="filterVideos('Intermediário')" class="vfilter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Intermediário</button>
-                        <button onclick="filterVideos('Business & Viagens')" class="vfilter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Business & Viagens</button>
-                    </div>
-                </div>
-
-                <div id="videos-grid" class="grid md:grid-cols-2 gap-6">
-                    <!-- Renderizado via JavaScript -->
-                </div>
-            </div>
-
-            <!-- ABA 2: GRAMÁTICA (GRAMMAR) -->
-            <div id="panel-grammar" class="member-panel hidden space-y-6">
-                <div class="bg-white p-6 rounded-2xl border border-slate-200">
-                    <h2 class="text-xl font-bold text-navy-900">Guias Rápidos de Gramática (Cheat Sheets)</h2>
-                    <p class="text-sm text-slate-500 mt-1">Resumos diretos ao ponto com exemplos reais e mini-exercícios de fixação imediata.</p>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-6" id="grammar-grid">
-                    <!-- Renderizado via JavaScript -->
-                </div>
-            </div>
-
-            <!-- ABA 3: LISTENING -->
-            <div id="panel-listening" class="member-panel hidden space-y-6">
-                <div class="bg-white p-6 rounded-2xl border border-slate-200">
-                    <h2 class="text-xl font-bold text-navy-900">Treino de Listening & Shadowing</h2>
-                    <p class="text-sm text-slate-500 mt-1">Ouça os diálogos em velocidade normal (1.0x) ou reduzida (0.8x), acompanhe a transcrição e teste sua compreensão.</p>
-                </div>
-
-                <div class="space-y-6" id="listening-list">
-                    <!-- Renderizado via JavaScript -->
-                </div>
-            </div>
-
-            <!-- ABA 4: READING -->
-            <div id="panel-reading" class="member-panel hidden space-y-6">
-                <div class="bg-white p-6 rounded-2xl border border-slate-200">
-                    <h2 class="text-xl font-bold text-navy-900">Leitura Guiada & Vocabulário (Reading)</h2>
-                    <p class="text-sm text-slate-500 mt-1">Textos graduados com glossário de expressões-chave destacadas para expandir seu repertório.</p>
-                </div>
-
-                <div class="grid lg:grid-cols-2 gap-6" id="reading-grid">
-                    <!-- Renderizado via JavaScript -->
-                </div>
-            </div>
-
-        </div>
+      </div>
     </section>
 
-    <!-- ==================== RODAPÉ ==================== -->
-    <footer class="bg-navy-950 text-slate-400 py-12 border-t border-navy-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-navy-800 text-amber-400 flex items-center justify-center font-serif font-bold">P</div>
-                <div>
-                    <span class="text-white font-serif font-bold block leading-none">Doctor Paul - English Classes</span>
-                    <span class="text-xs text-slate-400">Professor Paulo • Atibaia - SP</span>
-                </div>
+    <!-- SOBRE O PROFESSOR PAULO -->
+    <section id="sobre" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14">
+          <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Trajetória & Experiência</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Quem é o Doctor Paul?</h2>
+          <p class="text-slate-600 mt-4 text-lg">
+            Sou o <strong>Professor Paulo</strong>. Minha missão é conectar pessoas ao idioma inglês de forma prática, acolhedora e respeitando o ritmo de cada estudante.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-amber-400 transition">
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center font-bold text-lg mb-4">
+              ETEC
             </div>
-            <p class="text-xs text-center md:text-right">
-                © 2026 Doctor Paul - English Classes. Todos os direitos reservados.<br>
-                Inglês focado em conversação, negócios, viagens e aprendizado contínuo.
+            <h3 class="font-bold text-lg text-navy-900 mb-2">ETEC Atibaia (Centro Paula Souza)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Professor de Inglês para adolescentes de 15 a 18 anos. Liderei por <strong>2 anos um projeto extraclasse exclusivo de conversação</strong> com os estudantes.
             </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-amber-400 transition">
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center font-bold text-lg mb-4">
+              6º–9º
+            </div>
+            <h3 class="font-bold text-lg text-navy-900 mb-2">Colégio Terra Brasil</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Atuação no Ensino Fundamental II (6º ao 9º ano), construindo bases sólidas de leitura, escuta e comunicação desde cedo.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-amber-400 transition">
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center font-bold text-lg mb-4">
+              10y
+            </div>
+            <h3 class="font-bold text-lg text-navy-900 mb-2">10 Anos de Aulas Particulares</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Preparação direcionada para <strong>entrevistas de emprego, Business / inglês corporativo</strong> e processos de admissão em instituições educacionais.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="p-6 rounded-2xl bg-amber-50/70 border border-amber-200 hover:border-amber-400 transition">
+            <div class="w-12 h-12 rounded-xl bg-amber-500 text-navy-950 flex items-center justify-center font-bold text-lg mb-4">
+              50+
+            </div>
+            <h3 class="font-bold text-lg text-navy-900 mb-2">Experiência com Público 50+</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Didática paciente e personalizada para quem deseja falar inglês em <strong>viagens, projetos pessoais ou trabalho</strong> — começando do zero ou destravando a fala.
+            </p>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <!-- ==================== MODAL: ACESSO ÁREA DE MEMBROS ==================== -->
-    <div id="login-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl fade-in relative">
-            <button onclick="closeModal('login-modal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700">✕</button>
-            <div class="w-12 h-12 rounded-2xl bg-navy-800 text-amber-400 flex items-center justify-center mb-4">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-navy-900">Área do Aluno (Membros)</h3>
-            <p class="text-sm text-slate-600 mt-1 mb-5">Entre com seu e-mail de aluno ou acesse o modo demonstração para explorar os materiais do Doctor Paul.</p>
+    <!-- METODOLOGIA E MODALIDADES -->
+    <section id="metodologia" class="py-20 bg-slate-100 border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <!-- Metodologia -->
+          <div class="lg:col-span-6 space-y-6">
+            <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Como Funciona</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Do <em>"Hey, Hi, Hello"</em> à fluência no dia a dia</h2>
+            <p class="text-slate-600 leading-relaxed">
+              Não importa se você nunca estudou inglês ou se já entende mas trava na hora de responder. As aulas são desenhadas sob medida com <strong>foco total na conversação e nas suas necessidades reais</strong>.
+            </p>
 
-            <form onsubmit="handleMemberLogin(event)" class="space-y-4">
+            <div class="space-y-4 pt-2">
+              <div class="flex gap-4 bg-white p-4 rounded-xl border border-slate-200">
+                <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 font-bold flex items-center justify-center shrink-0">1</span>
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail do Estudante</label>
-                    <input type="email" value="aluno@doctorpaul.com.br" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-navy-800">
+                  <h4 class="font-bold text-navy-900">Conversação desde a primeira aula</h4>
+                  <p class="text-sm text-slate-600">Você aprende estruturas úteis para se apresentar, pedir informações, participar de reuniões e expressar opiniões.</p>
                 </div>
+              </div>
+
+              <div class="flex gap-4 bg-white p-4 rounded-xl border border-slate-200">
+                <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 font-bold flex items-center justify-center shrink-0">2</span>
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Senha de Acesso</label>
-                    <input type="password" value="••••••••" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:border-navy-800">
+                  <h4 class="font-bold text-navy-900">Trilhas personalizadas por objetivo</h4>
+                  <p class="text-sm text-slate-600">Inglês para Viagens, Preparação para Entrevistas, Business English, Reforço Escolar ou Conversação Livre.</p>
                 </div>
-                <button type="submit" class="w-full py-3.5 rounded-2xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm shadow transition">
-                    Entrar no Espaço do Estudante
-                </button>
-            </form>
+              </div>
 
-            <div class="mt-4 pt-4 border-t border-slate-100 text-center">
-                <button onclick="enterMemberDemo()" class="text-xs font-bold text-amber-600 hover:text-amber-700 underline">
-                    ⚡ Acesso Rápido de Demonstração (1 Clique)
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL: PLAYER DE VÍDEO DEMONSTRATIVO ==================== -->
-    <div id="video-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl fade-in">
-            <div class="bg-navy-900 px-6 py-4 flex justify-between items-center text-white">
-                <span id="vmodal-badge" class="text-xs font-bold uppercase tracking-wider text-amber-400">Amostra Grátis</span>
-                <button onclick="closeModal('video-modal')" class="text-slate-300 hover:text-white text-lg">✕</button>
-            </div>
-            <div class="aspect-video bg-navy-950 flex flex-col items-center justify-center p-8 text-center text-white relative">
-                <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center mb-4">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <div class="flex gap-4 bg-white p-4 rounded-xl border border-slate-200">
+                <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 font-bold flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <h4 class="font-bold text-navy-900">Acompanhamento contínuo no Portal</h4>
+                  <p class="text-sm text-slate-600">Acesso exclusivo à <strong>Área do Aluno</strong> com vídeos explicativos do Doctor Paul, exercícios de gramática, listening e reading.</p>
                 </div>
-                <h4 id="vmodal-title" class="font-serif text-xl sm:text-2xl font-bold max-w-lg">Título da Aula</h4>
-                <p class="text-xs text-slate-400 mt-2 max-w-md">
-                    [Espaço reservado para incorporação do seu vídeo do YouTube Não Listado ou Vimeo]
+              </div>
+            </div>
+          </div>
+
+          <!-- Modalidades e Planos -->
+          <div class="lg:col-span-6 space-y-6">
+            <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Modalidades & Formatos</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Escolha o formato ideal para você</h2>
+            
+            <div class="grid sm:grid-cols-2 gap-5">
+              <!-- Plano Individual -->
+              <div class="bg-white rounded-2xl p-6 border-2 border-navy-900 shadow-md flex flex-col justify-between">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-navy-900 text-gold-400 text-xs font-bold uppercase mb-3">Mais Procurado</span>
+                  <h3 class="text-xl font-bold text-navy-900">Aulas Individuais (VIP)</h3>
+                  <p class="text-sm text-slate-600 mt-2">100% da atenção do Professor Paulo voltada para o seu ritmo, horários e objetivos específicos.</p>
+                  <ul class="mt-4 space-y-2 text-sm text-slate-700">
+                    <li>• Ritmo adaptado (Iniciante ao Avançado)</li>
+                    <li>• Ideal para Business, Entrevistas e 50+</li>
+                    <li>• Acesso completo ao Portal de Estudos</li>
+                  </ul>
+                </div>
+                <a href="#contato" class="mt-6 block text-center py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition">
+                  Consultar Horários
+                </a>
+              </div>
+
+              <!-- Plano Pequenos Grupos -->
+              <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase mb-3">Interação & Dinâmica</span>
+                  <h3 class="text-xl font-bold text-navy-900">Pequenos Grupos</h3>
+                  <p class="text-sm text-slate-600 mt-2">Turmas reduzidas (2 a 4 alunos do mesmo nível) para praticar diálogos em grupo com ótimo custo-benefício.</p>
+                  <ul class="mt-4 space-y-2 text-sm text-slate-700">
+                    <li>• Dinâmicas de conversação em grupo</li>
+                    <li>• Formação de turmas por faixa/objetivo</li>
+                    <li>• Acesso completo ao Portal de Estudos</li>
+                  </ul>
+                </div>
+                <a href="#contato" class="mt-6 block text-center py-2.5 px-4 rounded-xl border border-navy-900 text-navy-900 hover:bg-slate-50 font-semibold text-sm transition">
+                  Entrar na Lista de Grupos
+                </a>
+              </div>
+            </div>
+
+            <!-- Aviso Local Próprio -->
+            <div class="bg-navy-900 text-white rounded-2xl p-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-gold-400 text-sm uppercase tracking-wide">Espaço Próprio em Breve (Atibaia) & Aulas Online</h4>
+                <p class="text-sm text-slate-300 mt-1">
+                  Atualmente atendo na modalidade online ao vivo e, em breve, inaugurarei meu <strong>espaço próprio exclusivo para aulas presenciais</strong> (endereço a ser divulgado em breve!).
                 </p>
+              </div>
             </div>
-            <div class="p-6 bg-slate-50">
-                <h5 class="text-xs font-bold uppercase text-slate-500 mb-2">Resumo Prático da Aula:</h5>
-                <p id="vmodal-summary" class="text-sm text-slate-700 leading-relaxed"></p>
-            </div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- TESTE DE NIVELAMENTO GRATUITO -->
+    <section id="nivelamento" class="py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Descubra seu ponto de partida</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Teste Rápido de Nivelamento</h2>
+          <p class="text-slate-600 mt-2">Responda 6 perguntas rápidas para identificar seu nível atual antes da nossa primeira conversa.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <form id="placement-quiz" class="space-y-6">
+            <!-- Q1 -->
+            <div class="space-y-2">
+              <p class="font-semibold text-navy-900">1. Como você responderia se alguém perguntasse: <em>"Where are you from?"</em></p>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-sm">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q1" value="0" class="accent-navy-900" required> Não sei responder ainda
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q1" value="1" class="accent-navy-900"> "I am from Brazil."
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q1" value="2" class="accent-navy-900"> "I have from Brazil."
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q1" value="1" class="accent-navy-900"> "I'm originally from Atibaia, Brazil."
+                </label>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="space-y-2">
+              <p class="font-semibold text-navy-900">2. Complete a frase: <em>"Yesterday, we _____ to a great restaurant."</em></p>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-sm">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q2" value="0" class="accent-navy-900" required> go
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q2" value="2" class="accent-navy-900"> went
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q2" value="0" class="accent-navy-900"> going
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q2" value="0" class="accent-navy-900"> Não tenho certeza
+                </label>
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="space-y-2">
+              <p class="font-semibold text-navy-900">3. Em um aeroporto internacional, você precisa encontrar o portão de embarque. Qual frase usa?</p>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-sm">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q3" value="2" class="accent-navy-900" required> "Excuse me, where is gate B12?"
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q3" value="0" class="accent-navy-900"> "Please, what time is gate B12?"
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q3" value="1" class="accent-navy-900"> "Gate B12, please?"
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q3" value="0" class="accent-navy-900"> Não saberia perguntar
+                </label>
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="space-y-2">
+              <p class="font-semibold text-navy-900">4. Qual opção está gramaticalmente correta?</p>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-sm">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q4" value="0" class="accent-navy-900" required> She work in a hospital.
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q4" value="2" class="accent-navy-900"> She has worked here for five years.
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q4" value="0" class="accent-navy-900"> She working here since 2020.
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q4" value="0" class="accent-navy-900"> Não sei identificar
+                </label>
+              </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="space-y-2">
+              <p class="font-semibold text-navy-900">5. Complete: <em>"If I _____ more free time, I would travel around Europe."</em></p>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-sm">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q5" value="0" class="accent-navy-900" required> have
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q5" value="3" class="accent-navy-900"> had
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q5" value="0" class="accent-navy-900"> will have
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q5" value="0" class="accent-navy-900"> Não conheço essa estrutura
+                </label>
+              </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="space-y-2">
+              <p class="font-semibold text-navy-900">6. Como você avalia sua confiança atual para conversar em inglês?</p>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-sm">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q6" value="0" class="accent-navy-900" required> Zero / Só palavras isoladas
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q6" value="1" class="accent-navy-900"> Entendo algumas coisas, mas travo para falar
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q6" value="2" class="accent-navy-900"> Consigo me virar em situações simples
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-amber-400">
+                  <input type="radio" name="q6" value="3" class="accent-navy-900"> Converso bem, mas quero lapidar fluência/vocabulário
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-base shadow transition cursor-pointer">
+              Ver Meu Resultado Agora
+            </button>
+          </form>
+
+          <!-- Resultado do Quiz -->
+          <div id="quiz-result" class="hidden mt-8 p-6 rounded-2xl bg-navy-900 text-white border border-gold-400/50">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Resultado Estimado</span>
+                <h3 id="result-title" class="text-2xl font-serif font-bold mt-1"></h3>
+                <p id="result-desc" class="text-sm text-slate-300 mt-2 leading-relaxed"></p>
+              </div>
+              <a id="result-whatsapp" href="#" target="_blank" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-sm text-center transition">
+                Enviar Resultado ao Prof. Paulo
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AMOSTRA GRÁTIS (DICAS DO DOCTOR) -->
+    <section id="amostra" class="py-20 bg-slate-100 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Conheça minha didática</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Amostra Grátis: Pílulas do Doctor</h2>
+          <p class="text-slate-600 mt-3">Assista a duas dicas rápidas e práticas de como descomplicamos o inglês no dia a dia.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Vídeo Amostra 1 -->
+          <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+            <div class="aspect-video bg-navy-950 relative flex flex-col items-center justify-center p-6 text-center group">
+              <div class="w-16 h-16 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center shadow-lg mb-3 group-hover:scale-110 transition cursor-pointer" onclick="playSampleLesson('sample1')">
+                <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="text-gold-400 text-xs font-bold uppercase tracking-wider">Dica Rápida #01 • 4 min</span>
+              <h3 class="text-white font-serif text-xl font-bold mt-1">Como responder "How are you?" além do básico</h3>
+              <p id="sample1-status" class="text-xs text-slate-400 mt-2">Clique no play para ver o resumo da aula</p>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Aprenda 5 respostas naturais que nativos realmente usam no dia a dia e no ambiente de trabalho (como <em>"Can't complain!"</em> e <em>"Doing great, how about you?"</em>).
+              </p>
+              <div id="sample1-notes" class="hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-navy-900 space-y-1">
+                <p><strong>Resumo da Aula do Doctor Paul:</strong></p>
+                <p>• <em>"I'm doing great, thanks!"</em> (Estou ótimo, obrigado!)</p>
+                <p>• <em>"Can't complain."</em> (Não posso reclamar / Tudo tranquilo.)</p>
+                <p>• <em>"So far, so good."</em> (Até agora, tudo bem.)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vídeo Amostra 2 -->
+          <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+            <div class="aspect-video bg-navy-950 relative flex flex-col items-center justify-center p-6 text-center group">
+              <div class="w-16 h-16 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center shadow-lg mb-3 group-hover:scale-110 transition cursor-pointer" onclick="playSampleLesson('sample2')">
+                <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="text-gold-400 text-xs font-bold uppercase tracking-wider">Dica Rápida #02 • 5 min</span>
+              <h3 class="text-white font-serif text-xl font-bold mt-1">Inglês para Viagens: Check-in e Restaurante sem medo</h3>
+              <p id="sample2-status" class="text-xs text-slate-400 mt-2">Clique no play para ver o resumo da aula</p>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-slate-600 leading-relaxed">
+                As estruturas-chave com <em>"I'd like..."</em> e <em>"Could I have..."</em> para pedir pratos, confirmar reservas e resolver imprevistos com educação e clareza.
+              </p>
+              <div id="sample2-notes" class="hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-navy-900 space-y-1">
+                <p><strong>Resumo da Aula do Doctor Paul:</strong></p>
+                <p>• <em>"I'd like to check in, please."</em> (Gostaria de fazer o check-in, por favor.)</p>
+                <p>• <em>"Could I have the menu, please?"</em> (Poderia me trazer o cardápio?)</p>
+                <p>• <em>"Could you repeat that more slowly?"</em> (Poderia repetir mais devagar?)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDAMENTO E CONTATO -->
+    <section id="contato" class="py-20 bg-navy-950 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <span class="text-gold-400 font-bold text-xs uppercase tracking-widest">Vamos Conversar</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold">Agende sua Aula Experimental</h2>
+            <p class="text-slate-300 leading-relaxed">
+              Me conte qual é o seu objetivo com o inglês. Vamos bater um papo sem compromisso para alinhar o melhor formato (individual ou pequeno grupo) e horário para você.
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <a href="https://wa.me/5511959156765?text=Ol%C3%A1%20Professor%20Paulo!%20Vim%20pelo%20site%20Doctor%20Paul%20English%20Classes%20e%20gostaria%20de%20agendar%20uma%20aula%20experimental." target="_blank" class="inline-flex items-center gap-3 px-6 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-base shadow-lg transition w-full sm:w-auto justify-center">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                Chamar no WhatsApp: (11) 95915-6765
+              </a>
+
+              <div class="pt-2 text-sm text-slate-300 space-y-1">
+                <p><strong>WhatsApp / Telefone:</strong> (11) 95915-6765</p>
+                <p><strong>E-mail direto:</strong> <a href="mailto:doctorpaulenglishclasses@gmail.com" class="text-gold-400 underline hover:text-gold-300">doctorpaulenglishclasses@gmail.com</a></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulário Direto para WhatsApp ou E-mail -->
+          <div class="lg:col-span-6">
+            <form id="contact-form" class="bg-navy-900 border border-navy-700 rounded-2xl p-6 sm:p-8 space-y-4">
+              <h3 class="font-bold text-xl text-white">Envie sua mensagem</h3>
+              <p class="text-xs text-slate-400">Preencha seus dados e escolha abaixo se prefere enviar direto pelo WhatsApp ou por E-mail.</p>
+              <div>
+                <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Seu Nome</label>
+                <input id="contact-name" type="text" required placeholder="Ex: Maria Oliveira" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 text-sm">
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Seu WhatsApp</label>
+                  <input id="contact-phone" type="tel" required placeholder="(11) 99999-9999" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Objetivo Principal</label>
+                  <select id="contact-goal" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white focus:outline-none focus:border-gold-400 text-sm">
+                    <option value="Conversação / Dia a dia">Conversação / Dia a dia</option>
+                    <option value="Viagens Internacionais">Viagens Internacionais</option>
+                    <option value="Business / Entrevista de Emprego">Business / Entrevista de Emprego</option>
+                    <option value="Turma 50+ / Projetos Pessoais">Turma 50+ / Projetos Pessoais</option>
+                    <option value="Reforço Escolar / Admissão">Reforço Escolar / Admissão</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Sua dúvida ou horário de preferência</label>
+                <textarea id="contact-message" rows="3" placeholder="Conte um pouco sobre seu nível atual ou preferência de horário..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 text-sm"></textarea>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <button type="button" onclick="sendContactViaWhatsApp()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-sm transition cursor-pointer">
+                  Enviar via WhatsApp →
+                </button>
+                <button type="button" onclick="sendContactViaEmail()" class="w-full py-3.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition cursor-pointer">
+                  Enviar por E-mail →
+                </button>
+              </div>
+              <p id="contact-feedback" class="hidden text-center text-sm text-emerald-400 font-medium pt-1">
+                Abrindo seu aplicativo com a mensagem pronta para o Professor Paulo!
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE LOGIN DA ÁREA DE MEMBROS                                     -->
+  <!-- ===================================================================== -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-8 shadow-2xl relative">
+      <button onclick="closeMemberLogin()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center font-serif font-bold text-xl mb-4">
+        DP
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-navy-900">Área de Membros</h3>
+      <p class="text-sm text-slate-600 mt-1">Acesse os vídeos exclusivos do Doctor Paul e os materiais de apoio das suas aulas.</p>
+
+      <form onsubmit="handleMemberLogin(event)" class="mt-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nome do Aluno</label>
+          <input id="student-name-input" type="text" value="Aluno(a) Doctor Paul" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-navy-900 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Senha de Acesso</label>
+          <input id="student-pass-input" type="password" value="doctorpaul2026" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-navy-900 text-sm">
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition cursor-pointer">
+          Entrar no Portal de Estudos
+        </button>
+      </form>
+      <p class="text-xs text-center text-slate-500 mt-4">
+        Ainda não é aluno? <a href="#contato" onclick="closeMemberLogin()" class="text-amber-600 font-semibold underline">Solicite sua aula experimental</a>.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: ÁREA DE MEMBROS (PORTAL DO ALUNO)                             -->
+  <!-- ===================================================================== -->
+  <section id="member-view" class="hidden min-h-screen bg-slate-50 pb-20">
+    <!-- Banner Boas-vindas Aluno -->
+    <div class="bg-navy-900 text-white py-10 border-b border-navy-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Portal Exclusivo de Acompanhamento</span>
+          <h1 class="font-serif text-3xl font-bold mt-1">Welcome back, <span id="display-student-name" class="text-gold-400">Student</span>!</h1>
+          <p class="text-sm text-slate-300 mt-1">Escolha uma das trilhas abaixo para revisar os conteúdos das nossas aulas.</p>
+        </div>
+        <div class="bg-navy-950/80 border border-navy-700 rounded-xl px-5 py-3.5 flex items-center gap-4">
+          <div>
+            <span class="block text-xs text-slate-400">Aulas Concluídas</span>
+            <span id="progress-counter" class="text-xl font-bold text-gold-400">1 / 6</span>
+          </div>
+          <div class="w-28 h-2.5 bg-navy-800 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gold-400 transition-all duration-300" style="width: 16%"></div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
-    <script>
-        // -------------------- DADOS DO TESTE DE NIVELAMENTO --------------------
-        const quizQuestions = [
-            {
-                q: "1. Você encontra alguém pela primeira vez em uma viagem. Qual resposta é mais natural para 'Hi, nice to meet you!'?",
-                options: [
-                    "Nice to meet you too!",
-                    "I am having 30 years.",
-                    "Yes, I go yesterday.",
-                    "My name is calling Paul."
-                ],
-                correct: 0
-            },
-            {
-                q: "2. Complete a frase do dia a dia: 'She ______ in Atibaia, but she ______ in São Paulo every day.'",
-                options: [
-                    "live / work",
-                    "lives / works",
-                    "living / working",
-                    "lived / work"
-                ],
-                correct: 1
-            },
-            {
-                q: "3. No aeroporto ou hotel, como pedir educadamente uma informação?",
-                options: [
-                    "Give me the gate number now.",
-                    "Excuse me, could you tell me where the boarding gate is?",
-                    "Where is gate you tell me?",
-                    "I want know boarding gate."
-                ],
-                correct: 1
-            },
-            {
-                q: "4. Escolha a opção correta sobre experiências passadas: '______ you ever ______ to London?'",
-                options: [
-                    "Did / went",
-                    "Have / been",
-                    "Has / be",
-                    "Are / going"
-                ],
-                correct: 1
-            },
-            {
-                q: "5. Em uma reunião de trabalho (Business), você quer concordar parcialmente: 'I see your point, ______ we need to check the budget first.'",
-                options: [
-                    "however",
-                    "because of",
-                    "despite",
-                    "unless"
-                ],
-                correct: 0
-            },
-            {
-                q: "6. Qual frase expressa melhor uma situação hipotética no presente?",
-                options: [
-                    "If I have more time, I would traveled.",
-                    "If I had more time, I would practice English every morning.",
-                    "If I will have time, I practiced.",
-                    "If I had time, I will go."
-                ],
-                correct: 1
-            }
-        ];
+    <!-- Abas das 4 Seções Solicitadas -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+      <div class="flex flex-wrap gap-3 border-b border-slate-200 pb-4">
+        <button onclick="switchMemberTab('videos')" id="tab-videos" class="tab-active px-5 py-3 rounded-xl border border-slate-300 font-bold text-sm flex items-center gap-2 transition cursor-pointer">
+          <span>🎬</span> Vídeos do Doctor
+        </button>
+        <button onclick="switchMemberTab('grammar')" id="tab-grammar" class="bg-white text-slate-700 hover:bg-slate-100 px-5 py-3 rounded-xl border border-slate-300 font-bold text-sm flex items-center gap-2 transition cursor-pointer">
+          <span>📘</span> Gramática
+        </button>
+        <button onclick="switchMemberTab('listening')" id="tab-listening" class="bg-white text-slate-700 hover:bg-slate-100 px-5 py-3 rounded-xl border border-slate-300 font-bold text-sm flex items-center gap-2 transition cursor-pointer">
+          <span>🎧</span> Listening
+        </button>
+        <button onclick="switchMemberTab('reading')" id="tab-reading" class="bg-white text-slate-700 hover:bg-slate-100 px-5 py-3 rounded-xl border border-slate-300 font-bold text-sm flex items-center gap-2 transition cursor-pointer">
+          <span>📖</span> Reading
+        </button>
+      </div>
 
-        let currentQuizIndex = 0;
-        let quizScore = 0;
+      <!-- SEÇÃO 1: VÍDEOS DO DOCTOR -->
+      <div id="panel-videos" class="mt-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-navy-900">Vídeos Explicativos do Doctor Paul</h2>
+            <p class="text-sm text-slate-600">Pílulas diretas ao ponto gravadas para você revisar antes ou depois das nossas aulas.</p>
+          </div>
+          <div class="flex gap-2 text-xs font-semibold">
+            <button onclick="filterVideos('all')" class="px-3 py-1.5 rounded-lg bg-navy-900 text-white cursor-pointer">Todos</button>
+            <button onclick="filterVideos('Iniciante')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer">Iniciante</button>
+            <button onclick="filterVideos('Intermediário')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer">Intermediário</button>
+            <button onclick="filterVideos('Viagens & Business')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer">Viagens & Business</button>
+          </div>
+        </div>
 
-        function renderQuizQuestion() {
-            const item = quizQuestions[currentQuizIndex];
-            document.getElementById('quiz-step-label').textContent = `Questão ${currentQuizIndex + 1} de ${quizQuestions.length}`;
-            const pct = Math.round(((currentQuizIndex + 1) / quizQuestions.length) * 100);
-            document.getElementById('quiz-percent-label').textContent = `${pct}%`;
-            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+        <div id="videos-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Video Card 1 -->
+          <div class="video-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between" data-category="Iniciante">
+            <div>
+              <div class="aspect-video bg-navy-900 p-5 flex flex-col justify-between text-white relative">
+                <span class="self-start px-2.5 py-1 rounded bg-gold-500 text-navy-950 text-xs font-bold">Iniciante</span>
+                <div>
+                  <p class="text-xs text-gold-400 font-semibold">Aula #01 • 6 min</p>
+                  <h3 class="font-serif font-bold text-lg leading-snug mt-0.5">Verbo To Be sem decoreba: apresentando você e sua família</h3>
+                </div>
+              </div>
+              <div class="p-5">
+                <p class="text-sm text-slate-600">Como montar frases afirmativas, negativas e perguntas reais para o primeiro contato em inglês.</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 flex items-center justify-between border-t border-slate-100 pt-3">
+              <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input type="checkbox" checked onchange="updateProgress()" class="lesson-check accent-emerald-600 w-4 h-4"> Concluída
+              </label>
+              <button onclick="alert('Espaço pronto para incorporar o link do seu vídeo no YouTube (Não Listado) ou Vimeo!')" class="text-xs font-bold text-navy-900 hover:text-amber-600 cursor-pointer">Assistir Vídeo →</button>
+            </div>
+          </div>
 
-            document.getElementById('quiz-question-text').textContent = item.q;
-            const optionsDiv = document.getElementById('quiz-options');
-            optionsDiv.innerHTML = '';
+          <!-- Video Card 2 -->
+          <div class="video-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between" data-category="Intermediário">
+            <div>
+              <div class="aspect-video bg-navy-900 p-5 flex flex-col justify-between text-white">
+                <span class="self-start px-2.5 py-1 rounded bg-amber-200 text-navy-950 text-xs font-bold">Intermediário</span>
+                <div>
+                  <p class="text-xs text-gold-400 font-semibold">Aula #02 • 8 min</p>
+                  <h3 class="font-serif font-bold text-lg leading-snug mt-0.5">DO vs. MAKE: Nunca mais confunda na hora de falar</h3>
+                </div>
+              </div>
+              <div class="p-5">
+                <p class="text-sm text-slate-600">As combinações mais usadas no trabalho e em casa (<em>make a decision, do homework, make a reservation</em>).</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 flex items-center justify-between border-t border-slate-100 pt-3">
+              <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input type="checkbox" onchange="updateProgress()" class="lesson-check accent-emerald-600 w-4 h-4"> Marcar concluída
+              </label>
+              <button onclick="alert('Espaço pronto para incorporar o link do seu vídeo no YouTube (Não Listado) ou Vimeo!')" class="text-xs font-bold text-navy-900 hover:text-amber-600 cursor-pointer">Assistir Vídeo →</button>
+            </div>
+          </div>
 
-            item.options.forEach((opt, idx) => {
-                const btn = document.createElement('button');
-                btn.className = "w-full text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-navy-800 hover:bg-navy-800/5 text-sm font-medium text-slate-800 transition flex items-center justify-between group";
-                btn.innerHTML = `<span>${opt}</span><span class="text-slate-300 group-hover:text-navy-800 font-bold">→</span>`;
-                btn.onclick = () => selectQuizAnswer(idx);
-                optionsDiv.appendChild(btn);
-            });
+          <!-- Video Card 3 -->
+          <div class="video-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between" data-category="Viagens & Business">
+            <div>
+              <div class="aspect-video bg-navy-900 p-5 flex flex-col justify-between text-white">
+                <span class="self-start px-2.5 py-1 rounded bg-emerald-400 text-navy-950 text-xs font-bold">Viagens & Business</span>
+                <div>
+                  <p class="text-xs text-gold-400 font-semibold">Aula #03 • 9 min</p>
+                  <h3 class="font-serif font-bold text-lg leading-snug mt-0.5">Entrevista de Emprego: Como responder "Tell me about yourself"</h3>
+                </div>
+              </div>
+              <div class="p-5">
+                <p class="text-sm text-slate-600">Roteiro em 3 passos (Presente, Passado e Futuro) para causar excelente impressão em recrutadores.</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 flex items-center justify-between border-t border-slate-100 pt-3">
+              <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input type="checkbox" onchange="updateProgress()" class="lesson-check accent-emerald-600 w-4 h-4"> Marcar concluída
+              </label>
+              <button onclick="alert('Espaço pronto para incorporar o link do seu vídeo no YouTube (Não Listado) ou Vimeo!')" class="text-xs font-bold text-navy-900 hover:text-amber-600 cursor-pointer">Assistir Vídeo →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEÇÃO 2: GRAMÁTICA -->
+      <div id="panel-grammar" class="hidden mt-8 space-y-6">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-navy-900">Guias Rápidos de Gramática Aplicada</h2>
+          <p class="text-sm text-slate-600">Explicações visuais e diretas ao ponto para destravar sua comunicação.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Card Gramática 1 -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">Tempos Verbais</span>
+              <span class="text-xs text-slate-400">Guia #01</span>
+            </div>
+            <h3 class="text-xl font-bold text-navy-900">Simple Present vs. Present Continuous</h3>
+            <div class="bg-slate-50 p-4 rounded-xl text-sm space-y-2 border border-slate-200/70">
+              <p><strong class="text-navy-900">Simple Present (Rotina / Fatos):</strong><br><em>"I work in Atibaia."</em> / <em>"She drinks coffee every morning."</em></p>
+              <p><strong class="text-amber-700">Present Continuous (Agora / Temporário):</strong><br><em>"I am studying English with Doctor Paul right now."</em></p>
+            </div>
+            <!-- Mini exercício -->
+            <div class="pt-2">
+              <p class="text-xs font-bold uppercase text-slate-500 mb-2">Prática Rápida:</p>
+              <p class="text-sm text-slate-700 mb-2">Complete: <em>"Listen! Someone _____ at the door."</em></p>
+              <div class="flex gap-2">
+                <button onclick="checkGrammar(this, false)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 cursor-pointer">knocks</button>
+                <button onclick="checkGrammar(this, true)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 cursor-pointer">is knocking</button>
+              </div>
+              <p class="grammar-feedback text-xs font-semibold mt-2 hidden"></p>
+            </div>
+          </div>
+
+          <!-- Card Gramática 2 -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold">Preposições</span>
+              <span class="text-xs text-slate-400">Guia #02</span>
+            </div>
+            <h3 class="text-xl font-bold text-navy-900">IN, ON e AT para Tempo e Lugar</h3>
+            <div class="bg-slate-50 p-4 rounded-xl text-sm space-y-2 border border-slate-200/70">
+              <p><strong>IN (Geral / Meses / Anos / Cidades):</strong> <em>in July, in 2026, in Brazil.</em></p>
+              <p><strong>ON (Dias / Datas / Ruas):</strong> <em>on Monday, on May 10th, on Main Street.</em></p>
+              <p><strong>AT (Horas exatas / Pontos específicos):</strong> <em>at 7:30 PM, at the airport.</em></p>
+            </div>
+            <!-- Mini exercício -->
+            <div class="pt-2">
+              <p class="text-xs font-bold uppercase text-slate-500 mb-2">Prática Rápida:</p>
+              <p class="text-sm text-slate-700 mb-2">Complete: <em>"Our English class starts _____ 8:00 PM."</em></p>
+              <div class="flex gap-2">
+                <button onclick="checkGrammar(this, false)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 cursor-pointer">on</button>
+                <button onclick="checkGrammar(this, true)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 cursor-pointer">at</button>
+                <button onclick="checkGrammar(this, false)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 cursor-pointer">in</button>
+              </div>
+              <p class="grammar-feedback text-xs font-semibold mt-2 hidden"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEÇÃO 3: LISTENING -->
+      <div id="panel-listening" class="hidden mt-8 space-y-6">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-navy-900">Treino de Listening & Shadowing</h2>
+          <p class="text-sm text-slate-600">Ouça os diálogos em velocidade normal e reduzida, depois revele a transcrição para conferir.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Áudio 1 -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">Nível Básico • Viagens</span>
+            <h3 class="text-xl font-bold text-navy-900">Dialogue 1: Ordering at a Coffee Shop</h3>
+            <p class="text-sm text-slate-600">Ouça o diálogo entre um cliente e o atendente de uma cafeteria em Nova York.</p>
+            
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button onclick="speakDialogue('dialogue1', 1.0)" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center gap-2 cursor-pointer">
+                ▶ Ouvir Velocidade Normal
+              </button>
+              <button onclick="speakDialogue('dialogue1', 0.72)" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-navy-900 text-xs font-bold flex items-center gap-2 cursor-pointer">
+                🐢 Ouvir Mais Devagar
+              </button>
+              <button onclick="stopDialogue()" class="px-3 py-2.5 rounded-xl border border-slate-300 text-slate-600 text-xs font-bold cursor-pointer">
+                ⏹ Parar
+              </button>
+            </div>
+
+            <div class="pt-2">
+              <button onclick="toggleTranscript('trans1')" class="text-xs font-bold text-amber-700 underline cursor-pointer">
+                Mostrar / Ocultar Transcrição em Inglês
+              </button>
+              <div id="trans1" class="hidden mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-2 text-slate-700">
+                <p><strong>Barista:</strong> Hi there! Welcome to Central Coffee. What can I get started for you today?</p>
+                <p><strong>Customer:</strong> Good morning! Could I have a medium cappuccino and a croissant, please?</p>
+                <p><strong>Barista:</strong> Sure thing. Is that for here or to go?</p>
+                <p><strong>Customer:</strong> To go, please. Thank you!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Áudio 2 -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold">Nível Intermediário • Trabalho</span>
+            <h3 class="text-xl font-bold text-navy-900">Dialogue 2: Scheduling a Business Meeting</h3>
+            <p class="text-sm text-slate-600">Pratique vocabulário corporativo para confirmar horários e reuniões online.</p>
+            
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button onclick="speakDialogue('dialogue2', 1.0)" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center gap-2 cursor-pointer">
+                ▶ Ouvir Velocidade Normal
+              </button>
+              <button onclick="speakDialogue('dialogue2', 0.72)" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-navy-900 text-xs font-bold flex items-center gap-2 cursor-pointer">
+                🐢 Ouvir Mais Devagar
+              </button>
+              <button onclick="stopDialogue()" class="px-3 py-2.5 rounded-xl border border-slate-300 text-slate-600 text-xs font-bold cursor-pointer">
+                ⏹ Parar
+              </button>
+            </div>
+
+            <div class="pt-2">
+              <button onclick="toggleTranscript('trans2')" class="text-xs font-bold text-amber-700 underline cursor-pointer">
+                Mostrar / Ocultar Transcrição em Inglês
+              </button>
+              <div id="trans2" class="hidden mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-2 text-slate-700">
+                <p><strong>Sarah:</strong> Hello Paul, do you have a few minutes to review the project timeline?</p>
+                <p><strong>Paul:</strong> Hi Sarah. I'm in a call right now, but does two o'clock work for you?</p>
+                <p><strong>Sarah:</strong> Two o'clock works great. I'll send you the meeting link shortly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEÇÃO 4: READING -->
+      <div id="panel-reading" class="hidden mt-8 space-y-6">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-navy-900">Leitura Guiada & Vocabulário</h2>
+          <p class="text-sm text-slate-600">Textos curtos selecionados pelo Doctor Paul com glossário de expressões-chave para discussão em aula.</p>
+        </div>
+
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase text-amber-600">Article #01 • Cultura & Comportamento</span>
+              <h3 class="font-serif text-2xl font-bold text-navy-900 mt-1">Why Learning a New Language After 50 Boosts Brain Health</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Tempo de leitura: 3 min</span>
+          </div>
+
+          <div class="prose max-w-none text-slate-700 leading-relaxed space-y-4 text-base">
+            <p>
+              Many adults believe that learning a foreign language is only easy during childhood. However, recent studies show that adult learners bring <strong class="text-navy-900 bg-amber-100 px-1 rounded">valuable life experience</strong> and better focus to the classroom.
+            </p>
+            <p>
+              When you practice speaking English, your brain builds new neural connections. Even twenty minutes of daily practice — listening to a short dialogue or <strong class="text-navy-900 bg-amber-100 px-1 rounded">brushing up on</strong> travel vocabulary — helps improve memory and confidence.
+            </p>
+            <p>
+              The secret is consistency, not perfection. Making mistakes is simply a natural <strong class="text-navy-900 bg-amber-100 px-1 rounded">stepping stone</strong> toward real communication.
+            </p>
+          </div>
+
+          <!-- Glossário Interativo -->
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-sm text-navy-900 uppercase tracking-wide mb-3">Vocabulário em Destaque (Glossary)</h4>
+            <div class="grid sm:grid-cols-3 gap-4 text-sm">
+              <div class="bg-white p-3.5 rounded-lg border border-slate-200">
+                <span class="font-bold text-navy-900 block">Valuable life experience</span>
+                <span class="text-slate-600 text-xs">Experiência de vida valiosa</span>
+              </div>
+              <div class="bg-white p-3.5 rounded-lg border border-slate-200">
+                <span class="font-bold text-navy-900 block">Brushing up on</span>
+                <span class="text-slate-600 text-xs">Revisar / praticar algo que já viu antes</span>
+              </div>
+              <div class="bg-white p-3.5 rounded-lg border border-slate-200">
+                <span class="font-bold text-navy-900 block">Stepping stone</span>
+                <span class="text-slate-600 text-xs">Degrau / etapa para alcançar um objetivo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Perguntas para Conversação -->
+          <div class="bg-navy-900 text-white p-5 rounded-xl">
+            <h4 class="font-bold text-gold-400 text-sm uppercase tracking-wide mb-2">Conversation Starter (Para nossa próxima aula):</h4>
+            <ul class="text-sm text-slate-200 space-y-1.5 list-disc list-inside">
+              <li>What motivates you the most to practice English today?</li>
+              <li>Have you ever used English during a trip or at work? How was that experience?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-navy-900 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center font-serif font-bold">DP</span>
+        <div>
+          <span class="text-white font-semibold">Doctor Paul – English Classes</span>
+          <span class="block text-xs text-slate-400">WhatsApp: (11) 95915-6765 • doctorpaulenglishclasses@gmail.com</span>
+        </div>
+      </div>
+      <p class="text-xs text-center sm:text-right">
+        Professor Paulo • Atibaia - SP & Online • Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT DE INTERATIVIDADE -->
+  <script>
+    // Alternância entre Área Aberta e Área do Aluno
+    function switchView(view) {
+      const publicView = document.getElementById('public-view');
+      const memberView = document.getElementById('member-view');
+      const publicNav = document.getElementById('public-nav-links');
+      const btnMember = document.getElementById('btn-member-area');
+      const btnBack = document.getElementById('btn-back-public');
+
+      if (view === 'member') {
+        publicView.classList.add('hidden');
+        memberView.classList.remove('hidden');
+        publicNav.classList.add('hidden');
+        btnMember.classList.add('hidden');
+        btnBack.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        memberView.classList.add('hidden');
+        publicView.classList.remove('hidden');
+        publicNav.classList.remove('hidden');
+        btnMember.classList.remove('hidden');
+        btnBack.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Modal Login Área de Membros
+    function openMemberLogin() {
+      document.getElementById('login-modal').classList.remove('hidden');
+    }
+    function closeMemberLogin() {
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+    function handleMemberLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('student-name-input').value.trim();
+      if (name) {
+        document.getElementById('display-student-name').textContent = name;
+      }
+      closeMemberLogin();
+      switchView('member');
+    }
+
+    // Abas da Área de Membros
+    function switchMemberTab(tabName) {
+      const tabs = ['videos', 'grammar', 'listening', 'reading'];
+      tabs.forEach(t => {
+        const panel = document.getElementById('panel-' + t);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-white', 'text-slate-700');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('tab-active');
+          btn.classList.add('bg-white', 'text-slate-700');
         }
+      });
+    }
 
-        function selectQuizAnswer(selectedIndex) {
-            if (selectedIndex === quizQuestions[currentQuizIndex].correct) {
-                quizScore++;
-            }
-            currentQuizIndex++;
-            if (currentQuizIndex < quizQuestions.length) {
-                renderQuizQuestion();
-            } else {
-                showQuizResult();
-            }
+    // Filtro de Vídeos
+    function filterVideos(category) {
+      const cards = document.querySelectorAll('.video-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
         }
+      });
+    }
 
-        function showQuizResult() {
-            document.getElementById('quiz-question-box').classList.add('hidden');
-            const resultBox = document.getElementById('quiz-result-box');
-            resultBox.classList.remove('hidden');
-            document.getElementById('quiz-step-label').textContent = "Teste Concluído!";
-            document.getElementById('quiz-percent-label').textContent = "100%";
-            document.getElementById('quiz-progress-bar').style.width = "100%";
+    // Barra de Progresso do Aluno
+    function updateProgress() {
+      const checks = document.querySelectorAll('.lesson-check');
+      const total = 6;
+      let done = 0;
+      checks.forEach(c => { if (c.checked) done++; });
+      document.getElementById('progress-counter').textContent = `${done} / ${total}`;
+      const pct = Math.min(100, Math.round((done / total) * 100));
+      document.getElementById('progress-bar').style.width = pct + '%';
+    }
 
-            let level = "";
-            let rec = "";
+    // Teste de Nivelamento
+    document.getElementById('placement-quiz').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let score = 0;
+      for (let i = 1; i <= 6; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected) score += parseInt(selected.value, 10);
+      }
 
-            if (quizScore <= 2) {
-                level = "Nível Iniciante (A1 - Primeiros Passos)";
-                rec = "Você está no momento ideal para construir sua base com segurança! Vamos começar do 'Hey, Hi, Hello' com foco em pronúncia e frases úteis do dia a dia, sem medo de errar.";
-            } else if (quizScore <= 4) {
-                level = "Nível Pré-Intermediário / Intermediário (A2 - B1)";
-                rec = "Você já reconhece estruturas importantes! Nosso foco será destravar sua conversação, ganhar agilidade auditiva e expandir vocabulário para viagens e trabalho.";
-            } else {
-                level = "Nível Intermediário Superior / Avançado (B2 - C1)";
-                rec = "Excelente domínio estrutural! Podemos focar em fluência natural, inglês corporativo (Business), preparação para entrevistas e debates sobre temas atuais.";
-            }
+      let levelTitle = '';
+      let levelDesc = '';
 
-            document.getElementById('result-level-title').textContent = level;
-            document.getElementById('result-score-text').textContent = `Você acertou ${quizScore} de ${quizQuestions.length} questões.`;
-            document.getElementById('result-recommendation').textContent = rec;
-        }
+      if (score <= 3) {
+        levelTitle = 'Nível Iniciante (A1 – Primeiros Passos)';
+        levelDesc = 'Você está no momento ideal para construir uma base segura desde o "Hey, Hi, Hello", ganhando vocabulário essencial e confiança para falar sem medo.';
+      } else if (score <= 8) {
+        levelTitle = 'Nível Básico / Pré-Intermediário (A2 – Em Evolução)';
+        levelDesc = 'Você já reconhece estruturas importantes! Nosso foco será destravar a conversação para viagens, dia a dia e ampliar seu vocabulário ativo.';
+      } else {
+        levelTitle = 'Nível Intermediário / Avançado (B1/B2 – Conversação & Fluência)';
+        levelDesc = 'Ótima base gramatical e de compreensão! Podemos focar em conversação avançada, Business English, entrevistas de emprego e naturalidade na fala.';
+      }
 
-        function resetQuiz() {
-            currentQuizIndex = 0;
-            quizScore = 0;
-            document.getElementById('quiz-result-box').classList.add('hidden');
-            document.getElementById('quiz-question-box').classList.remove('hidden');
-            renderQuizQuestion();
-        }
+      document.getElementById('result-title').textContent = levelTitle;
+      document.getElementById('result-desc').textContent = levelDesc;
+      const msg = encodeURIComponent(`Olá Professor Paulo! Fiz o Teste de Nivelamento no site Doctor Paul e meu resultado foi: ${levelTitle}. Gostaria de agendar uma aula experimental!`);
+      document.getElementById('result-whatsapp').href = `https://wa.me/5511959156765?text=${msg}`;
+      document.getElementById('quiz-result').classList.remove('hidden');
+      document.getElementById('quiz-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
 
-        // -------------------- VÍDEOS DE AMOSTRA (ÁREA ABERTA) --------------------
-        const sampleVideos = [
-            {
-                badge: "Amostra Grátis • Dica #1",
-                title: "Pare de traduzir ao pé da letra: Make vs. Do",
-                summary: "Use 'DO' para tarefas, obrigações e atividades gerais (do homework, do business, do the dishes). Use 'MAKE' quando você cria, produz ou gera um resultado (make coffee, make a decision, make a reservation)."
-            },
-            {
-                badge: "Amostra Grátis • Dica #2",
-                title: "Como destravar no primeiro 'Hello' em viagens e reuniões",
-                summary: "Aprenda o trio de ouro da primeira impressão: Cumprimento + Nome/Origem + Pergunta aberta simples ('Hi! I'm Paulo from Brazil. How is your day going?')."
-            }
-        ];
+    // Amostra Grátis
+    function playSampleLesson(id) {
+      document.getElementById(id + '-notes').classList.remove('hidden');
+      document.getElementById(id + '-status').textContent = 'Resumo desbloqueado abaixo! (Substitua pelo iframe do seu vídeo do YouTube)';
+    }
 
-        function openSampleVideoModal(index) {
-            const v = sampleVideos[index];
-            document.getElementById('vmodal-badge').textContent = v.badge;
-            document.getElementById('vmodal-title').textContent = v.title;
-            document.getElementById('vmodal-summary').textContent = v.summary;
-            document.getElementById('video-modal').classList.remove('hidden');
-        }
+    // Exercícios de Gramática
+    function checkGrammar(btn, isCorrect) {
+      const container = btn.parentElement.parentElement;
+      const feedback = container.querySelector('.grammar-feedback');
+      feedback.classList.remove('hidden', 'text-emerald-600', 'text-rose-600');
+      if (isCorrect) {
+        feedback.textContent = '✓ Correto! Muito bem.';
+        feedback.classList.add('text-emerald-600');
+      } else {
+        feedback.textContent = '✗ Quase lá! Tente a outra opção.';
+        feedback.classList.add('text-rose-600');
+      }
+    }
 
-        // -------------------- NAVEGAÇÃO ENTRE ÁREA ABERTA E ÁREA DE MEMBROS --------------------
-        let isMemberLogged = false;
+    // Listening (Web Speech API)
+    const dialogues = {
+      dialogue1: "Hi there! Welcome to Central Coffee. What can I get started for you today? ... Good morning! Could I have a medium cappuccino and a croissant, please? ... Sure thing. Is that for here or to go? ... To go, please. Thank you!",
+      dialogue2: "Hello Paul, do you have a few minutes to review the project timeline? ... Hi Sarah. I'm in a call right now, but does two o'clock work for you? ... Two o'clock works great. I'll send you the meeting link shortly."
+    };
 
-        function openMemberAccess() {
-            if (isMemberLogged) {
-                switchView('member');
-            } else {
-                document.getElementById('login-modal').classList.remove('hidden');
-            }
-        }
+    function speakDialogue(key, rate) {
+      if (!('speechSynthesis' in window)) {
+        alert('Seu navegador não suporta leitura de áudio automática. Abra a transcrição abaixo!');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(dialogues[key]);
+      utterance.lang = 'en-US';
+      utterance.rate = rate;
+      window.speechSynthesis.speak(utterance);
+    }
 
-        function handleMemberLogin(e) {
-            e.preventDefault();
-            enterMemberDemo();
-        }
+    function stopDialogue() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
 
-        function enterMemberDemo() {
-            isMemberLogged = true;
-            closeModal('login-modal');
-            switchView('member');
-        }
+    function toggleTranscript(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
 
-        function switchView(view) {
-            const publicView = document.getElementById('public-view');
-            const memberView = document.getElementById('member-view');
-            const publicNav = document.getElementById('public-nav-links');
-            const btnBack = document.getElementById('btn-back-public');
-            const btnLabel = document.getElementById('btn-portal-label');
+    // Formulário de Contato (WhatsApp e E-mail)
+    function getContactFormData() {
+      const name = document.getElementById('contact-name').value.trim();
+      const phone = document.getElementById('contact-phone').value.trim();
+      const goal = document.getElementById('contact-goal').value;
+      const message = document.getElementById('contact-message').value.trim();
 
-            if (view === 'member') {
-                publicView.classList.add('hidden');
-                memberView.classList.remove('hidden');
-                publicNav.classList.add('hidden');
-                btnBack.classList.remove('hidden');
-                btnBack.classList.add('flex');
-                btnLabel.textContent = "Espaço do Aluno";
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                memberView.classList.add('hidden');
-                publicView.classList.remove('hidden');
-                publicNav.classList.remove('hidden');
-                btnBack.classList.add('hidden');
-                btnBack.classList.remove('flex');
-                btnLabel.textContent = "Área do Aluno";
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
+      if (!name || !phone) {
+        alert('Por favor, preencha seu Nome e seu WhatsApp antes de enviar.');
+        return null;
+      }
+      return { name, phone, goal, message };
+    }
 
-        function ensurePublicView() {
-            if (!document.getElementById('member-view').classList.contains('hidden')) {
-                switchView('public');
-            }
-        }
+    function sendContactViaWhatsApp() {
+      const data = getContactFormData();
+      if (!data) return;
 
-        function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        }
+      const text = `Olá Professor Paulo! Vim pelo site Doctor Paul English Classes.\n\n*Nome:* ${data.name}\n*WhatsApp:* ${data.phone}\n*Objetivo:* ${data.goal}\n*Mensagem:* ${data.message || 'Gostaria de agendar uma aula experimental.'}`;
+      const url = `https://wa.me/5511959156765?text=${encodeURIComponent(text)}`;
+      document.getElementById('contact-feedback').classList.remove('hidden');
+      window.open(url, '_blank');
+    }
 
-        function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
-        }
+    function sendContactViaEmail() {
+      const data = getContactFormData();
+      if (!data) return;
 
-        function handleContactSubmit(e) {
-            e.preventDefault();
-            document.getElementById('contact-feedback').classList.remove('hidden');
-            e.target.reset();
-        }
-
-        // -------------------- CONTEÚDO DA ÁREA DE MEMBROS --------------------
-        const memberVideos = [
-            {
-                id: 1,
-                title: "Aula 01: Cumprimentos Reais & Primeiras Conversas (Hey, Hi, Hello)",
-                category: "Iniciante",
-                duration: "06:20",
-                watched: true,
-                notes: "Como soar natural ao conhecer pessoas, perguntar como estão e responder além do clássico 'I'm fine, thanks'."
-            },
-            {
-                id: 2,
-                title: "Aula 02: Sobrevivência no Aeroporto e Hotel (Especial Viagens 50+)",
-                category: "Business & Viagens",
-                duration: "08:45",
-                watched: false,
-                notes: "Vocabulário essencial para check-in, imigração, pedir ajuda com bagagem e reservar mesas."
-            },
-            {
-                id: 3,
-                title: "Aula 03: Present Perfect sem mistério — Experiências de Vida",
-                category: "Intermediário",
-                duration: "07:10",
-                watched: false,
-                notes: "Quando usar 'Have you ever...' em entrevistas de emprego e conversas informais."
-            },
-            {
-                id: 4,
-                title: "Aula 04: Inglês para Reuniões e Entrevistas de Emprego",
-                category: "Business & Viagens",
-                duration: "09:15",
-                watched: false,
-                notes: "Como apresentar sua trajetória profissional ('Tell me about yourself') com clareza e confiança."
-            }
-        ];
-
-        function renderMemberVideos(filter = 'all') {
-            const grid = document.getElementById('videos-grid');
-            grid.innerHTML = '';
-
-            const filtered = filter === 'all' ? memberVideos : memberVideos.filter(v => v.category === filter);
-
-            filtered.forEach(video => {
-                const card = document.createElement('div');
-                card.className = "bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between";
-                card.innerHTML = `
-                    <div>
-                        <div class="aspect-video bg-navy-900 relative flex items-center justify-center cursor-pointer group" onclick="openMemberVideoPlayer(${video.id})">
-                            <div class="w-14 h-14 rounded-full bg-amber-500 text-navy-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition">
-                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-950/80 text-amber-400 text-xs font-bold">${video.category}</span>
-                            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 text-white text-xs font-mono">${video.duration}</span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="font-bold text-lg text-navy-900">${video.title}</h3>
-                            <p class="text-sm text-slate-600 mt-2 leading-relaxed">${video.notes}</p>
-                        </div>
-                    </div>
-                    <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-                        <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold ${video.watched ? 'text-emerald-700' : 'text-slate-600'}">
-                            <input type="checkbox" ${video.watched ? 'checked' : ''} onchange="toggleVideoWatched(${video.id})" class="w-4 h-4 rounded text-amber-500 focus:ring-0">
-                            <span>${video.watched ? 'Concluído ✓' : 'Marcar como assistido'}</span>
-                        </label>
-                        <button onclick="openMemberVideoPlayer(${video.id})" class="text-xs font-bold text-navy-800 hover:text-amber-600">Assistir Vídeo →</button>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-
-            updateMemberProgress();
-        }
-
-        function filterVideos(category) {
-            document.querySelectorAll('.vfilter-btn').forEach(btn => {
-                if (btn.textContent === category || (category === 'all' && btn.textContent === 'Todos')) {
-                    btn.className = "vfilter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-800 text-white";
-                } else {
-                    btn.className = "vfilter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
-                }
-            });
-            renderMemberVideos(category);
-        }
-
-        function toggleVideoWatched(id) {
-            const v = memberVideos.find(item => item.id === id);
-            if (v) v.watched = !v.watched;
-            renderMemberVideos();
-        }
-
-        function updateMemberProgress() {
-            const watchedCount = memberVideos.filter(v => v.watched).length;
-            const total = memberVideos.length;
-            const pct = Math.round((watchedCount / total) * 100);
-            document.getElementById('member-progress-text').textContent = `${watchedCount} de ${total} vídeos concluídos`;
-            document.getElementById('member-progress-bar').style.width = `${pct}%`;
-        }
-
-        function openMemberVideoPlayer(id) {
-            const v = memberVideos.find(item => item.id === id);
-            if (!v) return;
-            document.getElementById('vmodal-badge').textContent = `Vídeos do Doctor • ${v.category}`;
-            document.getElementById('vmodal-title').textContent = v.title;
-            document.getElementById('vmodal-summary').textContent = v.notes;
-            document.getElementById('video-modal').classList.remove('hidden');
-        }
-
-        // -------------------- ABA GRAMÁTICA --------------------
-        const grammarCards = [
-            {
-                title: "Simple Present: Rotina & Fatos",
-                level: "Iniciante",
-                rule: "Usado para hábitos, rotinas e verdades gerais. Lembre-se de adicionar -S nos verbos para He, She, It.",
-                examples: [
-                    "I teach English in Atibaia. (Eu ensino inglês em Atibaia.)",
-                    "She travels abroad twice a year. (Ela viaja para o exterior duas vezes por ano.)"
-                ],
-                miniQuestion: "Qual está correto? 'He ______ coffee every morning.'",
-                miniOptions: ["drink", "drinks"],
-                miniAnswer: 1
-            },
-            {
-                title: "Modal Verbs: Polidez em Viagens e Trabalho",
-                level: "Intermediário / Viagens",
-                rule: "Use 'Could' e 'Would' para transformar pedidos diretos em solicitações educadas e profissionais.",
-                examples: [
-                    "Could you help me with my luggage? (Você poderia me ajudar com minha bagagem?)",
-                    "I would like to schedule a meeting. (Eu gostaria de agendar uma reunião.)"
-                ],
-                miniQuestion: "Qual é mais educado em um restaurante?",
-                miniOptions: ["I want water.", "I would like some water, please."],
-                miniAnswer: 1
-            }
-        ];
-
-        function renderGrammar() {
-            const grid = document.getElementById('grammar-grid');
-            grid.innerHTML = '';
-            grammarCards.forEach((g, idx) => {
-                const div = document.createElement('div');
-                div.className = "bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4";
-                div.innerHTML = `
-                    <div class="flex justify-between items-center">
-                        <span class="px-3 py-1 rounded-full bg-navy-800/10 text-navy-800 text-xs font-bold">${g.level}</span>
-                        <span class="text-xs text-slate-400 font-semibold">Cheat Sheet #0${idx + 1}</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-navy-900">${g.title}</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">${g.rule}</p>
-                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-2">
-                        <span class="block text-xs font-bold uppercase text-amber-600">Exemplos Práticos:</span>
-                        ${g.examples.map(ex => `<p class="text-sm text-slate-800 font-medium">• ${ex}</p>`).join('')}
-                    </div>
-                    <div class="pt-2">
-                        <p class="text-xs font-bold text-navy-900 mb-2">⚡ Prática Rápida: ${g.miniQuestion}</p>
-                        <div class="flex gap-2">
-                            ${g.miniOptions.map((opt, oIdx) => `
-                                <button onclick="checkGrammarMini(this, ${oIdx === g.miniAnswer})" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold hover:bg-slate-100 transition">
-                                    ${opt}
-                                </button>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-                grid.appendChild(div);
-            });
-        }
-
-        function checkGrammarMini(btn, isCorrect) {
-            if (isCorrect) {
-                btn.className = "px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold";
-                btn.textContent += " ✓ Correto!";
-            } else {
-                btn.className = "px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold";
-                btn.textContent += " ✕ Tente o outro";
-            }
-        }
-
-        // -------------------- ABA LISTENING (COM ÁUDIO SINTETIZADO WEB SPEECH) --------------------
-        const listeningExercises = [
-            {
-                id: 1,
-                title: "Diálogo #1: Check-in no Hotel (Viagens)",
-                level: "Iniciante / Viagens",
-                script: "Good evening! Welcome to the Grand Hotel. Do you have a reservation? Yes, I do. My name is Paulo Silva. I booked a room for three nights.",
-                translation: "Boa noite! Bem-vindo ao Grand Hotel. O senhor tem uma reserva? Sim, eu tenho. Meu nome é Paulo Silva. Reservei um quarto por três noites.",
-                question: "Por quantas noites o hóspede reservou o quarto?",
-                options: ["Duas noites", "Três noites", "Uma semana"],
-                answer: 1
-            },
-            {
-                id: 2,
-                title: "Diálogo #2: Apresentação em Entrevista (Business)",
-                level: "Intermediário",
-                script: "Thank you for having me today. I have over ten years of experience leading communication projects and working with diverse teams.",
-                translation: "Obrigado por me receberem hoje. Tenho mais de dez anos de experiência liderando projetos de comunicação e trabalhando com equipes diversas.",
-                question: "Quantos anos de experiência o candidato menciona?",
-                options: ["Mais de 10 anos", "Menos de 5 anos", "Exatamente 2 anos"],
-                answer: 0
-            }
-        ];
-
-        function renderListening() {
-            const container = document.getElementById('listening-list');
-            container.innerHTML = '';
-            listeningExercises.forEach(item => {
-                const card = document.createElement('div');
-                card.className = "bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5";
-                card.innerHTML = `
-                    <div class="flex flex-wrap justify-between items-center gap-3">
-                        <div>
-                            <span class="text-xs font-bold text-amber-600 uppercase">${item.level}</span>
-                            <h3 class="text-xl font-bold text-navy-900">${item.title}</h3>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="speakEnglish('${item.script.replace(/'/g, "\\'")}', 1.0)" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs font-bold flex items-center gap-1.5 transition">
-                                <span>▶ Ouvir Normal (1.0x)</span>
-                            </button>
-                            <button onclick="speakEnglish('${item.script.replace(/'/g, "\\'")}', 0.72)" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5 transition">
-                                <span>🐢 Ouvir Devagar (0.75x)</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div>
-                        <button onclick="toggleTranscript(${item.id})" class="text-xs font-bold text-navy-800 underline hover:text-amber-600">
-                            Mostrar / Ocultar Transcrição (Script)
-                        </button>
-                        <div id="script-${item.id}" class="hidden mt-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                            <p class="text-sm font-semibold text-navy-900">"${item.script}"</p>
-                            <p class="text-xs text-slate-500 italic">${item.translation}</p>
-                        </div>
-                    </div>
-
-                    <div class="pt-2 border-t border-slate-100">
-                        <p class="text-xs font-bold text-slate-700 mb-2">Compreensão Auditiva: ${item.question}</p>
-                        <div class="flex flex-wrap gap-2">
-                            ${item.options.map((opt, idx) => `
-                                <button onclick="checkGrammarMini(this, ${idx === item.answer})" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold hover:bg-slate-100 transition">
-                                    ${opt}
-                                </button>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function speakEnglish(text, rate) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'en-US';
-                utterance.rate = rate;
-                window.speechSynthesis.speak(utterance);
-            }
-        }
-
-        function toggleTranscript(id) {
-            document.getElementById(`script-${id}`).classList.toggle('hidden');
-        }
-
-        // -------------------- ABA READING --------------------
-        const readingPassages = [
-            {
-                title: "Why Learning a Language After 50 is a Superpower",
-                level: "Leitura & Cultura",
-                text: "Many adults believe that learning English is only for teenagers. However, mature students bring life experience, focus, and clear goals. Whether for traveling abroad or keeping the brain active, practicing conversation every week builds confidence step by step.",
-                glossary: [
-                    { word: "However", meaning: "No entanto / Contudo" },
-                    { word: "Mature students", meaning: "Estudantes maduros (50+)" },
-                    { word: "Traveling abroad", meaning: "Viajar para o exterior" },
-                    { word: "Step by step", meaning: "Passo a passo" }
-                ]
-            },
-            {
-                title: "Preparing for an International Job Interview",
-                level: "Business English",
-                text: "When interviewers ask about your background, avoid memorizing robotic speeches. Focus on clear achievements, problem-solving skills, and how your previous experience adds value to the company.",
-                glossary: [
-                    { word: "Background", meaning: "Histórico / Trajetória profissional" },
-                    { word: "Achievements", meaning: "Conquistas / Resultados" },
-                    { word: "Adds value", meaning: "Agrega valor" }
-                ]
-            }
-        ];
-
-        function renderReading() {
-            const grid = document.getElementById('reading-grid');
-            grid.innerHTML = '';
-            readingPassages.forEach(r => {
-                const card = document.createElement('div');
-                card.className = "bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4";
-                card.innerHTML = `
-                    <span class="inline-block px-3 py-1 rounded-full bg-terracotta-500/15 text-terracotta-600 text-xs font-bold">${r.level}</span>
-                    <h3 class="font-serif text-2xl font-bold text-navy-900">${r.title}</h3>
-                    <p class="text-slate-700 leading-relaxed text-base bg-slate-50 p-5 rounded-2xl border border-slate-200/80">
-                        "${r.text}"
-                    </p>
-                    <div>
-                        <span class="block text-xs font-bold uppercase text-navy-800 mb-2">📚 Vocabulário-Chave (Glossary):</span>
-                        <div class="grid sm:grid-cols-2 gap-2">
-                            ${r.glossary.map(g => `
-                                <div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200/70 text-xs">
-                                    <strong class="text-navy-900">${g.word}:</strong> <span class="text-slate-600">${g.meaning}</span>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        // -------------------- ALTERNÂNCIA DE ABAS NA ÁREA DE MEMBROS --------------------
-        function switchMemberTab(tabName) {
-            document.querySelectorAll('.member-panel').forEach(p => p.classList.add('hidden'));
-            document.getElementById(`panel-${tabName}`).classList.remove('hidden');
-
-            document.querySelectorAll('.member-tab').forEach(btn => {
-                btn.className = "member-tab px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2 bg-white/10 text-white hover:bg-white/20 transition";
-            });
-            document.getElementById(`tab-${tabName}`).className = "member-tab px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2 bg-amber-500 text-navy-950 shadow transition";
-        }
-
-        // Inicialização ao carregar a página
-        window.onload = function() {
-            renderQuizQuestion();
-            renderMemberVideos();
-            renderGrammar();
-            renderListening();
-            renderReading();
-        };
-    </script>
+      const subject = `Contato pelo Site Doctor Paul - ${data.name} (${data.goal})`;
+      const body = `Olá Professor Paulo,\n\nRecebi seu contato através do site Doctor Paul - English Classes:\n\nNome: ${data.name}\nWhatsApp: ${data.phone}\nObjetivo: ${data.goal}\nMensagem: ${data.message || 'Gostaria de agendar uma aula experimental.'}`;
+      const mailto = `mailto:doctorpaulenglishclasses@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      document.getElementById('contact-feedback').classList.remove('hidden');
+      window.location.href = mailto;
+    }
+  </script>
 </body>
 </html>
