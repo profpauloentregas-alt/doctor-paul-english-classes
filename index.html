@@ -38,10 +38,6 @@
       color: #ffffff;
       border-color: #0f233c;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-navy-900">
@@ -50,15 +46,9 @@
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
-        <!-- Logo -->
+        <!-- Logomarca no topo esquerdo -->
         <a href="#" onclick="switchView('public')" class="flex items-center gap-3 group">
-          <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center font-serif font-bold text-xl shadow-md group-hover:bg-navy-800 transition">
-            DP
-          </div>
-          <div>
-            <span class="block font-serif font-bold text-xl text-navy-900 leading-none">Doctor Paul</span>
-            <span class="block text-xs font-semibold tracking-widest uppercase text-amber-600 mt-1">English Classes</span>
-          </div>
+          <img src="professor-paulo1.png" alt="Doctor Paul Logo" class="h-10 w-auto object-contain">
         </a>
 
         <!-- Links Área Aberta -->
@@ -115,17 +105,13 @@
                 Fazer Teste de Nivelamento
               </a>
             </div>
-            <div class="pt-4 flex flex-wrap items-center gap-6 text-sm text-slate-400">
-              <span class="flex items-center gap-2"><strong class="text-gold-400">✓</strong> Material em apostilas sem custo</span>
-              <span class="flex items-center gap-2"><strong class="text-gold-400">✓</strong> Portal com vídeos do Doctor</span>
-            </div>
           </div>
 
-          <!-- Card Destaque Professor com Foto PNG atualizada -->
+          <!-- Card Destaque Professor com Foto Real do Professor (professor-paulo.png) -->
           <div class="lg:col-span-5">
             <div class="bg-navy-900 border border-navy-700/80 rounded-2xl p-8 shadow-2xl relative">
               <div class="flex items-center gap-4 mb-6">
-                <img src="professor-paulo1.png" alt="Professor Paulo" class="w-16 h-16 rounded-2xl object-cover border-2 border-gold-400 shadow-inner bg-navy-950">
+                <img src="professor-paulo.png" alt="Professor Paulo" class="w-16 h-16 rounded-2xl object-cover border-2 border-gold-400 shadow-inner bg-navy-950">
                 <div>
                   <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Seu Professor</span>
                   <h2 class="text-2xl font-bold text-white">Professor Paulo</h2>
@@ -312,10 +298,6 @@
           <span class="text-amber-600 font-bold text-xs uppercase tracking-widest">Descubra seu ponto de partida</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Teste Rápido de Nivelamento</h2>
           <p class="text-slate-600 mt-2">Responda 6 perguntas rápidas para avaliarmos seu perfil antes da nossa conversa.</p>
-          
-          <div class="max-w-2xl mx-auto mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
-            ⚠️ <strong>Aviso importante:</strong> O resultado deste teste é uma <strong>estimativa rápida</strong>. Ele avalia apenas parte da compreensão, leitura e gramática — <em>não avalia a fala nem a escuta (listening)</em>, que serão analisadas detalhadamente pelo Professor Paulo na nossa conversa inicial.
-          </div>
         </div>
 
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
@@ -538,254 +520,8 @@
           Entrar no Portal de Estudos
         </button>
       </form>
-      <p class="text-xs text-center text-slate-500 mt-4">
-        Ainda não é aluno? <a href="#contato" onclick="closeMemberLogin()" class="text-amber-600 font-semibold underline">Consulte valores e horários</a>.
-      </p>
     </div>
   </div>
-
-  <!-- ===================================================================== -->
-  <!-- VIEW 2: ÁREA DE MEMBROS (PORTAL DO ALUNO COMPLETO)                    -->
-  <!-- ===================================================================== -->
-  <section id="member-view" class="hidden min-h-screen bg-slate-50 pb-20">
-    <div class="bg-navy-900 text-white py-10 border-b border-navy-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Portal Exclusivo de Acompanhamento</span>
-          <h1 class="font-serif text-3xl font-bold mt-1">Welcome back, <span id="display-student-name" class="text-gold-400">Student</span>!</h1>
-          <p class="text-sm text-slate-300 mt-1">Acesse suas apostilas digitais, vídeos do Doctor e trilhas de estudo abaixo.</p>
-        </div>
-        <div class="bg-navy-950/80 border border-navy-700 rounded-xl px-5 py-3.5 flex items-center gap-4">
-          <div>
-            <span class="block text-xs text-slate-400">Aulas Concluídas</span>
-            <span id="progress-counter" class="text-xl font-bold text-gold-400">1 / 6</span>
-          </div>
-          <div class="w-28 h-2.5 bg-navy-800 rounded-full overflow-hidden">
-            <div id="progress-bar" class="h-full bg-gold-400 transition-all duration-300" style="width: 16%"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-      <div class="flex flex-wrap gap-3 border-b border-slate-200 pb-4">
-        <button onclick="switchMemberTab('videos')" id="tab-videos" class="tab-active px-5 py-3 rounded-xl border border-slate-300 font-bold text-sm flex items-center gap-2 transition cursor-pointer">
-          <span>🎬</span> Vídeos do Doctor
-        </button>
-        <button onclick="switchMemberTab('grammar')" id="tab-grammar" class="bg-white text-slate-700 hover:bg-slate-100 px-5 py-3 rounded-xl border border-slate-300 font-bold text-sm flex items-center gap-2 transition cursor-pointer">
-          <span>📘</span> Gramática & Apostilas
-        </button>
-        <button onclick="switchMemberTab('listening')" id="tab-listening" class="bg-white text-slate-700 hover:bg-slate-100 px-5 py-3 rounded-xl border border-slate-300 font-bold text-sm flex items-center gap-2 transition cursor-pointer">
-          <span>🎧</span> Listening
-        </button>
-        <button onclick="switchMemberTab('reading')" id="tab-reading" class="bg-white text-slate-700 hover:bg-slate-100 px-5 py-3 rounded-xl border border-slate-300 font-bold text-sm flex items-center gap-2 transition cursor-pointer">
-          <span>📖</span> Reading
-        </button>
-      </div>
-
-      <div id="panel-videos" class="mt-8 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="font-serif text-2xl font-bold text-navy-900">Vídeos Explicativos do Doctor Paul</h2>
-            <p class="text-sm text-slate-600">Pílulas diretas ao ponto gravadas para você revisar antes ou depois das nossas aulas.</p>
-          </div>
-          <div class="flex gap-2 text-xs font-semibold flex-wrap">
-            <button onclick="filterVideos('all')" class="px-3 py-1.5 rounded-lg bg-navy-900 text-white cursor-pointer">Todos</button>
-            <button onclick="filterVideos('Iniciante')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer">Iniciante</button>
-            <button onclick="filterVideos('Intermediário')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer">Intermediário</button>
-            <button onclick="filterVideos('Viagens & Business')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer">Viagens & Business</button>
-          </div>
-        </div>
-
-        <div id="videos-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="video-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between" data-category="Iniciante">
-            <div>
-              <div class="aspect-video bg-navy-900 p-5 flex flex-col justify-between text-white relative">
-                <span class="self-start px-2.5 py-1 rounded bg-gold-500 text-navy-950 text-xs font-bold">Iniciante</span>
-                <div>
-                  <p class="text-xs text-gold-400 font-semibold">Aula #01 • 6 min</p>
-                  <h3 class="font-serif font-bold text-lg leading-snug mt-0.5">Verbo To Be sem decoreba: apresentando você e sua família</h3>
-                </div>
-              </div>
-              <div class="p-5">
-                <p class="text-sm text-slate-600">Como montar frases afirmativas, negativas e perguntas reais para o primeiro contato em inglês.</p>
-              </div>
-            </div>
-            <div class="px-5 pb-5 flex items-center justify-between border-t border-slate-100 pt-3">
-              <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                <input type="checkbox" checked onchange="updateProgress()" class="lesson-check accent-emerald-600 w-4 h-4"> Concluída
-              </label>
-              <button onclick="alert('Espaço pronto para incorporar o link do seu vídeo no YouTube (Não Listado) ou Vimeo!')" class="text-xs font-bold text-navy-900 hover:text-amber-600 cursor-pointer">Assistir Vídeo →</button>
-            </div>
-          </div>
-
-          <div class="video-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between" data-category="Intermediário">
-            <div>
-              <div class="aspect-video bg-navy-900 p-5 flex flex-col justify-between text-white">
-                <span class="self-start px-2.5 py-1 rounded bg-amber-200 text-navy-950 text-xs font-bold">Intermediário</span>
-                <div>
-                  <p class="text-xs text-gold-400 font-semibold">Aula #02 • 8 min</p>
-                  <h3 class="font-serif font-bold text-lg leading-snug mt-0.5">DO vs. MAKE: Nunca mais confunda na hora de falar</h3>
-                </div>
-              </div>
-              <div class="p-5">
-                <p class="text-sm text-slate-600">As combinações mais usadas no trabalho e em casa (<em>make a decision, do homework, make a reservation</em>).</p>
-              </div>
-            </div>
-            <div class="px-5 pb-5 flex items-center justify-between border-t border-slate-100 pt-3">
-              <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                <input type="checkbox" onchange="updateProgress()" class="lesson-check accent-emerald-600 w-4 h-4"> Marcar concluída
-              </label>
-              <button onclick="alert('Espaço pronto para incorporar o link do seu vídeo no YouTube (Não Listado) ou Vimeo!')" class="text-xs font-bold text-navy-900 hover:text-amber-600 cursor-pointer">Assistir Vídeo →</button>
-            </div>
-          </div>
-
-          <div class="video-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between" data-category="Viagens & Business">
-            <div>
-              <div class="aspect-video bg-navy-900 p-5 flex flex-col justify-between text-white">
-                <span class="self-start px-2.5 py-1 rounded bg-emerald-400 text-navy-950 text-xs font-bold">Viagens & Business</span>
-                <div>
-                  <p class="text-xs text-gold-400 font-semibold">Aula #03 • 9 min</p>
-                  <h3 class="font-serif font-bold text-lg leading-snug mt-0.5">Entrevista de Emprego: Como responder "Tell me about yourself"</h3>
-                </div>
-              </div>
-              <div class="p-5">
-                <p class="text-sm text-slate-600">Roteiro em 3 passos (Presente, Passado e Futuro) para causar excelente impressão em recrutadores.</p>
-              </div>
-            </div>
-            <div class="px-5 pb-5 flex items-center justify-between border-t border-slate-100 pt-3">
-              <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                <input type="checkbox" onchange="updateProgress()" class="lesson-check accent-emerald-600 w-4 h-4"> Marcar concluída
-              </label>
-              <button onclick="alert('Espaço pronto para incorporar o link do seu vídeo no YouTube (Não Listado) ou Vimeo!')" class="text-xs font-bold text-navy-900 hover:text-amber-600 cursor-pointer">Assistir Vídeo →</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="panel-grammar" class="hidden mt-8 space-y-6">
-        <div>
-          <h2 class="font-serif text-2xl font-bold text-navy-900">Guias Rápidos de Gramática & Apostilas</h2>
-          <p class="text-sm text-slate-600">Capítulos de apoio liberados a cada aula para destravar sua comunicação.</p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">Tempos Verbais</span>
-              <span class="text-xs text-slate-400">Capítulo #01</span>
-            </div>
-            <h3 class="text-xl font-bold text-navy-900">Simple Present vs. Present Continuous</h3>
-            <div class="bg-slate-50 p-4 rounded-xl text-sm space-y-2 border border-slate-200/70">
-              <p><strong class="text-navy-900">Simple Present (Rotina / Fatos):</strong><br><em>"I work in Atibaia."</em> / <em>"She drinks coffee every morning."</em></p>
-              <p><strong class="text-amber-700">Present Continuous (Agora / Temporário):</strong><br><em>"I am studying English with Doctor Paul right now."</em></p>
-            </div>
-            <div class="pt-2">
-              <p class="text-xs font-bold uppercase text-slate-500 mb-2">Prática Rápida:</p>
-              <p class="text-sm text-slate-700 mb-2">Complete: <em>"Listen! Someone _____ at the door."</em></p>
-              <div class="flex gap-2">
-                <button onclick="checkGrammar(this, false)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 cursor-pointer">knocks</button>
-                <button onclick="checkGrammar(this, true)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 cursor-pointer">is knocking</button>
-              </div>
-              <p class="grammar-feedback text-xs font-semibold mt-2 hidden"></p>
-            </div>
-          </div>
-
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold">Preposições</span>
-              <span class="text-xs text-slate-400">Capítulo #02</span>
-            </div>
-            <h3 class="text-xl font-bold text-navy-900">IN, ON e AT para Tempo e Lugar</h3>
-            <div class="bg-slate-50 p-4 rounded-xl text-sm space-y-2 border border-slate-200/70">
-              <p><strong>IN (Geral / Meses / Anos / Cidades):</strong> <em>in July, in 2026, in Brazil.</em></p>
-              <p><strong>ON (Dias / Datas / Ruas):</strong> <em>on Monday, on May 10th, on Main Street.</em></p>
-              <p><strong>AT (Horas exatas / Pontos específicos):</strong> <em>at 7:30 PM, at the airport.</em></p>
-            </div>
-            <div class="pt-2">
-              <p class="text-xs font-bold uppercase text-slate-500 mb-2">Prática Rápida:</p>
-              <p class="text-sm text-slate-700 mb-2">Complete: <em>"Our English class starts _____ 8:00 PM."</em></p>
-              <div class="flex gap-2">
-                <button onclick="checkGrammar(this, false)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 cursor-pointer">on</button>
-                <button onclick="checkGrammar(this, true)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 cursor-pointer">at</button>
-                <button onclick="checkGrammar(this, false)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 cursor-pointer">in</button>
-              </div>
-              <p class="grammar-feedback text-xs font-semibold mt-2 hidden"></p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="panel-listening" class="hidden mt-8 space-y-6">
-        <div>
-          <h2 class="font-serif text-2xl font-bold text-navy-900">Treino de Listening & Shadowing</h2>
-          <p class="text-sm text-slate-600">Ouça os diálogos em velocidade normal e reduzida, depois revele a transcrição para conferir.</p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">Nível Básico • Viagens</span>
-            <h3 class="text-xl font-bold text-navy-900">Dialogue 1: Ordering at a Coffee Shop</h3>
-            <p class="text-sm text-slate-600">Ouça o diálogo entre um cliente e o atendente de uma cafeteria em Nova York.</p>
-            
-            <div class="flex flex-wrap gap-3 pt-1">
-              <button onclick="speakDialogue('dialogue1', 1.0)" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center gap-2 cursor-pointer">▶ Ouvir Normal</button>
-              <button onclick="speakDialogue('dialogue1', 0.72)" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-navy-900 text-xs font-bold flex items-center gap-2 cursor-pointer">🐢 Mais Devagar</button>
-              <button onclick="stopDialogue()" class="px-3 py-2.5 rounded-xl border border-slate-300 text-slate-600 text-xs font-bold cursor-pointer">⏹ Parar</button>
-            </div>
-
-            <div class="pt-2">
-              <button onclick="toggleTranscript('trans1')" class="text-xs font-bold text-amber-700 underline cursor-pointer">Mostrar / Ocultar Transcrição</button>
-              <div id="trans1" class="hidden mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-2 text-slate-700">
-                <p><strong>Barista:</strong> Hi there! Welcome to Central Coffee. What can I get started for you today?</p>
-                <p><strong>Customer:</strong> Good morning! Could I have a medium cappuccino and a croissant, please?</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold">Nível Intermediário • Trabalho</span>
-            <h3 class="text-xl font-bold text-navy-900">Dialogue 2: Scheduling a Meeting</h3>
-            <p class="text-sm text-slate-600">Pratique vocabulário corporativo para confirmar horários e reuniões.</p>
-            
-            <div class="flex flex-wrap gap-3 pt-1">
-              <button onclick="speakDialogue('dialogue2', 1.0)" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center gap-2 cursor-pointer">▶ Ouvir Normal</button>
-              <button onclick="speakDialogue('dialogue2', 0.72)" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-navy-900 text-xs font-bold flex items-center gap-2 cursor-pointer">🐢 Mais Devagar</button>
-              <button onclick="stopDialogue()" class="px-3 py-2.5 rounded-xl border border-slate-300 text-slate-600 text-xs font-bold cursor-pointer">⏹ Parar</button>
-            </div>
-
-            <div class="pt-2">
-              <button onclick="toggleTranscript('trans2')" class="text-xs font-bold text-amber-700 underline cursor-pointer">Mostrar / Ocultar Transcrição</button>
-              <div id="trans2" class="hidden mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-2 text-slate-700">
-                <p><strong>Sarah:</strong> Hello Paul, do you have a few minutes to review the project timeline?</p>
-                <p><strong>Paul:</strong> Hi Sarah. I'm in a call right now, but does two o'clock work for you?</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="panel-reading" class="hidden mt-8 space-y-6">
-        <div>
-          <h2 class="font-serif text-2xl font-bold text-navy-900">Leitura Guiada & Vocabulário</h2>
-          <p class="text-sm text-slate-600">Textos selecionados com glossário de expressões-chave.</p>
-        </div>
-
-        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-            <div>
-              <span class="text-xs font-bold uppercase text-amber-600">Article #01 • Cultura & Comportamento</span>
-              <h3 class="font-serif text-2xl font-bold text-navy-900 mt-1">Why Learning a New Language After 50 Boosts Brain Health</h3>
-            </div>
-          </div>
-
-          <div class="prose max-w-none text-slate-700 leading-relaxed space-y-4 text-base">
-            <p>Many adults believe that learning a foreign language is only easy during childhood. However, recent studies show that adult learners bring <strong class="text-navy-900 bg-amber-100 px-1 rounded">valuable life experience</strong> and better focus to the classroom.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- RODAPÉ -->
   <footer class="bg-navy-950 text-slate-400 border-t border-navy-900 py-10">
@@ -808,20 +544,6 @@
       const publicNav = document.getElementById('public-nav-links');
       const btnMember = document.getElementById('btn-member-area');
       const btnBack = document.getElementById('btn-back-public');
-
-      if (view === 'member') {
-        publicView.classList.add('hidden');
-        memberView.classList.remove('hidden');
-        publicNav.classList.add('hidden');
-        btnMember.classList.add('hidden');
-        btnBack.classList.remove('hidden');
-      } else {
-        memberView.classList.add('hidden');
-        publicView.classList.remove('hidden');
-        publicNav.classList.remove('hidden');
-        btnMember.classList.remove('hidden');
-        btnBack.classList.add('hidden');
-      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -829,40 +551,7 @@
     function closeMemberLogin() { document.getElementById('login-modal').classList.add('hidden'); }
     function handleMemberLogin(e) {
       e.preventDefault();
-      const name = document.getElementById('student-name-input').value.trim();
-      if (name) document.getElementById('display-student-name').textContent = name;
       closeMemberLogin();
-      switchView('member');
-    }
-
-    function switchMemberTab(tabName) {
-      ['videos', 'grammar', 'listening', 'reading'].forEach(t => {
-        const panel = document.getElementById('panel-' + t);
-        const btn = document.getElementById('tab-' + t);
-        if (t === tabName) {
-          panel.classList.remove('hidden');
-          btn.classList.add('tab-active');
-          btn.classList.remove('bg-white', 'text-slate-700');
-        } else {
-          panel.classList.add('hidden');
-          btn.classList.remove('tab-active');
-          btn.classList.add('bg-white', 'text-slate-700');
-        }
-      });
-    }
-
-    function filterVideos(category) {
-      document.querySelectorAll('.video-card').forEach(card => {
-        card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category);
-      });
-    }
-
-    function updateProgress() {
-      const checks = document.querySelectorAll('.lesson-check');
-      let done = 0;
-      checks.forEach(c => { if (c.checked) done++; });
-      document.getElementById('progress-counter').textContent = `${done} / 6`;
-      document.getElementById('progress-bar').style.width = Math.min(100, Math.round((done / 6) * 100)) + '%';
     }
 
     document.getElementById('placement-quiz').addEventListener('submit', function(e) {
@@ -885,30 +574,6 @@
       document.getElementById(id + '-notes').classList.remove('hidden');
       document.getElementById(id + '-status').textContent = 'Resumo desbloqueado abaixo!';
     }
-
-    function checkGrammar(btn, isCorrect) {
-      const feedback = btn.parentElement.parentElement.querySelector('.grammar-feedback');
-      feedback.classList.remove('hidden', 'text-emerald-600', 'text-rose-600');
-      feedback.textContent = isCorrect ? '✓ Correto! Muito bem.' : '✗ Quase lá! Tente a outra opção.';
-      feedback.classList.add(isCorrect ? 'text-emerald-600' : 'text-rose-600');
-    }
-
-    const dialogues = {
-      dialogue1: "Hi there! Welcome to Central Coffee. What can I get started for you today? ... Good morning! Could I have a medium cappuccino and a croissant, please?",
-      dialogue2: "Hello Paul, do you have a few minutes to review the project timeline? ... Hi Sarah. I'm in a call right now, but does two o'clock work for you?"
-    };
-
-    function speakDialogue(key, rate) {
-      if (!('speechSynthesis' in window)) return alert('Navegador sem suporte a áudio.');
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(dialogues[key]);
-      utterance.lang = 'en-US';
-      utterance.rate = rate;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function stopDialogue() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
-    function toggleTranscript(id) { document.getElementById(id).classList.toggle('hidden'); }
 
     function sendContactViaWhatsApp() {
       const name = document.getElementById('contact-name').value.trim();
