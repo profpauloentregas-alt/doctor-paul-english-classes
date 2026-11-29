@@ -269,9 +269,9 @@
 
           <div class="p-8 rounded-3xl bg-white border border-cream-200 hover:border-forest-green transition shadow-sm flex flex-col justify-between">
             <div>
-              <h3 class="font-serif font-bold text-xl text-forest-900 mb-3">Colégio Terra Brasil</h3>
+              <h3 class="font-serif font-bold text-xl text-forest-900 mb-3">Escola Terra Brasil</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
-                Professor no <strong>Colégio Terra Brasil</strong> em Atibaia, com atuação focada no Fundamental II e atendimento a alunos de 11 a 14 anos.
+                Professor na <strong>Escola Terra Brasil</strong> em Atibaia, com atuação focada no Fundamental II e atendimento a alunos de 11 a 14 anos.
               </p>
             </div>
           </div>
@@ -626,7 +626,7 @@
 
         <!-- Botão Finalizador do FAQ -->
         <div class="mt-10 text-center">
-          <a href="https://wa.me/5511959156765?text=Ol%C3%A1%20Professor%20Paulo!%20Ficou%20com%20d%C3%B3vida%20e%20gostaria%20de%20conversar%20no%20WhatsApp." target="_blank" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-bold text-sm shadow-lg transition">
+          <a href="https://wa.me/5511959156765?text=Ol%C3%A1%20Professor%20Paulo!%20Fiquei%20com%20d%C3%BAvida%20e%20gostaria%20de%20conversar%20no%20WhatsApp." target="_blank" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-bold text-sm shadow-lg transition">
             <span>💬</span> Ficou com dúvida? Chame no WhatsApp
           </a>
         </div>
@@ -749,7 +749,6 @@
       const content = button.nextElementSibling;
       const icon = button.querySelector('svg');
       
-      // Fecha os outros abertos (opcional, deixa mais limpo)
       document.querySelectorAll('.faq-content').forEach(item => {
         if (item !== content) item.classList.add('hidden');
       });
@@ -757,7 +756,6 @@
         if (item !== icon) item.classList.remove('rotate-180');
       });
 
-      // Alterna o atual
       content.classList.toggle('hidden');
       icon.classList.toggle('rotate-180');
     }
