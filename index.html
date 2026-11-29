@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Doctor Paul – English Classes | Professor Paulo</title>
-  <!-- Favicon / Ícone na aba do navegador com a sua logomarca -->
+  <!-- Favicon / Ícone na aba do navegador -->
   <link rel="icon" type="image/png" href="professor-paulo1.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,13 +40,6 @@
       }
     }
   </script>
-  <style>
-    .tab-active {
-      background-color: #2d6a4f;
-      color: #ffffff;
-      border-color: #2d6a4f;
-    }
-  </style>
 </head>
 <body class="bg-cream-50 text-slate-800 antialiased selection:bg-warmgold-400/30 selection:text-forest-900">
 
@@ -54,17 +47,17 @@
   <header class="sticky top-0 z-50 bg-cream-50/95 backdrop-blur border-b border-cream-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
-        <!-- Logomarca Maior no Topo Esquerdo -->
-        <a href="#" onclick="switchView('public')" class="flex items-center gap-3 group">
+        <!-- Logomarca Principal -->
+        <a href="#" class="flex items-center gap-3 group">
           <img src="professor-paulo1.png" alt="Doctor Paul Logo" class="h-14 w-auto object-contain">
         </a>
 
-        <!-- Links Área Aberta -->
-        <nav id="public-nav-links" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700">
-          <a href="#sobre" class="hover:text-forest-green transition">Sobre o Doctor</a>
-          <a href="#good-prosa" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warmgold-400/30 text-forest-900 font-bold hover:bg-warmgold-400/50 transition">
+        <!-- Links de Navegação -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700">
+          <a href="#good-prosa" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-warmgold-400/40 text-forest-950 font-bold hover:bg-warmgold-400/70 transition shadow-sm">
             <span>☕</span> Good Prosa 50+
           </a>
+          <a href="#sobre" class="hover:text-forest-green transition">Sobre o Doctor</a>
           <a href="#metodologia" class="hover:text-forest-green transition">Metodologia & Planos</a>
           <a href="#nivelamento" class="hover:text-forest-green transition">Nivelamento</a>
           <a href="#amostra" class="hover:text-forest-green transition">Amostra Grátis</a>
@@ -73,24 +66,16 @@
 
         <!-- Botão Área do Aluno -->
         <div class="flex items-center gap-3">
-          <button id="btn-member-area" onclick="openMemberLogin()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest-green hover:bg-forest-800 text-white text-sm font-semibold shadow-md transition cursor-pointer">
+          <button onclick="openMemberLogin()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest-green hover:bg-forest-800 text-white text-sm font-semibold shadow-md transition cursor-pointer">
             <svg class="w-4 h-4 text-warmgold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
             <span>Área do Aluno</span>
-          </button>
-
-          <button id="btn-back-public" onclick="switchView('public')" class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-            <span>Voltar ao Site</span>
           </button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- VIEW 1: ÁREA ABERTA                                                   -->
-  <!-- ===================================================================== -->
-  <main id="public-view">
+  <main>
 
     <!-- HERO SECTION -->
     <section class="relative bg-forest-900 text-white overflow-hidden">
@@ -112,13 +97,13 @@
               <a href="#contato" class="px-6 py-3.5 rounded-xl bg-warmgold-400 hover:bg-warmgold-500 text-forest-950 font-bold text-base shadow-lg shadow-amber-900/30 transition">
                 Agendar Aula Experimental →
               </a>
-              <a href="#good-prosa" class="px-6 py-3.5 rounded-xl bg-forest-green hover:bg-forest-800 text-white border border-warmgold-400/60 font-bold text-base shadow-lg transition inline-flex items-center gap-2">
+              <a href="#good-prosa" class="px-6 py-3.5 rounded-xl bg-forest-green hover:bg-forest-800 text-white border-2 border-warmgold-400 font-bold text-base shadow-lg transition inline-flex items-center gap-2">
                 <span>☕</span> Tem 50+? Conheça o Good Prosa
               </a>
             </div>
           </div>
 
-          <!-- Card Destaque Professor com Foto Real (professor-paulo.png) -->
+          <!-- Card Destaque Professor -->
           <div class="lg:col-span-5">
             <div class="bg-forest-950/80 backdrop-blur border border-forest-green/40 rounded-3xl p-8 shadow-2xl relative">
               <div class="flex items-center gap-4 mb-6">
@@ -168,79 +153,86 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- SEÇÃO ESPECIAL: GOOD PROSA (50+) COM LOGOMARCA JPEG E VÍDEO           -->
+    <!-- SEÇÃO COMPLETA: GOOD PROSA (50+)                                      -->
     <!-- ===================================================================== -->
     <section id="good-prosa" class="py-20 bg-cream-100 border-b border-cream-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center mb-14 space-y-4">
-          <!-- Logomarca Específica do Good Prosa (logo_goodprosa.jpeg) -->
-          <div class="flex justify-center mb-2">
-            <img src="logo_goodprosa.jpeg" alt="Good Prosa Logo" class="h-24 sm:h-28 w-auto object-contain rounded-2xl shadow-md border border-cream-200 bg-white p-1.5">
+          <!-- Logomarca do Good Prosa (logo_goodprosa.jpeg) -->
+          <div class="flex justify-center mb-3">
+            <img src="logo_goodprosa.jpeg" alt="Logomarca Good Prosa 50+" class="h-28 sm:h-32 w-auto object-contain rounded-3xl shadow-lg border-2 border-warmgold-400 bg-white p-2">
           </div>
           <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-900 text-warmgold-400 font-bold text-xs uppercase tracking-widest">
-            <span>☕</span> Conversação para o Público 50+
+            <span>☕</span> Projeto de Conversação para o Público 50+
           </span>
           <h2 class="font-serif text-3xl sm:text-5xl font-bold text-forest-900">Good Prosa</h2>
           <p class="text-lg sm:text-xl text-forest-green font-medium">
-            Um espaço de acolhimento, café, bolo e boa conversa para você finalmente praticar inglês sem barreiras.
+            Aulas personalizadas em um espaço leve, acolhedor e sem pressão — sempre acompanhado de um bom café e bolo.
           </p>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-10 items-center">
-          <!-- Coluna Esquerda: Explicação Acolhedora -->
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Coluna Esquerda: Filosofia, Café & Bolo e Oportunidade de Prática -->
           <div class="lg:col-span-6 space-y-6">
             <div class="bg-white p-7 rounded-3xl border border-cream-200 shadow-sm space-y-4">
               <h3 class="font-serif text-2xl font-bold text-forest-900">
-                O inglês é apenas outra maneira de falar das coisas que nos importam
+                O inglês não precisa ser uma barreira nem um bicho de sete cabeças
               </h3>
               <p class="text-slate-600 leading-relaxed text-base">
-                O <strong>Good Prosa</strong> foi criado especialmente para quem tem <strong>50 anos ou mais</strong>. Se o inglês sempre foi uma barreira ou se você nunca teve um lugar tranquilo para praticar, este espaço é para você.
+                O <strong>Good Prosa</strong> é um projeto de conversação pensado especialmente para quem tem <strong>50 anos ou mais</strong>. Se você sempre quis falar inglês, mas sentiu que o idioma era uma barreira ou simplesmente nunca teve onde praticar, aqui você encontra a sua chance.
               </p>
               <p class="text-slate-600 leading-relaxed text-base">
-                Aqui nos reunimos com um <strong>café quentinho e bolo</strong> para um bate-papo leve entre amigos. Falamos sobre o dia a dia, viagens, memórias e histórias de vida — usando o inglês de forma natural e sem cobranças.
+                Acreditamos que o inglês é apenas <strong>outra maneira de expressar quem somos e falar das coisas que realmente nos importam</strong>: o nosso dia a dia, histórias de vida, memórias e planos de viagem.
+              </p>
+              <p class="text-slate-600 leading-relaxed text-base">
+                Nos nossos encontros presenciais, criamos um clima de bate-papo entre amigos — sempre com <strong>um bom café ou um bolo fresquinho na mesa</strong> para deixar a conversa fluir naturalmente.
               </p>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm">
                 <span class="text-2xl block mb-2">🍰</span>
-                <h4 class="font-bold text-forest-900 text-base">Café, Bolo & Afeto</h4>
-                <p class="text-sm text-slate-600 mt-1">Encontros presenciais aconchegantes para você se sentir em casa.</p>
+                <h4 class="font-bold text-forest-900 text-base">Café, Bolo e Boa Conversa</h4>
+                <p class="text-sm text-slate-600 mt-1">Um ambiente afetivo e descontraído para você se sentir acolhido desde o primeiro minuto.</p>
               </div>
               <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm">
-                <span class="text-2xl block mb-2">🌱</span>
-                <h4 class="font-bold text-forest-900 text-base">Sem Medo de Tentar</h4>
-                <p class="text-sm text-slate-600 mt-1">Ritmo adaptado e paciente, ideal para destravar a fala sem pressão.</p>
+                <span class="text-2xl block mb-2">🗣️</span>
+                <h4 class="font-bold text-forest-900 text-base">Sua Chance de Praticar</h4>
+                <p class="text-sm text-slate-600 mt-1">Espaço seguro e sem julgamentos para destravar a fala no seu próprio ritmo.</p>
               </div>
             </div>
 
             <div class="pt-2">
-              <a href="https://wa.me/5511959156765?text=Ol%C3%A1%20Professor%20Paulo!%20Conheci%20o%20Good%20Prosa%20no%20site%20e%20quero%20saber%20mais%20sobre%20os%20encontros%2050%2B!" target="_blank" class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-4 rounded-2xl bg-forest-900 hover:bg-forest-800 text-warmgold-400 font-bold text-base shadow-lg transition">
+              <a href="https://wa.me/5511959156765?text=Ol%C3%A1%20Professor%20Paulo!%20Vi%20o%20projeto%20Good%20Prosa%20(50%2B)%20no%20site%20e%20gostaria%20de%20saber%20como%20participar%2C%20hor%C3%A1rios%20e%20valores!" target="_blank" class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-4 rounded-2xl bg-forest-900 hover:bg-forest-800 text-warmgold-400 font-bold text-base shadow-lg transition">
                 <span>☕</span> Quero participar do Good Prosa →
               </a>
             </div>
           </div>
 
-          <!-- Coluna Direita: Espaço para o Vídeo de Apresentação -->
+          <!-- Coluna Direita: Espaço Reservado para o Vídeo de Apresentação -->
           <div class="lg:col-span-6">
-            <div class="bg-forest-950 rounded-3xl p-4 sm:p-6 border-2 border-warmgold-400/60 shadow-2xl">
-              <div class="flex items-center justify-between mb-4 px-1">
-                <span class="text-xs font-bold uppercase tracking-wider text-warmgold-400">Apresentação • Good Prosa</span>
-                <span class="text-xs text-slate-300">Professor Paulo</span>
+            <div class="bg-forest-950 rounded-3xl p-5 sm:p-7 border-2 border-warmgold-400/70 shadow-2xl space-y-5">
+              <div class="flex items-center justify-between px-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-warmgold-400">Vídeo de Apresentação • Good Prosa</span>
+                <span class="text-xs text-slate-300">Com o Professor Paulo</span>
               </div>
 
-              <!-- Container do Vídeo (Pronto para receber o seu vídeo) -->
+              <!-- Player Reservado -->
               <div class="aspect-video rounded-2xl bg-forest-900 border border-forest-green/40 relative overflow-hidden flex flex-col items-center justify-center p-6 text-center">
                 <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#e9c46a_1px,transparent_1px)] [background-size:20px_20px]"></div>
                 <div class="relative z-10 flex flex-col items-center">
                   <div class="w-20 h-20 rounded-full bg-warmgold-400 text-forest-950 flex items-center justify-center shadow-xl mb-4">
                     <svg class="w-9 h-9 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                   </div>
-                  <h4 class="font-serif text-xl sm:text-2xl font-bold text-white">Vídeo de Apresentação do Good Prosa</h4>
+                  <h4 class="font-serif text-xl sm:text-2xl font-bold text-white">Apresentação Oficial do Projeto</h4>
                   <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-md">
-                    Quando tiver o link do YouTube pronto, basta me enviar aqui que coloco o vídeo rodando direto neste espaço!
+                    Espaço reservado para o seu vídeo falando sobre o <strong>Good Prosa 50+</strong>.
                   </p>
                 </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-forest-900/90 border border-warmgold-400/30 text-xs text-slate-200 leading-relaxed">
+                <p><strong>🎥 Como colocar o vídeo rodando aqui:</strong> Suba o vídeo no seu YouTube (pode deixar como <em>Não Listado</em>) e me mande o link na próxima mensagem — eu já coloco o player funcionando direto dentro desse quadro!</p>
               </div>
             </div>
           </div>
@@ -572,9 +564,9 @@
                 <div>
                   <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Objetivo / Interesse</label>
                   <select id="contact-goal" class="w-full px-4 py-3 rounded-xl bg-forest-900 border border-forest-green/50 text-white focus:outline-none focus:border-warmgold-400 text-sm">
+                    <option value="Good Prosa (50+ Conversação)">Good Prosa (50+ Conversação)</option>
                     <option value="Aulas Individuais (VIP / Online)">Aulas Individuais (VIP / Online)</option>
                     <option value="Aulas em Grupo (Até 6 pessoas)">Aulas em Grupo (Até 6 pessoas)</option>
-                    <option value="Good Prosa (50+ Conversação)">Good Prosa (50+ Conversação)</option>
                     <option value="Business / Entrevista de Emprego">Business / Entrevista de Emprego</option>
                   </select>
                 </div>
@@ -610,11 +602,11 @@
       <form onsubmit="handleMemberLogin(event)" class="mt-6 space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nome do Aluno</label>
-          <input id="student-name-input" type="text" value="Aluno(a) Doctor Paul" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-forest-900 text-sm">
+          <input type="text" value="Aluno(a) Doctor Paul" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-forest-900 text-sm">
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Senha de Acesso</label>
-          <input id="student-pass-input" type="password" value="doctorpaul2026" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-forest-900 text-sm">
+          <input type="password" value="doctorpaul2026" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-forest-900 text-sm">
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm transition cursor-pointer">
           Entrar no Portal de Estudos
@@ -638,10 +630,6 @@
   </footer>
 
   <script>
-    function switchView(view) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
     function openMemberLogin() { document.getElementById('login-modal').classList.remove('hidden'); }
     function closeMemberLogin() { document.getElementById('login-modal').classList.add('hidden'); }
     function handleMemberLogin(e) {
