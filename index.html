@@ -914,11 +914,13 @@
       const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
       const errorEl = document.getElementById('login-error');
 
+      // Lista de e-mails autorizados
+      const authorizedEmails = ["profpauloentregas@gmail.com"];
+
       if (authorizedEmails.includes(emailInput)) {
         errorEl.classList.add('hidden');
-        document.getElementById('auth-screen').classList.add('hidden');
-        document.getElementById('student-welcome').textContent = `Olá, ${emailInput}!`;
-        document.getElementById('portal-screen').classList.remove('hidden');
+        // Redireciona para a página exclusiva do aluno que acabamos de criar!
+        window.location.href = 'aluno.html';
       } else {
         errorEl.classList.remove('hidden');
       }
