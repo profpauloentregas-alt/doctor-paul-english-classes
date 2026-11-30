@@ -89,14 +89,14 @@
 
         <!-- Grade de 4 Botões de Formulários -->
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Form 1: Perfil e Objetivos -->
-          <a id="link-form-perfil" href="https://docs.google.com/forms" target="_blank" class="group bg-forest-950/90 hover:bg-forest-800 border border-forest-green/50 hover:border-warmgold-400 rounded-2xl p-5 transition flex flex-col justify-between">
+          <!-- Form 1: Perfil e Objetivos (Integrado com seu link real!) -->
+          <a id="link-form-perfil" href="https://forms.gle/LUnuq1TN2g9x2JU7A" target="_blank" class="group bg-forest-950/90 hover:bg-forest-800 border border-forest-green/50 hover:border-warmgold-400 rounded-2xl p-5 transition flex flex-col justify-between">
             <div>
               <span class="w-10 h-10 rounded-xl bg-warmgold-400/20 text-warmgold-400 flex items-center justify-center text-xl mb-3">🎯</span>
               <h3 class="font-bold text-base text-white group-hover:text-warmgold-400 transition">1. Ficha Inicial & Objetivos</h3>
               <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Defina ou atualize suas metas com o inglês, horários de estudo e interesses.</p>
             </div>
-            <span class="mt-4 inline-flex items-center text-xs font-bold text-warmgold-400">Abrir Formulário →</span>
+            <span class="mt-4 inline-flex items-center text-xs font-bold text-warmgold-400">Preencher Formulário →</span>
           </a>
 
           <!-- Form 2: Atividade da Semana -->
@@ -271,12 +271,12 @@
   <!-- ===================================================================== -->
   <script>
     const CONFIG_PORTAL = {
-      // 1. COLE AQUI OS LINKS DOS SEUS GOOGLE FORMS QUANDO CRIÁ-LOS:
+      // 1. LINKS DOS GOOGLE FORMS:
       linksFormularios: {
-        perfilObjetivos: "https://docs.google.com/forms",   // Link do Form 1 (Ficha Inicial)
-        atividadeSemana: "https://docs.google.com/forms",   // Link do Form 2 (Exercícios)
-        assessmentBimestral: "https://docs.google.com/forms", // Link do Form 3 (Avaliação 2 meses)
-        pergunteAoTeacher: "https://docs.google.com/forms"  // Link do Form 4 (Dúvidas)
+        perfilObjetivos: "https://forms.gle/LUnuq1TN2g9x2JU7A",   // <--- Já atualizado com o seu link!
+        atividadeSemana: "https://docs.google.com/forms",   
+        assessmentBimestral: "https://docs.google.com/forms", 
+        pergunteAoTeacher: "https://docs.google.com/forms"  
       },
 
       // 2. DEFINA EM QUAL CASA O ALUNO ESTÁ AGORA (1 a 6):
@@ -329,7 +329,7 @@
       ]
     };
 
-    // --- CÓDIGO AUTOMÁTICO QUE MONTA A PÁGINA (NÃO PRECISA ALTERAR ABAIXO) ---
+    // --- CÓDIGO AUTOMÁTICO QUE MONTA A PÁGINA ---
     document.getElementById('link-form-perfil').href = CONFIG_PORTAL.linksFormularios.perfilObjetivos;
     document.getElementById('link-form-atividade').href = CONFIG_PORTAL.linksFormularios.atividadeSemana;
     document.getElementById('link-form-assessment').href = CONFIG_PORTAL.linksFormularios.assessmentBimestral;
