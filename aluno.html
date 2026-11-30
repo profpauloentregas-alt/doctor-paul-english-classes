@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal do Aluno – Doctor Paul English Classes</title>
+  <link rel="icon" type="image/png" href="professor-paulo1.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            forest: {
+              800: '#1b4332',
+              900: '#081c15',
+              950: '#04100c',
+              green: '#2d6a4f'
+            },
+            warmgold: {
+              400: '#e9c46a',
+              500: '#d4a373',
+              600: '#bc6c25',
+            },
+            cream: {
+              50: '#fcfbf9',
+              100: '#f4f1ea',
+              200: '#e9e3d5'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream-50 text-slate-800 antialiased selection:bg-warmgold-400/30 selection:text-forest-900">
+
+  <!-- TOPO DO PORTAL -->
+  <header class="bg-forest-900 text-white border-b border-forest-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <img src="professor-paulo1.png" alt="Logo Doctor Paul" class="h-12 w-auto object-contain">
+        <div>
+          <h1 class="font-serif text-lg font-bold text-white">Portal do Aluno</h1>
+          <span class="text-xs text-warmgold-400">Doctor Paul English Classes</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-xs text-slate-300 hidden sm:inline">Logado como: <strong>profpauloentregas@gmail.com</strong></span>
+        <a href="index.html" class="px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-green text-white text-xs font-semibold transition">Sair do Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL DO PORTAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+    <!-- 1. MAPA DE EVOLUÇÃO (TRILHA GAMIFICADA) -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cream-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-forest-green">Sua Jornada rumo à Fluência</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1">🗺️ Mapa de Evolução (Trilha do Aluno)</h2>
+        </div>
+        <span class="px-4 py-1.5 rounded-full bg-warmgold-400/20 text-forest-950 font-bold text-xs">Fase Atual: Checkpoint 2 🚀</span>
+      </div>
+
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Acompanhe sua caminhada casa a casa. Conforme você avança nas aulas e conclui os assessments bimestrais, novas etapas do seu objetivo traçado são desbloqueadas!
+      </p>
+
+      <!-- Grid do Tabuleiro / Trilha -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        <!-- Casa 1 (Concluída) -->
+        <div class="p-5 rounded-2xl bg-forest-900 text-white border-2 border-warmgold-400 relative shadow-md">
+          <span class="absolute top-3 right-3 text-xs bg-warmgold-400 text-forest-950 font-bold px-2 py-0.5 rounded-full">✓ Concluído</span>
+          <span class="text-xs font-bold text-warmgold-400 uppercase tracking-wider">Casa 01</span>
+          <h3 class="font-serif font-bold text-lg mt-1">Fundamentos & Apresentações</h3>
+          <p class="text-xs text-slate-300 mt-2">Cumprimentos, verbos essenciais e o primeiro contato com a fala.</p>
+        </div>
+
+        <!-- Casa 2 (Atual - Em Andamento) -->
+        <div class="p-5 rounded-2xl bg-forest-green text-white border-2 border-warmgold-400 relative shadow-lg ring-4 ring-warmgold-400/30">
+          <span class="absolute top-3 right-3 text-xs bg-warmgold-400 text-forest-950 font-bold px-2 py-0.5 rounded-full animate-pulse">Atual 📍</span>
+          <span class="text-xs font-bold text-warmgold-400 uppercase tracking-wider">Casa 02</span>
+          <h3 class="font-serif font-bold text-lg mt-1">Rotina & Situações de Viagem</h3>
+          <p class="text-xs text-slate-200 mt-2">Aeroportos, restaurantes e descrições do dia a dia com segurança.</p>
+        </div>
+
+        <!-- Casa 3 (Bloqueada) -->
+        <div class="p-5 rounded-2xl bg-cream-100 text-slate-500 border border-cream-200 relative opacity-70">
+          <span class="absolute top-3 right-3 text-xs bg-slate-200 text-slate-600 font-bold px-2 py-0.5 rounded-full">🔒 Bloqueado</span>
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Casa 03</span>
+          <h3 class="font-serif font-bold text-lg mt-1">Business & Entrevistas</h3>
+          <p class="text-xs text-slate-500 mt-2">Vocabulário corporativo, reuniões e postura profissional em inglês.</p>
+        </div>
+
+        <!-- Casa 4 (Chefe de Fase / Assessment Bimestral) -->
+        <div class="p-5 rounded-2xl bg-warmgold-400/20 text-forest-900 border-2 border-dashed border-warmgold-500 relative">
+          <span class="absolute top-3 right-3 text-xs bg-forest-900 text-warmgold-400 font-bold px-2 py-0.5 rounded-full">🎯 Certificação</span>
+          <span class="text-xs font-bold text-forest-green uppercase tracking-wider">Checkpoint Final</span>
+          <h3 class="font-serif font-bold text-lg mt-1">1º Assessment Bimestral</h3>
+          <p class="text-xs text-slate-700 mt-2">Avaliação prática de conversação e liberação do próximo nível da trilha.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PERGUNTE AO TEACHER (ÁREA DE DÚVIDAS) -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-sm space-y-6">
+      <div class="border-b border-cream-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-forest-green">Suporte Contínuo</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1">💬 Pergunte ao Teacher</h2>
+        <p class="text-sm text-slate-600 mt-1">Teve dúvida estudando em casa? Deixe sua pergunta registrada aqui para o Professor Paulo responder antes da próxima aula!</p>
+      </div>
+
+      <form onsubmit="alert('Dúvida enviada com sucesso! O Professor Paulo responderá em breve.'); return false;" class="space-y-4 max-w-2xl">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Categoria da Dúvida</label>
+            <select class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-forest-900 text-sm">
+              <option>Gramática & Estrutura</option>
+              <option>Pronúncia & Fala</option>
+              <option>Vocabulário & Expressões</option>
+              <option>Dúvida sobre Atividades</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Aula / Módulo Relacionado</label>
+            <input type="text" placeholder="Ex: Aula de Viagens (Casa 2)" required class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-forest-900 text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Escreva sua dúvida</label>
+          <textarea rows="4" placeholder="Ex: Professor, qual a diferença exata entre 'in' e 'on' quando falamos de datas?" required class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-forest-900 text-sm"></textarea>
+        </div>
+
+        <button type="submit" class="px-6 py-3.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-warmgold-400 font-bold text-sm shadow transition cursor-pointer">
+          Enviar Dúvida ao Professor →
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ DO PORTAL -->
+  <footer class="bg-forest-950 text-slate-400 border-t border-forest-900 py-10 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs">
+      <p>Doctor Paul – English Classes • Portal do Aluno Exclusivo</p>
+    </div>
+  </footer>
+
+</body>
+</html>
