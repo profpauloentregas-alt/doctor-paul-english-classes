@@ -909,23 +909,22 @@
     }
     function closeMemberLogin() { document.getElementById('login-modal').classList.add('hidden'); }
 
-    function handleMemberLogin(e) {
+   function handleMemberLogin(e) {
       e.preventDefault();
       const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
       const errorEl = document.getElementById('login-error');
 
       // Lista de e-mails autorizados
-      const authorizedEmails = ["profpauloentregas@gmail.com"];
+      const authorizedEmails = ["profpauloentregas@gmail.com", "ernanialmeida1@gmail.com"];
 
+      // Se o e-mail estiver na lista, entra direto sem pedir senha!
       if (authorizedEmails.includes(emailInput)) {
-        errorEl.classList.add('hidden');
-        // Redireciona para a página exclusiva do aluno que acabamos de criar!
+        if (errorEl) errorEl.classList.add('hidden');
         window.location.href = 'aluno.html';
       } else {
-        errorEl.classList.remove('hidden');
+        if (errorEl) errorEl.classList.remove('hidden');
       }
     }
-
     function logoutPortal() {
       document.getElementById('portal-screen').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
