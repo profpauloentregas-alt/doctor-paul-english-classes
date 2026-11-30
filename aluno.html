@@ -269,20 +269,22 @@
   <!-- ===================================================================== -->
   <!-- PAINEL DE CONTROLE DO PROFESSOR (EDITE AQUI PARA ATUALIZAR O ALUNO)   -->
   <!-- ===================================================================== -->
-  <script>
+ <script>
     const CONFIG_PORTAL = {
-      // 1. LINKS DOS GOOGLE FORMS:
+      // 1. LINKS DOS SEUS GOOGLE FORMS PARA CADA ETAPA:
       linksFormularios: {
-        perfilObjetivos: "https://forms.gle/LUnuq1TN2g9x2JU7A",   // <--- Já atualizado com o seu link!
-        atividadeSemana: "",   
-        assessmentBimestral: "", 
-        pergunteAoTeacher: "https://forms.gle/2vdc27m9y7feivZs7"  
+        casa1: "https://forms.gle/LUnuq1TN2g9x2JU7A", // Link da Ficha Inicial & Objetivos
+        casa2: "https://docs.google.com/forms",       // Link da Atividade / Mês 1
+        casa3: "https://docs.google.com/forms",       // Link do Mês 2 / Ciclo Atual
+        casa4: "https://docs.google.com/forms",       // Link do Assessment Bimestral
+        casa5: "https://docs.google.com/forms",       // Link da Casa 5
+        casa6: "https://docs.google.com/forms"        // Link da Casa 6
       },
 
-      // 2. DEFINA EM QUAL CASA O ALUNO ESTÁ AGORA (1 a 6):
-      casaAtual: 3,
+      // 2. DEFINA EM QUAL CASA O ALUNO ESTÁ AGORA (Começa em 1):
+      casaAtual: 1,
 
-      // 3. DEFINA AS CASAS DO TABULEIRO E O CONTEÚDO DE CADA ETAPA:
+      // 3. DEFINIÇÃO DAS CASAS DO TABULEIRO:
       casasDoTabuleiro: [
         {
           numero: 1,
@@ -329,14 +331,12 @@
       ]
     };
 
-    // --- CÓDIGO AUTOMÁTICO QUE MONTA A PÁGINA ---
-    document.getElementById('link-form-perfil').href = CONFIG_PORTAL.linksFormularios.perfilObjetivos;
-    document.getElementById('link-form-atividade').href = CONFIG_PORTAL.linksFormularios.atividadeSemana;
-    document.getElementById('link-form-assessment').href = CONFIG_PORTAL.linksFormularios.assessmentBimestral;
-    document.getElementById('link-form-duvidas').href = CONFIG_PORTAL.linksFormularios.pergunteAoTeacher;
+    // --- CÓDIGO AUTOMÁTICO QUE MONTA O TABULEIRO INTERATIVO ---
     document.getElementById('badge-casa-atual').textContent = `Casa 0${CONFIG_PORTAL.casaAtual}`;
 
     const boardGrid = document.getElementById('board-grid');
+    boardGrid.innerHTML = ''; // Limpa o grid antes de desenhar
+
     CONFIG_PORTAL.casasDoTabuleiro.forEach(casa => {
       const isCompleted = casa.numero < CONFIG_PORTAL.casaAtual;
       const isCurrent = casa.numero === CONFIG_PORTAL.casaAtual;
@@ -345,15 +345,30 @@
       let badgeHtml = "";
       let titleColor = "";
       let textColor = "";
+      let wrapperTag = "div";
+      let linkAttributes = "";
+
+      // Associa o link do formulário específico da casa atual
+      const linksMap = {
+        1: CONFIG_PORTAL.linksFormularios.casa1,
+        2: CONFIG_PORTAL.linksFormularios.casa2,
+        3: CONFIG_PORTAL.linksFormularios.casa3,
+        4: CONFIG_PORTAL.linksFormularios.casa4,
+        5: CONFIG_PORTAL.linksFormularios.casa5,
+        6: CONFIG_PORTAL.linksFormularios.casa6
+      };
 
       if (isCompleted) {
-        cardClasses = "bg-forest-900 text-white border-2 border-warmgold-400 shadow-md";
+        cardClasses = "bg-forest-900 text-white border-2 border-warmgold-400 shadow-md opacity-90";
         badgeHtml = `<span class="text-xs bg-warmgold-400 text-forest-950 font-bold px-2.5 py-0.5 rounded-full">✓ Concluída</span>`;
         titleColor = "text-white";
         textColor = "text-slate-300";
       } else if (isCurrent) {
-        cardClasses = "bg-forest-green text-white border-2 border-warmgold-400 shadow-xl ring-4 ring-warmgold-400/30";
-        badgeHtml = `<span class="text-xs bg-warmgold-400 text-forest-950 font-bold px-2.5 py-0.5 rounded-full animate-pulse">📍 Em Andamento</span>`;
+        // A Casa Atual vira um link clicável que joga para o formulário!
+        wrapperTag = "a";
+        linkAttributes = `href="${linksMap[casa.numero]}" target="_blank"`;
+        cardClasses = "bg-forest-green text-white border-2 border-warmgold-400 shadow-xl ring-4 ring-warmgold-400/30 hover:scale-[1.02] cursor-pointer transition-all";
+        badgeHtml = `<span class="text-xs bg-warmgold-400 text-forest-950 font-bold px-2.5 py-0.5 rounded-full animate-pulse">📍 Clique para Preencher</span>`;
         titleColor = "text-white";
         textColor = "text-slate-100";
       } else {
@@ -365,8 +380,9 @@
 
       const metasHtml = casa.metas.map(m => `<li class="flex items-center gap-1.5 text-xs ${textColor}"><span>•</span> ${m}</li>`).join('');
 
+      // Monta o HTML dinâmico do card (usando <a> se for a atual ou <div> se estiver bloqueada/concluída)
       boardGrid.innerHTML += `
-        <div class="p-6 rounded-3xl ${cardClasses} flex flex-col justify-between transition">
+        <${wrapperTag} ${linkAttributes} class="p-6 rounded-3xl ${cardClasses} flex flex-col justify-between transition">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-bold uppercase tracking-wider ${isCompleted || isCurrent ? 'text-warmgold-400' : 'text-slate-400'}">${casa.subtitulo}</span>
@@ -379,7 +395,8 @@
               <ul class="space-y-1">${metasHtml}</ul>
             </div>
           </div>
-        </div>
+          ${isCurrent ? `<div class="mt-4 pt-3 border-t border-white/20 text-right"><span class="text-xs font-bold text-warmgold-400 underline">Acessar Formulário da Etapa →</span></div>` : ''}
+        </${wrapperTag}>
       `;
     });
   </script>
