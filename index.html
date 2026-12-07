@@ -296,14 +296,14 @@
               <div class="flex gap-4 bg-white p-4 rounded-2xl border border-cream-200 shadow-sm">
                 <span class="w-8 h-8 rounded-xl bg-warmgold-400/20 text-forest-900 font-bold flex items-center justify-center shrink-0">2h</span>
                 <div>
-                  <h4 class="font-bold text-forest-900">Encontros presenciais de duas horas semanais</h4>
-                  <p class="text-sm text-slate-600">Aulas densas, dinâmicas e práticas para acelerar sua fluência e ganho de vocabulário.</p>
+                  <h4 class="font-bold text-forest-900">Duas horas semanais de aula</h4>
+                  <p class="text-sm text-slate-600">Aulas densas, dinâmicas e práticas para acelerar sua fluência. Conforme a demanda dos alunos, podemos fazer 2 horas em um único dia na semana ou dividir em dias diferentes (1 hora em um dia e 1 hora em outro dia na mesma semana).</p>
                 </div>
               </div>
               <div class="flex gap-4 bg-white p-4 rounded-2xl border border-cream-200 shadow-sm">
                 <span class="w-8 h-8 rounded-xl bg-warmgold-400/20 text-forest-900 font-bold flex items-center justify-center shrink-0">📄</span>
                 <div>
-                  <h4 class="font-bold text-forest-900">Material inclusivo sem custo adicional</h4>
+                  <h4 class="font-bold text-forest-900">Material incluso, sem custo adicional</h4>
                   <p class="text-sm text-slate-600">Disponibilização de apostilas com capítulos liberados a cada aula, além de materiais online no portal.</p>
                 </div>
               </div>
@@ -338,7 +338,7 @@
                   <p class="text-sm text-slate-600 mt-2">Turmas reduzidas de <strong>até 6 pessoas</strong> (incluindo grupos 50+ Good Prosa).</p>
                   <ul class="mt-4 space-y-2 text-sm text-slate-700">
                     <li>• Interação e conversação em grupo</li>
-                    <li>• Encontros de 2h semanais</li>
+                    <li>• 2h semanais (1 encontro de 2h ou 2 encontros de 1h)</li>
                     <li>• Apostilas inclusas</li>
                   </ul>
                 </div>
@@ -454,7 +454,7 @@
       </div>
     </section>
 
-<!-- AMOSTRA GRÁTIS: PÍLULA #01 + DESAFIO DO AVATAR DE IA (LUCAS) -->
+    <!-- AMOSTRA GRÁTIS: PÍLULA #01 + DESAFIO DO AVATAR DE IA (LUCAS) -->
     <section id="amostra" class="py-20 bg-cream-100 border-t border-cream-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-14">
@@ -507,7 +507,6 @@
             </div>
 
             <!-- Quiz Interativo de Compreensão do Vídeo -->
-
             <form id="video-quiz" class="space-y-6 pt-2 border-t border-cream-200">
               <!-- Parte 1: Verdadeiro ou Falso -->
               <div class="space-y-4">
@@ -643,7 +642,7 @@
               <svg class="w-5 h-5 text-forest-green transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
             <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
-              Na individual, a aula é só sua, com ritmo, horários e objetivo próprios. Nos grupos, são turmas de 2 a 4 alunos do mesmo nível, com dinâmicas de conversação e melhor custo-benefício.
+              Na individual, a aula é só sua, com ritmo, horários e objetivo próprios. Nos grupos, são turmas de 3 a 6 alunos do mesmo nível, com dinâmicas de conversação e melhor custo-benefício.
             </div>
           </div>
 
@@ -654,7 +653,7 @@
               <svg class="w-5 h-5 text-forest-green transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
             <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
-              Hoje, as aulas são presenciais para grupos ou individual, mas caso você não tenha como se deslocar ou prefira online, essa forma é somente disponibilizada para aulas individuais.
+              As aulas em grupo são presenciais. As aulas individuais podem ser presenciais ou online.
             </div>
           </div>
 
@@ -676,7 +675,7 @@
               <svg class="w-5 h-5 text-forest-green transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
             <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
-              2 horas de aula que podem ser distribuídas, 1 ou 2 vezes por semana. A frequência pode ser ajustada ao seu objetivo.
+              São 2 horas semanais. Dependendo da demanda dos alunos, podemos fazer uma aula de 2 horas uma vez por semana ou dividir essas 2 horas em dias diferentes na mesma semana (1 hora em um dia e 1 hora em outro dia).
             </div>
           </div>
 
@@ -800,13 +799,13 @@
         <form onsubmit="handleMemberLogin(event)" class="mt-6 space-y-4">
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail Cadastrado</label>
-            <input id="login-email" type="email" placeholder="profpauloentregas@gmail.com" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-forest-900 text-sm">
+            <input id="login-email" type="email" value="" placeholder="Digite seu e-mail" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-forest-900 text-sm">
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Senha de Acesso</label>
-            <input id="login-pass" type="password" placeholder="Sua senha" value="doctorpaul2026" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-forest-900 text-sm">
+            <input id="login-pass" type="password" value="" placeholder="Digite sua senha" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-forest-900 text-sm">
           </div>
-          <p id="login-error" class="hidden text-xs text-rose-600 font-medium">E-mail não cadastrado ou senha incorreta. Tente: profpauloentregas@gmail.com</p>
+          <p id="login-error" class="hidden text-xs text-rose-600 font-medium">E-mail não cadastrado ou dados inválidos. Verifique seu e-mail cadastrado.</p>
           <button type="submit" class="w-full py-3.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm transition cursor-pointer">
             Entrar no Portal →
           </button>
@@ -904,22 +903,23 @@
     // Lista de e-mails autorizados (você pode adicionar mais alunos aqui no futuro!)
     const authorizedEmails = ["profpauloentregas@gmail.com", "ernanialmeida1@gmail.com"];
 
-    function openMemberLogin() { 
-      document.getElementById('login-modal').classList.remove('hidden'); 
+    function openMemberLogin() {
+      document.getElementById('login-email').value = '';
+      document.getElementById('login-pass').value = '';
+      if (document.getElementById('login-error')) {
+        document.getElementById('login-error').classList.add('hidden');
+      }
+      document.getElementById('login-modal').classList.remove('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
       document.getElementById('portal-screen').classList.add('hidden');
     }
     function closeMemberLogin() { document.getElementById('login-modal').classList.add('hidden'); }
 
-   function handleMemberLogin(e) {
+    function handleMemberLogin(e) {
       e.preventDefault();
       const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
       const errorEl = document.getElementById('login-error');
 
-      // Lista de e-mails autorizados
-      const authorizedEmails = ["profpauloentregas@gmail.com", "ernanialmeida1@gmail.com"];
-
-      // Se o e-mail estiver na lista, entra direto sem pedir senha!
       if (authorizedEmails.includes(emailInput)) {
         if (errorEl) errorEl.classList.add('hidden');
         window.location.href = 'aluno.html';
@@ -931,6 +931,7 @@
       document.getElementById('portal-screen').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
       document.getElementById('login-email').value = '';
+      document.getElementById('login-pass').value = '';
     }
 
     function switchModule(modId) {
