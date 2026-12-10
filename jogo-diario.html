@@ -468,14 +468,14 @@
         <h2>Os próximos desafios</h2>
         <p class="sub">Um tema diferente a cada dia. O de hoje está destacado.</p>
         <ul class="week" id="weekList"></ul>
-        <p style="margin-top:14px"><a href="desafios-anteriores.html" style="font-weight:900;color:var(--green)">📂 Ver desafios anteriores →</a></p>
+        <p style="margin-top:14px"><a href="desafios-diarios-anteriores.html" style="font-weight:900;color:var(--green)">📂 Ver desafios anteriores →</a></p>
       </section>
 
       <footer>
         <p class="brand">Doctor Paul English Classes</p>
         <p style="margin:6px 0 0">Inglês para 50+ em Atibaia — aulas particulares e turmas reduzidas.<br />
         Siga <a href="https://www.instagram.com/doctorpaulenglish" target="_blank" rel="noopener">@doctorpaulenglish</a> e chame na DM para saber das aulas.<br />
-        Perdeu um dia? <a href="desafios-anteriores.html">Veja os desafios anteriores</a>.</p>
+        Perdeu um dia? <a href="desafios-diarios-anteriores.html">Veja os desafios anteriores</a>.</p>
       </footer>
     </div>
 
@@ -618,7 +618,7 @@
       }
       var today = new Date();
       var todayIdx = ((dayNumber(today) % SETS.length) + SETS.length) % SETS.length;
-      // Arquivo: ?tema=0..7 abre um tema anterior (ver desafios-anteriores.html)
+      // Arquivo: ?tema=0..7 abre um tema anterior (ver desafios-diarios-anteriores.html)
       try {
         var temaParam = new URLSearchParams(location.search).get("tema");
         if (temaParam !== null) {
