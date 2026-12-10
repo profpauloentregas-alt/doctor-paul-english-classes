@@ -62,9 +62,13 @@
           <a href="#nivelamento" class="hover:text-forest-green transition">Nivelamento</a>
           <a href="#amostra" class="hover:text-forest-green transition">Amostra Grátis</a>
           <a href="jogo-diario.html" class="hover:text-forest-green transition">Joguinho Diário</a>
+          <a href="desafio-avancado.html" class="hover:text-forest-green transition">Desafio Avançado</a>
           <a href="#faq" class="hover:text-forest-green transition">FAQ</a>
           <a href="#contato" class="hover:text-forest-green transition">Contato</a>
         </nav>
+
+        <!-- Botão do menu no celular -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-cream-200 text-forest-900 font-bold text-2xl leading-none" aria-label="Abrir menu">☰</button>
 
         <!-- Botão Área do Aluno -->
         <div class="flex items-center gap-3">
@@ -75,6 +79,20 @@
         </div>
       </div>
     </div>
+      <!-- Menu do celular -->
+      <div id="mobileMenu" class="hidden lg:hidden border-t border-cream-200 bg-cream-50">
+        <nav class="px-4 py-4 flex flex-col gap-1 text-base font-medium text-slate-700">
+          <a href="#good-prosa" onclick="toggleMobileMenu()" class="px-3 py-3 rounded-xl bg-warmgold-400/40 text-forest-950 font-bold">☕ Good Prosa 50+</a>
+          <a href="#sobre" onclick="toggleMobileMenu()" class="px-3 py-3 rounded-xl hover:bg-cream-100">Sobre o Doctor</a>
+          <a href="#metodologia" onclick="toggleMobileMenu()" class="px-3 py-3 rounded-xl hover:bg-cream-100">Metodologia &amp; Planos</a>
+          <a href="#nivelamento" onclick="toggleMobileMenu()" class="px-3 py-3 rounded-xl hover:bg-cream-100">Nivelamento</a>
+          <a href="#amostra" onclick="toggleMobileMenu()" class="px-3 py-3 rounded-xl hover:bg-cream-100">Amostra Grátis</a>
+          <a href="jogo-diario.html" class="px-3 py-3 rounded-xl hover:bg-cream-100">☕ Joguinho Diário</a>
+          <a href="desafio-avancado.html" class="px-3 py-3 rounded-xl hover:bg-cream-100">🎬 Desafio Avançado — Tropical Storms (BBC)</a>
+          <a href="#faq" onclick="toggleMobileMenu()" class="px-3 py-3 rounded-xl hover:bg-cream-100">FAQ</a>
+          <a href="#contato" onclick="toggleMobileMenu()" class="px-3 py-3 rounded-xl hover:bg-cream-100">Contato</a>
+        </nav>
+      </div>
   </header>
 
   <main>
@@ -536,6 +554,10 @@
               <span>☕</span> Joguinho Diário de Inglês — Desafio de hoje (5 min) →
             </a>
             <p class="text-sm text-slate-500 mt-2">Um desafio novo por dia, com 5 perguntinhas e uma parte de fala. Sem cadastro, direto no navegador.</p>
+            <a href="desafio-avancado.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border-2 border-forest-green text-forest-green hover:bg-forest-green hover:text-white font-bold text-base shadow-lg transition mt-3">
+              <span>🎬</span> Desafio Avançado — Tropical Storms (BBC) →
+            </a>
+            <p class="text-sm text-slate-500 mt-2">Vídeo da BBC + 8 perguntas e exercícios de ligar colunas. Sem cadastro, direto no navegador.</p>
           </div>
         </div>
 
@@ -1020,6 +1042,11 @@
           btn.className = "px-4 py-2 rounded-xl bg-cream-100 text-forest-900 font-bold text-xs transition";
         }
       });
+    }
+
+    // Menu do celular (abre/fecha a barra de navegação)
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
     }
 
     // Função de Sanfona para o FAQ
