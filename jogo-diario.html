@@ -299,11 +299,11 @@
       <!-- ============ START ============ -->
       <section class="card" id="screenStart">
         <h2 class="display" style="font-size:27px">Pronto para o desafio de hoje?</h2>
-        <p style="margin:8px 0 0;font-weight:600;color:var(--ink-soft)"><strong>Parte 1:</strong> 5 perguntas de múltipla escolha sobre situações de verdade. <strong>Parte 2:</strong> 3 frases do mesmo tema para você falar em voz alta, se ouvir e comparar com a pronúncia certa. Errou? Sem problema — cada etapa vem com uma explicação curtinha.</p>
+        <p style="margin:8px 0 0;font-weight:600;color:var(--ink-soft)"><strong>Parte 1:</strong> 5 perguntas de múltipla escolha sobre situações de verdade. <strong>Parte 2:</strong> 3 frases do mesmo tema para você falar em voz alta, se ouvir e comparar com a pronúncia certa. <strong>Parte 3:</strong> 4 frases curtinhas para escutar — 2 para descobrir o que foi dito e 2 para dizer a mesma coisa com outras palavras. Errou? Sem problema — cada etapa vem com uma explicação curtinha.</p>
         <div class="meta-row">
           <span class="meta-chip">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-            5 perguntas + 3 frases para falar
+            5 perguntas + 3 frases para falar + 4 para escutar
           </span>
           <span class="meta-chip">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.5 5.6 6 .7-4.5 4.1 1.2 5.9L12 16.4 6.8 19.3 8 13.4 3.5 9.3l6-.7L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -348,7 +348,7 @@
 
       <!-- ============ SPEAKING INTRO (PART 2) ============ -->
       <section class="card hidden" id="screenSpeakIntro">
-        <span class="part-badge">Parte 2 de 2 · Fale em inglês</span>
+        <span class="part-badge">Parte 2 de 3 · Fale em inglês</span>
         <h2 class="display" style="font-size:27px">Agora é a sua voz!</h2>
         <p style="margin:8px 0 0;font-weight:600;color:var(--ink-soft)">Você respondeu as 5 perguntas. Agora são <strong>3 frases sobre o tema de hoje</strong>: a primeira bem curtinha, a segunda um pouco maior e a terceira com uma negação ou uma pergunta.</p>
         <p style="margin:10px 0 0;font-weight:600;color:var(--ink-soft)">Para cada frase: ouça como se diz, grave a sua voz lendo, ouça a sua gravação e compare com o que você disse. Sem nota e sem reprovar ninguém — é treino de ouvido e de boca.</p>
@@ -400,7 +400,45 @@
 
         <div class="stack">
           <button class="btn btn-primary" id="btnNextSpeak" type="button">Próxima frase</button>
-          <button class="btn btn-ghost" id="btnSkipSpeak2" type="button">Pular a parte 2 e ver o resultado</button>
+          <button class="btn btn-ghost" id="btnSkipSpeak2" type="button">Pular a parte 2 e ir para a escuta</button>
+        </div>
+      </section>
+
+
+      <!-- ============ LISTENING INTRO (PART 3) ============ -->
+      <section class="card hidden" id="screenListenIntro">
+        <span class="part-badge">Parte 3 de 3 · Escute em inglês</span>
+        <h2 class="display" style="font-size:27px">Agora é o ouvido!</h2>
+        <p style="margin:8px 0 0;font-weight:600;color:var(--ink-soft)">São <strong>4 frases curtinhas e devagar</strong>, sobre o tema de hoje: nas 2 primeiras, escute e escolha <strong>o que a pessoa falou</strong>; nas 2 últimas, escolha <strong>outra forma de dizer a mesma coisa</strong>, em inglês. Pode ouvir de novo quantas vezes quiser — 20 pontos por acerto.</p>
+        <div class="stack">
+          <button class="btn btn-primary" id="btnStartListen" type="button">Começar a parte 3</button>
+          <button class="btn btn-ghost" id="btnSkipListen" type="button">Pular e ver meu resultado</button>
+        </div>
+      </section>
+
+      <!-- ============ LISTENING PRACTICE (PART 3) ============ -->
+      <section class="card hidden" id="screenListen" aria-live="polite">
+        <span class="part-badge">Parte 3 · Escute em inglês</span>
+        <div class="progress-head">
+          <span class="step-label" id="listenStepLabel">Escuta 1 de 4</span>
+          <span class="score-chip" id="listenScoreChip">0 pontos</span>
+        </div>
+        <div class="track"><div id="listenTrackFill"></div></div>
+        <p class="q-text" id="listenQ"></p>
+        <div class="speak-row">
+          <button class="speak-btn" id="btnListenPlay" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            🔊 Ouvir de novo
+          </button>
+        </div>
+        <div class="options" id="listenOptions"></div>
+        <div class="feedback" id="listenFeedback" role="status">
+          <p class="fb-title" id="listenFbTitle"></p>
+          <p id="listenFbText"></p>
+          <button class="btn btn-primary next-btn" id="btnListenNext" type="button">Próxima</button>
+        </div>
+        <div class="stack">
+          <button class="btn btn-ghost" id="btnSkipListen2" type="button">Pular a parte 3 e ver o resultado</button>
         </div>
       </section>
 
@@ -408,13 +446,18 @@
       <section class="card result hidden" id="screenResult">
         <p style="font-weight:900;color:var(--ink-soft);margin:0">Desafio de hoje concluído</p>
         <div class="beans" id="beans" aria-hidden="true"></div>
-        <div class="big-score"><span id="finalScore">0</span><span style="font-size:30px"> / 100</span></div>
+        <div class="big-score"><span id="finalScore">0</span><span style="font-size:30px"> / 180</span></div>
         <h2 id="resultTitle">Muito bem!</h2>
         <p class="msg" id="resultMsg"></p>
 
         <div class="review">
           <h3>O que você praticou hoje</h3>
           <ul id="reviewList"></ul>
+        </div>
+
+        <div class="review" id="listenReview">
+          <h3>O que você escutou</h3>
+          <ul id="listenReviewList"></ul>
         </div>
 
         <div class="review" id="speakReview">
@@ -451,6 +494,11 @@
             <div class="num">3</div>
             <h3>3 frases para falar</h3>
             <p>Na parte 2, você lê 3 frases do tema em voz alta: grava, se ouve, compara com a pronúncia certa e recebe uma dica curtinha.</p>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <h3>4 frases para escutar</h3>
+            <p>Na parte 3, você ouve 4 frases curtinhas e devagar: descobre o que foi dito e escolhe outra forma de dizer a mesma coisa.</p>
           </div>
         </div>
       </section>
@@ -657,12 +705,66 @@
       var beanOffSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(25 12 12)" fill="none" stroke="#c9d8cd" stroke-width="2"/></svg>';
 
       var elStart = document.getElementById("screenStart");
+      var elListenIntro = document.getElementById("screenListenIntro");
+      var elListen = document.getElementById("screenListen");
       var elGame = document.getElementById("screenGame");
       var elSpeakIntro = document.getElementById("screenSpeakIntro");
       var elSpeak = document.getElementById("screenSpeak");
       var elResult = document.getElementById("screenResult");
       var elOptions = document.getElementById("options");
       var elFeedback = document.getElementById("feedback");
+
+
+      var LISTEN_BY_THEME = {
+        "Café da manhã": [
+          { type: "O que foi dito?", audio: "I love coffee in the morning.", q: "O que a pessoa falou?", opts: ["I love coffee in the morning.", "I love toffee in the morning.", "I love coffee in the evening."], correct: 0, why: "“Toffee” é bala de caramelo, e “evening” é a noite — a frase certa é com coffee, in the morning." },
+          { type: "O que foi dito?", audio: "I would like bread and butter, please.", q: "O que a pessoa falou?", opts: ["I would like bread and cheese, please.", "I would like bread and butter, please.", "I would like cake and butter, please."], correct: 1, why: "“Butter” é manteiga. “Cheese” é queijo e “cake” é bolo — palavras parecidas, sentidos diferentes." },
+          { type: "O mesmo sentido", audio: "I'm really hungry.", q: "O mesmo pode ser dito como…", opts: ["I want to eat something.", "I'm very tired.", "I'm very happy."], correct: 0, why: "“Hungry” é com fome — o mesmo que querer comer alguma coisa." },
+          { type: "O mesmo sentido", audio: "I don't drink coffee at night.", q: "O mesmo pode ser dito como…", opts: ["I drink coffee only in the morning.", "I never drink coffee at night.", "I drink coffee every night."], correct: 1, why: "“Don't drink at night” = nunca toma café à noite." }
+        ],
+        "Viagem de avião": [
+          { type: "O que foi dito?", audio: "My flight leaves at nine.", q: "O que a pessoa falou?", opts: ["My flight leaves at nine.", "My flight leaves at five.", "My flight arrives at nine."], correct: 0, why: "“Leaves” é sai, parte — e “nine” é nove, não cinco." },
+          { type: "O que foi dito?", audio: "I need a window seat, please.", q: "O que a pessoa falou?", opts: ["I need a window seat, please.", "I need a winter seat, please.", "I need a window sheet, please."], correct: 0, why: "“Window seat” é assento na janela. “Winter” é inverno e “sheet” é lençol." },
+          { type: "O mesmo sentido", audio: "I'm afraid of flying.", q: "O mesmo pode ser dito como…", opts: ["I don't like to fly.", "I love to fly.", "I fly every day."], correct: 0, why: "“Afraid of flying” = com medo de voar — não gosta de voar." },
+          { type: "O mesmo sentido", audio: "The plane is late.", q: "O mesmo pode ser dito como…", opts: ["The plane will arrive later.", "The plane is very fast.", "The plane is on time."], correct: 0, why: "“Late” é atrasado — o avião vai chegar mais tarde." }
+        ],
+        "Praia e férias": [
+          { type: "O que foi dito?", audio: "The beach is beautiful today.", q: "O que a pessoa falou?", opts: ["The beach is beautiful today.", "The peach is beautiful today.", "The beach is beautiful tomorrow."], correct: 0, why: "“Beach” é praia; “peach” é pêssego. E “today” é hoje, não amanhã." },
+          { type: "O que foi dito?", audio: "I like to swim in the sea.", q: "O que a pessoa falou?", opts: ["I like to swim in the sea.", "I like to swim in the tea.", "I like to sleep in the sea."], correct: 0, why: "“Swim in the sea” é nadar no mar. “Tea” é chá e “sleep” é dormir." },
+          { type: "O mesmo sentido", audio: "It's very hot today.", q: "O mesmo pode ser dito como…", opts: ["The weather is warm.", "It's very cold today.", "It's raining today."], correct: 0, why: "“Hot” é quente — o tempo está quente." },
+          { type: "O mesmo sentido", audio: "I want to relax on the beach.", q: "O mesmo pode ser dito como…", opts: ["I want to rest on the beach.", "I want to work on the beach.", "I want to run on the beach."], correct: 0, why: "“Relax” é relaxar — o mesmo que descansar na praia." }
+        ],
+        "Família": [
+          { type: "O que foi dito?", audio: "My mother is a good cook.", q: "O que a pessoa falou?", opts: ["My mother is a good cook.", "My mother is a good book.", "My father is a good cook."], correct: 0, why: "“Cook” é cozinheira; “book” é livro. E é a mãe, não o pai." },
+          { type: "O que foi dito?", audio: "I have two brothers and one sister.", q: "O que a pessoa falou?", opts: ["I have two brothers and one sister.", "I have two brothers and one mother.", "I have three brothers and one sister."], correct: 0, why: "Dois irmãos e uma irmã — “sister” é irmã, não mãe, e são dois, não três." },
+          { type: "O mesmo sentido", audio: "I love my family very much.", q: "O mesmo pode ser dito como…", opts: ["My family is very important to me.", "I don't like my family.", "My family lives far away."], correct: 0, why: "Amar muito a família é o mesmo que dizer que ela é muito importante." },
+          { type: "O mesmo sentido", audio: "My sister is younger than me.", q: "O mesmo pode ser dito como…", opts: ["My sister is not as old as me.", "My sister is older than me.", "My sister is my mother."], correct: 0, why: "“Younger” é mais nova — ela não é tão velha quanto eu." }
+        ],
+        "No restaurante": [
+          { type: "O que foi dito?", audio: "I would like the chicken, please.", q: "O que a pessoa falou?", opts: ["I would like the chicken, please.", "I would like the kitchen, please.", "I would like the fish, please."], correct: 0, why: "“Chicken” é frango; “kitchen” é cozinha e “fish” é peixe." },
+          { type: "O que foi dito?", audio: "The bill, please.", q: "O que a pessoa falou?", opts: ["The bill, please.", "The ball, please.", "The pill, please."], correct: 0, why: "“Bill” é a conta; “ball” é bola e “pill” é comprimido." },
+          { type: "O mesmo sentido", audio: "I'm thirsty.", q: "O mesmo pode ser dito como…", opts: ["I want to drink something.", "I want to eat something.", "I'm very full."], correct: 0, why: "“Thirsty” é com sede — quero beber alguma coisa." },
+          { type: "O mesmo sentido", audio: "This food is delicious.", q: "O mesmo pode ser dito como…", opts: ["This food tastes very good.", "This food is very bad.", "This food is very cold."], correct: 0, why: "“Delicious” é delicioso — a comida tem um sabor muito bom." }
+        ],
+        "Na cidade e nas compras": [
+          { type: "O que foi dito?", audio: "How much does it cost?", q: "O que a pessoa falou?", opts: ["How much does it cost?", "How much does it coast?", "How much does it cost tomorrow?"], correct: 0, why: "“Cost” é custar; “coast” é costa, litoral — soam igual, mas a pergunta é sobre preço." },
+          { type: "O que foi dito?", audio: "The store opens at nine in the morning.", q: "O que a pessoa falou?", opts: ["The store opens at nine in the morning.", "The store closes at nine in the morning.", "The store opens at five in the morning."], correct: 0, why: "“Opens” é abre, não fecha — e é às nove, não às cinco." },
+          { type: "O mesmo sentido", audio: "I need a new pair of shoes.", q: "O mesmo pode ser dito como…", opts: ["I want to buy shoes.", "I need a new shirt.", "I have new shoes."], correct: 0, why: "Precisar de sapatos novos é o mesmo que querer comprar sapatos." },
+          { type: "O mesmo sentido", audio: "It's too expensive.", q: "O mesmo pode ser dito como…", opts: ["It costs a lot of money.", "It's very cheap.", "It's free."], correct: 0, why: "“Expensive” é caro — custa muito dinheiro." }
+        ],
+        "No hotel": [
+          { type: "O que foi dito?", audio: "I have a reservation for two nights.", q: "O que a pessoa falou?", opts: ["I have a reservation for two nights.", "I have a reservation for two days.", "I have a reservation for two weeks."], correct: 0, why: "“Two nights” são duas noites — não dois dias nem duas semanas." },
+          { type: "O que foi dito?", audio: "Can I have the key, please?", q: "O que a pessoa falou?", opts: ["Can I have the key, please?", "Can I have the tea, please?", "Can I have the knee, please?"], correct: 0, why: "“Key” é chave; “tea” é chá e “knee” é joelho." },
+          { type: "O mesmo sentido", audio: "The room is very clean.", q: "O mesmo pode ser dito como…", opts: ["The room is nice and tidy.", "The room is very dirty.", "The room is very big."], correct: 0, why: "“Clean” é limpo — o quarto está arrumadinho." },
+          { type: "O mesmo sentido", audio: "I want to check out at ten.", q: "O mesmo pode ser dito como…", opts: ["I want to leave the hotel at ten.", "I want to arrive at the hotel at ten.", "I want to stay at the hotel."], correct: 0, why: "“Check out” é sair do hotel — deixar o hotel às dez." }
+        ],
+        "Conversa boa — Good Prosa": [
+          { type: "O que foi dito?", audio: "I like to talk with my friends.", q: "O que a pessoa falou?", opts: ["I like to talk with my friends.", "I like to walk with my friends.", "I like to talk with my family."], correct: 0, why: "“Talk” é conversar; “walk” é caminhar. E é com os amigos, não com a família." },
+          { type: "O que foi dito?", audio: "English is good for my memory.", q: "O que a pessoa falou?", opts: ["English is good for my memory.", "English is good for my money.", "English is good for my mother."], correct: 0, why: "“Memory” é memória; “money” é dinheiro e “mother” é mãe." },
+          { type: "O mesmo sentido", audio: "I want to practice English every day.", q: "O mesmo pode ser dito como…", opts: ["I want to speak English daily.", "I want to study English once a year.", "I don't want to practice English."], correct: 0, why: "“Every day” é todos os dias — o mesmo que “daily”." },
+          { type: "O mesmo sentido", audio: "It's never too late to learn.", q: "O mesmo pode ser dito como…", opts: ["You can learn at any age.", "It's too late to learn.", "You must learn when you are young."], correct: 0, why: "“Never too late” = nunca é tarde — dá para aprender em qualquer idade." }
+        ]
+      };
 
       function speak(text) {
         try {
@@ -859,16 +961,76 @@
         });
       }
 
+
+      // ---------- Part 3: listening practice ----------
+      var listenIdx = 0, listenScore = 0, listenCorrect = 0;
+      function speakSlow(text) {
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(text);
+            u.lang = "en-US";
+            u.rate = 0.75;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (e) {}
+      }
+      function showListenIntro() {
+        elSpeakIntro.classList.add("hidden");
+        elSpeak.classList.add("hidden");
+        elListenIntro.classList.remove("hidden");
+        elListenIntro.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      function startListen() {
+        elListenIntro.classList.add("hidden");
+        elListen.classList.remove("hidden");
+        listenIdx = 0; listenCorrect = 0;
+        showListenItem();
+      }
+      function showListenItem() {
+        var items = LISTEN_BY_THEME[set.theme] || [];
+        var q = items[listenIdx];
+        document.getElementById("listenStepLabel").textContent = "Escuta " + (listenIdx + 1) + " de " + items.length;
+        document.getElementById("listenScoreChip").textContent = listenScore + " pontos";
+        document.getElementById("listenTrackFill").style.width = (listenIdx / items.length * 100) + "%";
+        document.getElementById("listenQ").textContent = q.type + " — " + q.q;
+        var box = document.getElementById("listenOptions");
+        box.innerHTML = "";
+        var fb = document.getElementById("listenFeedback");
+        fb.classList.remove("show");
+        q.opts.forEach(function (o, i) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "option";
+          b.innerHTML = '<span class="letter">' + "ABC"[i] + "</span>" + o;
+          b.addEventListener("click", function () {
+            var ok = i === q.correct;
+            box.querySelectorAll(".option").forEach(function (x) { x.disabled = true; });
+            box.children[q.correct].classList.add("correct");
+            if (!ok) b.classList.add("wrong");
+            if (ok) { listenScore += 20; listenCorrect++; }
+            document.getElementById("listenScoreChip").textContent = listenScore + " pontos";
+            document.getElementById("listenFbTitle").textContent = ok ? "Muito bem! ✓" : "Quase lá — a certa era: " + q.opts[q.correct];
+            document.getElementById("listenFbText").textContent = q.why;
+            fb.className = "feedback show " + (ok ? "ok" : "no");
+            document.getElementById("btnListenNext").textContent = listenIdx === items.length - 1 ? "Ver meu resultado →" : "Próxima";
+          });
+          box.appendChild(b);
+        });
+        speakSlow(q.audio);
+      }
+
       function showResult() {
         stopMic();
         if (playbackAudio) { try { playbackAudio.pause(); } catch (e) {} }
         elGame.classList.add("hidden");
         elSpeakIntro.classList.add("hidden");
         elSpeak.classList.add("hidden");
+        elListenIntro.classList.add("hidden");
+        elListen.classList.add("hidden");
         elResult.classList.remove("hidden");
         var total = set.questions.length;
         var right = score / 20;
-        document.getElementById("finalScore").textContent = score;
+        document.getElementById("finalScore").textContent = score + listenScore;
 
         var beans = document.getElementById("beans");
         beans.innerHTML = "";
@@ -881,6 +1043,15 @@
         else { title = "Valeu por tentar!"; msg = "Hoje o tema “" + set.theme + "” estava puxado — e tudo bem. As frases certas estão logo aqui embaixo para você guardar. Amanhã é outro tema, outra chance."; }
         document.getElementById("resultTitle").textContent = title;
         document.getElementById("resultMsg").textContent = msg;
+
+        var llist = document.getElementById("listenReviewList");
+        llist.innerHTML = "";
+        (LISTEN_BY_THEME[set.theme] || []).forEach(function (q) {
+          var li = document.createElement("li");
+          var en = document.createElement("div"); en.className = "en"; en.textContent = q.audio;
+          var pt = document.createElement("div"); pt.className = "pt"; pt.textContent = q.type + " — a certa é: " + q.opts[q.correct];
+          li.appendChild(en); li.appendChild(pt); llist.appendChild(li);
+        });
 
         var list = document.getElementById("reviewList");
         list.innerHTML = "";
@@ -935,11 +1106,24 @@
         else showQuestion();
       });
       document.getElementById("btnStartSpeak").addEventListener("click", startSpeak);
-      document.getElementById("btnSkipSpeak").addEventListener("click", function () { speakSkipped = true; showResult(); });
+      document.getElementById("btnStartListen").addEventListener("click", startListen);
+      document.getElementById("btnSkipListen").addEventListener("click", function () { showResult(); });
+      document.getElementById("btnSkipListen2").addEventListener("click", function () { showResult(); });
+      document.getElementById("btnListenPlay").addEventListener("click", function () {
+        var items = LISTEN_BY_THEME[set.theme] || [];
+        if (items[listenIdx]) speakSlow(items[listenIdx].audio);
+      });
+      document.getElementById("btnListenNext").addEventListener("click", function () {
+        var items = LISTEN_BY_THEME[set.theme] || [];
+        listenIdx++;
+        if (listenIdx >= items.length) showResult();
+        else showListenItem();
+      });
+      document.getElementById("btnSkipSpeak").addEventListener("click", function () { speakSkipped = true; showListenIntro(); });
       document.getElementById("btnSkipSpeak2").addEventListener("click", function () {
         if (isRecording) { if (mediaRecorder && mediaRecorder.state !== "inactive") { try { mediaRecorder.stop(); } catch (e) {} } isRecording = false; }
         speakSkipped = speakDone === 0;
-        showResult();
+        showListenIntro();
       });
       document.getElementById("btnHearModel").addEventListener("click", function () { speakPracticed = true; speak(set.speakSentences[speakIdx].en); });
       document.getElementById("btnRecord").addEventListener("click", toggleRecord);
@@ -954,19 +1138,19 @@
         if (speakPracticed) speakDone++;
         speakIdx++;
         document.getElementById("speakTrackFill").style.width = (speakIdx / set.speakSentences.length * 100) + "%";
-        if (speakIdx >= set.speakSentences.length) showResult();
+        if (speakIdx >= set.speakSentences.length) showListenIntro();
         else showSpeakSentence();
       });
       document.getElementById("btnReplay").addEventListener("click", function () {
         elResult.classList.add("hidden");
         document.getElementById("toast").classList.remove("show");
         elGame.classList.remove("hidden");
-        current = 0; score = 0; speakDone = 0; speakSkipped = false; speakIdx = 0;
+        current = 0; score = 0; speakDone = 0; speakSkipped = false; speakIdx = 0; listenIdx = 0; listenScore = 0; listenCorrect = 0;
         showQuestion();
       });
       document.getElementById("btnCopy").addEventListener("click", function () {
         var right = score / 20;
-        var text = "Fiz o Desafio do Dia do Doctor Paul English e acertei " + right + " de " + set.questions.length + " (" + score + " pontos)! Tema de hoje: " + set.theme + ". E ainda falei 3 frases em inglês em voz alta na parte 2! Inglês para 50+, uns minutinhos por dia. @doctorpaulenglish #InglesPara50Mais #GoodProsa";
+        var text = "Fiz o Desafio do Dia do Doctor Paul English e acertei " + right + " de " + set.questions.length + " (" + (score + listenScore) + " pontos)! Tema de hoje: " + set.theme + ". E ainda falei 3 frases em inglês em voz alta na parte 2 e acertei " + listenCorrect + " de 4 na escuta da parte 3! Inglês para 50+, uns minutinhos por dia. @doctorpaulenglish #InglesPara50Mais #GoodProsa";
         var toast = document.getElementById("toast");
         function done() { toast.classList.add("show"); }
         if (navigator.clipboard && navigator.clipboard.writeText) {
