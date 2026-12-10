@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Joguinho Diário de Inglês — Doctor Paul English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#eef6f0;
+        --bg-soft:#ffffff;
+        --card:#ffffff;
+        --ink:#173527;
+        --ink-soft:#4a6355;
+        --line:#d7e6da;
+        --green:#0e6b3a;
+        --green-dark:#0a4f2b;
+        --green-soft:#e2f2e6;
+        --red:#d63a2f;
+        --red-soft:#fdecea;
+        --amber:#f5a800;
+        --amber-soft:#fff3d1;
+        --brown:#7a4a21;
+        --shadow:0 10px 30px rgba(14,80,43,.10);
+        --radius:22px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0e1a13;
+          --bg-soft:#15251b;
+          --card:#16281d;
+          --ink:#eef7f0;
+          --ink-soft:#b9cec0;
+          --line:#2b4636;
+          --green:#3fbf72;
+          --green-dark:#8fe0ab;
+          --green-soft:#1d3a28;
+          --red:#ff7a6e;
+          --red-soft:#3d2320;
+          --amber:#ffc53d;
+          --amber-soft:#3a3016;
+          --brown:#e0aa6e;
+          --shadow:0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:19px;line-height:1.5;
+        -webkit-font-smoothing:antialiased;
+      }
+      h1,h2,h3,.display{font-family:"Baloo 2","Nunito",system-ui,sans-serif;line-height:1.15;margin:0}
+      a{color:var(--green)}
+      button{font-family:inherit;cursor:pointer}
+      :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:8px}
+
+      .wrap{max-width:720px;margin:0 auto;padding:20px 18px 48px}
+
+      /* ---------- top strip ---------- */
+      .dateline{
+        display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+        margin-bottom:14px;
+      }
+      .dateline .date{font-weight:800;color:var(--ink-soft);font-size:17px;text-transform:capitalize}
+      .badge{
+        display:inline-flex;align-items:center;gap:7px;
+        background:var(--amber-soft);color:var(--brown);
+        font-weight:900;font-size:15px;padding:7px 13px;border-radius:999px;
+        border:1.5px solid var(--amber);
+      }
+      @media (prefers-color-scheme: dark){ .badge{color:var(--amber)} }
+
+      /* ---------- hero ---------- */
+      .hero{
+        background:var(--green);color:#fff;border-radius:28px;
+        padding:26px 24px 24px;box-shadow:var(--shadow);
+        display:flex;gap:18px;align-items:center;overflow:hidden;position:relative;
+      }
+      .hero-text{flex:1;min-width:0}
+      .hero h1{font-size:clamp(30px,7vw,42px);font-weight:800;letter-spacing:.2px}
+      .hero h1 .hl{color:#ffd94d}
+      .hero p{margin:10px 0 0;font-size:18px;color:#e6f4ea;font-weight:600}
+      .hero .theme{
+        display:inline-block;margin-top:14px;background:rgba(255,255,255,.16);
+        border:1.5px solid rgba(255,255,255,.45);color:#fff;font-weight:900;
+        padding:7px 14px;border-radius:999px;font-size:16px;
+      }
+      .mascot{flex:0 0 auto;width:118px;height:auto}
+      @media (max-width:480px){ .mascot{width:88px} .hero{padding:22px 18px 20px} }
+
+      /* ---------- game card ---------- */
+      .card{
+        background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:24px;margin-top:20px;
+      }
+      .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+      .meta-chip{
+        display:inline-flex;align-items:center;gap:8px;background:var(--bg-soft);
+        border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;
+        font-weight:800;font-size:16px;color:var(--ink-soft);
+      }
+      .meta-chip svg{flex:0 0 auto}
+
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:10px;
+        border:none;border-radius:16px;font-weight:900;font-size:20px;
+        padding:16px 26px;min-height:60px;text-decoration:none;
+        transition:transform .08s ease, background .15s ease;
+      }
+      .btn:active{transform:scale(.98)}
+      .btn-primary{background:var(--green);color:#fff;width:100%}
+      .btn-primary:hover{background:var(--green-dark)}
+      @media (prefers-color-scheme: dark){ .btn-primary{color:#0e1a13} .btn-primary:hover{background:var(--green)} }
+      .btn-ghost{background:var(--bg-soft);color:var(--ink);border:2px solid var(--line);width:100%}
+      .btn-red{background:var(--red);color:#fff;width:100%}
+
+      /* progress */
+      .progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+      .progress-head .step-label{font-weight:900;font-size:17px;color:var(--ink-soft)}
+      .score-chip{font-weight:900;font-size:17px;color:var(--brown);background:var(--amber-soft);border:1.5px solid var(--amber);padding:5px 12px;border-radius:999px;white-space:nowrap}
+      @media (prefers-color-scheme: dark){ .score-chip{color:var(--amber)} }
+      .track{height:14px;background:var(--green-soft);border-radius:999px;overflow:hidden}
+      .track > div{height:100%;background:var(--green);border-radius:999px;transition:width .4s ease;width:0%}
+      .dots{display:flex;gap:8px;margin-top:12px}
+      .dots span{width:14px;height:14px;border-radius:50%;background:var(--line);border:2px solid var(--line)}
+      .dots span.done{background:var(--green);border-color:var(--green)}
+      .dots span.now{background:var(--amber);border-color:var(--amber)}
+
+      .q-type{
+        display:inline-block;font-size:15px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;
+        color:var(--green);background:var(--green-soft);padding:6px 12px;border-radius:999px;margin:20px 0 12px;
+      }
+      @media (prefers-color-scheme: dark){ .q-type{color:var(--green-dark)} }
+      .q-text{font-size:clamp(24px,5.6vw,30px);font-weight:800;font-family:"Baloo 2","Nunito",sans-serif;line-height:1.3}
+      .q-text .blank{color:var(--red);border-bottom:3px dashed var(--red);padding:0 6px}
+      .speak-row{margin-top:12px}
+      .speak-btn{
+        display:inline-flex;align-items:center;gap:9px;background:var(--bg-soft);
+        border:2px solid var(--line);color:var(--ink);border-radius:999px;
+        font-weight:800;font-size:17px;padding:10px 18px;min-height:48px;
+      }
+      .speak-btn:hover{border-color:var(--green)}
+
+      .options{display:grid;gap:12px;margin-top:22px}
+      .option{
+        display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+        background:var(--bg-soft);border:2.5px solid var(--line);border-radius:16px;
+        padding:16px 18px;min-height:64px;font-size:20px;font-weight:800;color:var(--ink);
+        transition:border-color .12s ease, background .12s ease;
+      }
+      .option:hover:not(:disabled){border-color:var(--green)}
+      .option .letter{
+        flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+        background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center;
+        font-weight:900;font-size:18px;
+      }
+      @media (prefers-color-scheme: dark){ .option .letter{color:var(--green-dark)} }
+      .option.correct{background:var(--green-soft);border-color:var(--green)}
+      .option.correct .letter{background:var(--green);color:#fff}
+      .option.wrong{background:var(--red-soft);border-color:var(--red)}
+      .option.wrong .letter{background:var(--red);color:#fff}
+      .option:disabled{cursor:default;opacity:1}
+      .option.dim{opacity:.55}
+
+      .feedback{border-radius:16px;padding:18px;margin-top:20px;display:none}
+      .feedback.show{display:block}
+      .feedback.ok{background:var(--green-soft);border:2px solid var(--green)}
+      .feedback.no{background:var(--red-soft);border:2px solid var(--red)}
+      .feedback .fb-title{font-family:"Baloo 2",sans-serif;font-size:22px;font-weight:800;margin:0 0 6px}
+      .feedback.ok .fb-title{color:var(--green)}
+      .feedback.no .fb-title{color:var(--red)}
+      @media (prefers-color-scheme: dark){ .feedback.ok .fb-title{color:var(--green-dark)} .feedback.no .fb-title{color:var(--red)} }
+      .feedback p{margin:0;font-size:18px;font-weight:600}
+      .feedback .next-btn{margin-top:16px}
+
+      /* result */
+      .result{text-align:center}
+      .result .big-score{font-family:"Baloo 2",sans-serif;font-size:64px;font-weight:800;color:var(--green);line-height:1;margin:8px 0 2px}
+      @media (prefers-color-scheme: dark){ .result .big-score{color:var(--green-dark)} }
+      .result h2{font-size:30px;margin-top:10px}
+      .result .msg{font-size:19px;font-weight:600;color:var(--ink-soft);max-width:46ch;margin:10px auto 0}
+      .beans{display:flex;justify-content:center;gap:8px;margin:18px 0 4px}
+      .beans svg{width:34px;height:34px}
+      .review{text-align:left;margin-top:24px}
+      .review h3{font-size:21px;margin-bottom:10px}
+      .review ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+      .review li{background:var(--bg-soft);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px}
+      .review .en{font-weight:900;font-size:19px}
+      .review .pt{color:var(--ink-soft);font-weight:600;font-size:17px}
+      .stack{display:grid;gap:12px;margin-top:22px}
+      .toast{
+        display:none;margin-top:14px;background:var(--ink);color:var(--bg);
+        font-weight:800;border-radius:12px;padding:13px 16px;font-size:17px;text-align:center;
+      }
+      .toast.show{display:block}
+
+      /* info sections */
+      .section{margin-top:34px}
+      .section h2{font-size:27px;margin-bottom:6px}
+      .section .sub{color:var(--ink-soft);font-weight:600;margin:0 0 16px;font-size:18px}
+      .steps{display:grid;gap:12px}
+      @media (min-width:640px){ .steps{grid-template-columns:repeat(3,1fr)} }
+      .step{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+      .step .num{
+        width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;
+        display:flex;align-items:center;justify-content:center;font-family:"Baloo 2",sans-serif;
+        font-size:22px;font-weight:800;margin-bottom:10px;
+      }
+      .step h3{font-size:20px;margin-bottom:5px}
+      .step p{margin:0;color:var(--ink-soft);font-weight:600;font-size:17px}
+
+      .week{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+      .week li{
+        display:flex;align-items:center;gap:14px;background:var(--card);
+        border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);
+      }
+      .week li.today{border-color:var(--green);border-width:2.5px;background:var(--green-soft)}
+      .week .when{flex:0 0 118px;font-weight:900;font-size:16px;color:var(--ink-soft);text-transform:capitalize}
+      .week .what{font-weight:800;font-size:19px}
+      .week .tag{margin-left:auto;flex:0 0 auto;background:var(--green);color:#fff;font-weight:900;font-size:14px;padding:5px 11px;border-radius:999px}
+      @media (max-width:480px){ .week .when{flex-basis:96px;font-size:15px} .week .what{font-size:17px} }
+
+      .phrase{
+        background:var(--amber-soft);border:2px solid var(--amber);border-radius:var(--radius);
+        padding:22px 24px;margin-top:20px;
+      }
+      .phrase .en{font-family:"Baloo 2",sans-serif;font-size:clamp(24px,5.5vw,30px);font-weight:800}
+      .phrase .pt{font-weight:700;color:var(--brown);font-size:19px;margin-top:4px}
+      @media (prefers-color-scheme: dark){ .phrase .pt{color:var(--amber)} }
+      .phrase p{margin:10px 0 0;font-weight:600;color:var(--ink-soft);font-size:17px}
+
+      /* ---------- speaking practice (part 2) ---------- */
+      .part-badge{display:inline-block;font-size:15px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:var(--brown);background:var(--amber-soft);border:1.5px solid var(--amber);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+      @media (prefers-color-scheme: dark){ .part-badge{color:var(--amber)} }
+      .speak-sentence{font-family:"Baloo 2","Nunito",sans-serif;font-size:clamp(28px,6.5vw,38px);font-weight:800;line-height:1.25;margin:6px 0 4px}
+      .speak-pt{font-size:19px;font-weight:700;color:var(--ink-soft);margin:0}
+      .speak-tip{background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:14px;padding:14px 16px;margin-top:18px;font-weight:600;font-size:17px}
+      .speak-tip strong{color:var(--brown)}
+      @media (prefers-color-scheme: dark){ .speak-tip strong{color:var(--amber)} }
+      .record-zone{margin-top:20px;display:grid;gap:12px}
+      .btn-record{background:var(--red);color:#fff;width:100%}
+      .btn-record.recording{background:var(--ink);color:var(--bg);animation:pulse 1.2s ease-in-out infinite}
+      @keyframes pulse{0%,100%{opacity:1}50%{opacity:.72}}
+      @media (prefers-reduced-motion: reduce){ .btn-record.recording{animation:none} }
+      .rec-status{font-weight:800;font-size:17px;color:var(--ink-soft);text-align:center;margin:0;min-height:1.5em}
+      .rec-status.live{color:var(--red)}
+      .compare{display:none;border-radius:16px;padding:18px;margin-top:18px;background:var(--bg-soft);border:2px solid var(--line)}
+      .compare.show{display:block}
+      .compare .row{margin:0 0 10px;font-size:18px;font-weight:600}
+      .compare .row:last-child{margin-bottom:0}
+      .compare .label{display:block;font-size:14px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:2px}
+      .compare .said{font-weight:900;font-size:20px}
+      .compare .target{font-weight:900;font-size:20px;color:var(--green)}
+      @media (prefers-color-scheme: dark){ .compare .target{color:var(--green-dark)} }
+      .compare .verdict{font-family:"Baloo 2",sans-serif;font-size:21px;font-weight:800;margin:0 0 10px}
+      .compare .verdict.good{color:var(--green)}
+      .compare .verdict.try{color:var(--brown)}
+      @media (prefers-color-scheme: dark){ .compare .verdict.good{color:var(--green-dark)} .compare .verdict.try{color:var(--amber)} }
+      .mic-note{font-size:16px;font-weight:600;color:var(--ink-soft);margin:12px 0 0}
+      #screenSpeak .progress-head{flex-wrap:wrap;align-items:center}
+      #screenSpeak .progress-head .step-label{white-space:nowrap}
+
+      footer{margin-top:40px;text-align:center;color:var(--ink-soft);font-weight:600;font-size:16px}
+      footer .brand{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:20px;color:var(--ink)}
+      footer a{font-weight:800}
+      .hidden{display:none !important}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <div class="dateline">
+        <span class="date" id="todayDate">Hoje</span>
+        <span class="badge">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2.4"/><path d="M12 9v4l2.6 2.6M9 2.5h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          Uns 7 minutinhos
+        </span>
+      </div>
+
+      <header class="hero">
+        <div class="hero-text">
+          <h1>Desafio do dia:<br /><span class="hl">inglês sem pressa</span></h1>
+          <p>5 perguntinhas e 3 frases para falar em voz alta, no seu ritmo, com explicação em português. Um cafezinho e bora prosear em inglês!</p>
+          <span class="theme" id="themeName">Tema de hoje</span>
+        </div>
+        <!-- Good Prosa style coffee-cup mascot, drawn for this page -->
+        <svg class="mascot" viewBox="0 0 120 120" role="img" aria-label="Xícara de café sorrindo e fazendo sinal de positivo">
+          <path d="M92 46h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+          <path d="M18 34h76l-6 62a10 10 0 0 1-10 9H34a10 10 0 0 1-10-9L18 34Z" fill="#fff"/>
+          <ellipse cx="56" cy="34" rx="38" ry="7" fill="#ffd94d"/>
+          <ellipse cx="56" cy="35" rx="30" ry="4.5" fill="#7a4a21"/>
+          <circle cx="42" cy="62" r="5.5" fill="#173527"/>
+          <path d="M66 57c2.5 3 2.5 7 0 10" fill="none" stroke="#173527" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="33" cy="76" r="6" fill="#ffb3ab"/>
+          <circle cx="79" cy="76" r="6" fill="#ffb3ab"/>
+          <path d="M47 80c3 3.4 6 5 9 5s6-1.6 9-5" fill="none" stroke="#173527" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M14 84c-4 1-6-1-6-4s2-5 5-5l3-8c1-3 5-3 6 0l1 7" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M40 14c-3-4 3-6 0-10M58 14c-3-4 3-6 0-10" stroke="#ffd94d" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </header>
+
+      <!-- ============ START ============ -->
+      <section class="card" id="screenStart">
+        <h2 class="display" style="font-size:27px">Pronto para o desafio de hoje?</h2>
+        <p style="margin:8px 0 0;font-weight:600;color:var(--ink-soft)"><strong>Parte 1:</strong> 5 perguntas de múltipla escolha sobre situações de verdade. <strong>Parte 2:</strong> 3 frases do mesmo tema para você falar em voz alta, se ouvir e comparar com a pronúncia certa. Errou? Sem problema — cada etapa vem com uma explicação curtinha.</p>
+        <div class="meta-row">
+          <span class="meta-chip">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            5 perguntas + 3 frases para falar
+          </span>
+          <span class="meta-chip">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.5 5.6 6 .7-4.5 4.1 1.2 5.9L12 16.4 6.8 19.3 8 13.4 3.5 9.3l6-.7L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            20 pontos por acerto
+          </span>
+          <span class="meta-chip">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Sem cronômetro, sem nota baixa
+          </span>
+        </div>
+        <div style="margin-top:22px">
+          <button class="btn btn-primary" id="btnStart" type="button">Começar o desafio</button>
+        </div>
+      </section>
+
+      <!-- ============ GAME ============ -->
+      <section class="card hidden" id="screenGame" aria-live="polite">
+        <div class="progress-head">
+          <span class="step-label" id="stepLabel">Pergunta 1 de 5</span>
+          <span class="score-chip" id="scoreChip">0 pontos</span>
+        </div>
+        <div class="track"><div id="trackFill"></div></div>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+
+        <span class="q-type" id="qType">Traduza</span>
+        <div class="q-text" id="qText"></div>
+        <div class="speak-row">
+          <button class="speak-btn" id="btnSpeak" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Ouvir em inglês
+          </button>
+        </div>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback" role="status">
+          <p class="fb-title" id="fbTitle"></p>
+          <p id="fbText"></p>
+          <button class="btn btn-primary next-btn" id="btnNext" type="button">Próxima pergunta</button>
+        </div>
+      </section>
+
+      <!-- ============ SPEAKING INTRO (PART 2) ============ -->
+      <section class="card hidden" id="screenSpeakIntro">
+        <span class="part-badge">Parte 2 de 2 · Fale em inglês</span>
+        <h2 class="display" style="font-size:27px">Agora é a sua voz!</h2>
+        <p style="margin:8px 0 0;font-weight:600;color:var(--ink-soft)">Você respondeu as 5 perguntas. Agora são <strong>3 frases sobre o tema de hoje</strong>: a primeira bem curtinha, a segunda um pouco maior e a terceira com uma negação ou uma pergunta.</p>
+        <p style="margin:10px 0 0;font-weight:600;color:var(--ink-soft)">Para cada frase: ouça como se diz, grave a sua voz lendo, ouça a sua gravação e compare com o que você disse. Sem nota e sem reprovar ninguém — é treino de ouvido e de boca.</p>
+        <p class="mic-note">Na primeira gravação, o celular ou o computador vai pedir permissão para usar o microfone. É só tocar em <strong>Permitir</strong> — a gravação fica só no seu aparelho, nesta página.</p>
+        <div class="stack">
+          <button class="btn btn-primary" id="btnStartSpeak" type="button">Começar a parte 2</button>
+          <button class="btn btn-ghost" id="btnSkipSpeak" type="button">Pular e ver meu resultado</button>
+        </div>
+      </section>
+
+      <!-- ============ SPEAKING PRACTICE (PART 2) ============ -->
+      <section class="card hidden" id="screenSpeak" aria-live="polite">
+        <span class="part-badge">Parte 2 · Fale em inglês</span>
+        <div class="progress-head">
+          <span class="step-label" id="speakStepLabel">Frase 1 de 3</span>
+          <span class="score-chip" id="speakThemeChip"></span>
+        </div>
+        <div class="track"><div id="speakTrackFill"></div></div>
+
+        <div class="speak-sentence" id="speakSentence"></div>
+        <p class="speak-pt" id="speakSentencePt"></p>
+
+        <div class="speak-row">
+          <button class="speak-btn" id="btnHearModel" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Ouvir como se diz
+          </button>
+        </div>
+
+        <div class="record-zone">
+          <button class="btn btn-red" id="btnRecord" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg>
+            <span id="btnRecordLabel">Gravar minha voz</span>
+          </button>
+          <p class="rec-status" id="recStatus">Toque em gravar, leia a frase em voz alta e toque de novo para parar.</p>
+          <button class="btn btn-ghost hidden" id="btnPlayMine" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z" fill="currentColor"/></svg>
+            Ouvir minha voz
+          </button>
+        </div>
+
+        <div class="compare" id="compareBox" role="status">
+          <p class="verdict" id="compareVerdict"></p>
+          <p class="row"><span class="label">A frase certa é</span><span class="target" id="compareTarget"></span></p>
+          <p class="row" style="font-weight:600;color:var(--ink-soft)">Ouça a sua gravação e, logo depois, “Ouvir como se diz”. Repare nas palavras que soaram diferentes e tente gravar de novo, imitando o modelo.</p>
+        </div>
+
+        <div class="speak-tip" id="speakTip"></div>
+
+        <div class="stack">
+          <button class="btn btn-primary" id="btnNextSpeak" type="button">Próxima frase</button>
+          <button class="btn btn-ghost" id="btnSkipSpeak2" type="button">Pular a parte 2 e ver o resultado</button>
+        </div>
+      </section>
+
+      <!-- ============ RESULT ============ -->
+      <section class="card result hidden" id="screenResult">
+        <p style="font-weight:900;color:var(--ink-soft);margin:0">Desafio de hoje concluído</p>
+        <div class="beans" id="beans" aria-hidden="true"></div>
+        <div class="big-score"><span id="finalScore">0</span><span style="font-size:30px"> / 100</span></div>
+        <h2 id="resultTitle">Muito bem!</h2>
+        <p class="msg" id="resultMsg"></p>
+
+        <div class="review">
+          <h3>O que você praticou hoje</h3>
+          <ul id="reviewList"></ul>
+        </div>
+
+        <div class="review" id="speakReview">
+          <h3>Frases que você falou em voz alta</h3>
+          <ul id="speakReviewList"></ul>
+          <p style="font-weight:600;color:var(--ink-soft);font-size:17px;margin:10px 0 0" id="speakReviewNote"></p>
+        </div>
+
+        <div class="stack">
+          <button class="btn btn-primary" id="btnCopy" type="button">Copiar meu resultado</button>
+          <a class="btn btn-ghost" href="https://www.instagram.com/doctorpaulenglish" target="_blank" rel="noopener">Seguir o @doctorpaulenglish</a>
+          <button class="btn btn-ghost" id="btnReplay" type="button">Jogar de novo (mesmo desafio)</button>
+        </div>
+        <div class="toast" id="toast">Resultado copiado! É só colar nos Stories ou no WhatsApp.</div>
+        <p style="margin:18px 0 0;font-weight:600;color:var(--ink-soft);font-size:17px">Volte amanhã: tem um tema novo esperando por você.</p>
+      </section>
+
+      <!-- ============ HOW IT WORKS ============ -->
+      <section class="section">
+        <h2>Como funciona</h2>
+        <p class="sub">Pensado para caber no seu dia — e na hora do café.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>Um tema por dia</h3>
+            <p>Café da manhã, viagem, família, restaurante… Todo dia um assunto novo, com inglês que você usa de verdade.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>5 perguntas, sem pressa</h3>
+            <p>Letra grande, botões grandes e zero cronômetro. Cada resposta mostra na hora se acertou e explica o porquê em português.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>3 frases para falar</h3>
+            <p>Na parte 2, você lê 3 frases do tema em voz alta: grava, se ouve, compara com a pronúncia certa e recebe uma dica curtinha.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PHRASE OF THE DAY ============ -->
+      <div class="phrase">
+        <p style="margin:0 0 8px;font-weight:900;font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:var(--brown)">Frase para guardar</p>
+        <div class="en" id="phraseEn"></div>
+        <div class="pt" id="phrasePt"></div>
+        <p id="phraseTip"></p>
+      </div>
+
+      <!-- ============ COMING DAYS ============ -->
+      <section class="section">
+        <h2>Os próximos desafios</h2>
+        <p class="sub">Um tema diferente a cada dia. O de hoje está destacado.</p>
+        <ul class="week" id="weekList"></ul>
+      </section>
+
+      <footer>
+        <p class="brand">Doctor Paul English Classes</p>
+        <p style="margin:6px 0 0">Inglês para 50+ em Atibaia — aulas particulares e turmas reduzidas.<br />
+        Siga <a href="https://www.instagram.com/doctorpaulenglish" target="_blank" rel="noopener">@doctorpaulenglish</a> e chame na DM para saber das aulas.</p>
+      </footer>
+    </div>
+
+    <script>
+      // ---------- Daily challenge sets (7 rotating themes) ----------
+      var SETS = [
+        {
+          theme: "Café da manhã",
+          phrase: { en: "Would you like some coffee?", pt: "Você aceita um café?", tip: "“Would you like…?” é o jeito educado de oferecer algo em inglês — vale para café, chá, bolo e o que mais for." },
+          speakSentences: [
+            { en: "I love coffee.", pt: "Eu adoro café.", tip: "“Coffee” se fala “có-fi”, com o som bem aberto no começo — não é “café”. E “love” rima com “lâv”, com a língua entre os dentes no v final, bem rapidinho." },
+            { en: "I would like bread and butter for breakfast, please.", pt: "Eu gostaria de pão com manteiga no café da manhã, por favor.", tip: "“Would” se fala “uud” — o L é mudo. “Bread” é “bréd” e “butter”, “bâ-ter”, com o T bem leve, quase um D." },
+            { en: "I don't drink coffee at night.", pt: "Eu não tomo café à noite.", tip: "Frase negativa: “don't” é “não” para I/you/we/they — fala-se “dôunt”. “Night” é “náit”: o GH é mudo, nem tente pronunciar." }
+          ],
+          questions: [
+            { type: "Traduza para o português", q: "“Good morning!”", speak: "Good morning!", options: ["Boa noite!", "Bom dia!", "Boa tarde!", "Até logo!"], correct: 1, why: "“Morning” é manhã. Então “Good morning!” é o nosso “Bom dia!” — e “Good night!” fica para a hora de dormir." },
+            { type: "Traduza para o português", q: "“I would like a coffee, please.”", speak: "I would like a coffee, please.", options: ["Eu não gosto de café.", "Eu já tomei café hoje.", "Eu gostaria de um café, por favor.", "O café está pronto."], correct: 2, why: "“I would like…” é “Eu gostaria…”. É a forma mais educada de pedir — e “please” (por favor) nunca é demais." },
+            { type: "Complete a frase", q: "“___ you like some coffee?”", speak: "Would you like some coffee?", options: ["Would", "Where", "When", "Who"], correct: 0, why: "“Would you like…?” significa “Você gostaria…? / Você aceita…?”. “Where” é onde, “when” é quando e “who” é quem." },
+            { type: "Como se diz em inglês?", q: "“Pão com manteiga”", speak: "Bread and butter", options: ["Bread and cheese", "Bread and butter", "Cake and butter", "Bread and jam"], correct: 1, why: "“Bread” é pão e “butter” é manteiga. “Cheese” é queijo e “jam” é geleia — também combinam, mas são outras palavras." },
+            { type: "Traduza para o português", q: "“Breakfast”", speak: "Breakfast", options: ["Almoço", "Jantar", "Lanche da tarde", "Café da manhã"], correct: 3, why: "“Breakfast” é o café da manhã. Curiosidade: a palavra junta “break” (quebrar) + “fast” (jejum) — é a refeição que quebra o jejum da noite." }
+          ]
+        },
+        {
+          theme: "Viagem de avião",
+          phrase: { en: "Where is the boarding gate?", pt: "Onde fica o portão de embarque?", tip: "“Gate” no aeroporto é o portão de embarque. Anote essa: é a pergunta que mais salva viajante em aeroporto gringo." },
+          speakSentences: [
+            { en: "This is my passport.", pt: "Este é o meu passaporte.", tip: "“This” começa com a língua entre os dentes: “dhis”. “Passport” se fala “pés-port”, com a força no começo." },
+            { en: "My suitcase is heavy, but my ticket is here.", pt: "Minha mala está pesada, mas minha passagem está aqui.", tip: "“Suitcase” é “sut-kêis” e “heavy” é “ré-vi”, com H bem soprado. “Ticket” é “tí-ket”, rapidinho." },
+            { en: "Where is the boarding gate?", pt: "Onde fica o portão de embarque?", tip: "Pergunta clássica de aeroporto: “Where” é “uér”, com som de U no começo. “Boarding” é “bór-ding” — o final -ing sai pelo nariz." }
+          ],
+          questions: [
+            { type: "Traduza para o português", q: "“Where is the boarding gate?”", speak: "Where is the boarding gate?", options: ["Onde fica o banheiro?", "Que horas sai o voo?", "Onde fica o portão de embarque?", "Onde pego minha mala?"], correct: 2, why: "“Where is…?” é “Onde fica…?”. E “boarding gate” é o portão de embarque, onde você espera para entrar no avião." },
+            { type: "Traduza para o inglês", q: "“Minha mala está pesada.”", speak: "My suitcase is heavy.", options: ["My suitcase is heavy.", "My suitcase is new.", "My ticket is heavy.", "My suitcase is here."], correct: 0, why: "“Suitcase” é mala e “heavy” é pesado(a). “New” seria nova — mala nova e pesada, quem nunca?" },
+            { type: "Complete a frase", q: "“Can I see your ___, please?” (no aeroporto)", speak: "Can I see your passport, please?", options: ["umbrella", "passport", "sandwich", "sunglasses"], correct: 1, why: "“Passport” é passaporte — é o que o agente pede no aeroporto. “Umbrella” é guarda-chuva e “sunglasses”, óculos de sol." },
+            { type: "Traduza para o português", q: "“Window seat”", speak: "Window seat", options: ["Assento do corredor", "Assento do meio", "Assento na janela", "Assento da frente"], correct: 2, why: "“Window” é janela e “seat” é assento. O do corredor é “aisle seat” — bom saber na hora de escolher o seu." },
+            { type: "Como se diz em inglês?", q: "“Cartão de embarque”", speak: "Boarding pass", options: ["Boarding pass", "Boarding house", "Travel card", "Flight paper"], correct: 0, why: "“Boarding pass” é o cartão de embarque — hoje em dia, quase sempre no celular. Guarde essa expressão!" }
+          ]
+        },
+        {
+          theme: "Praia e férias",
+          phrase: { en: "I'm on vacation!", pt: "Estou de férias!", tip: "Nos Estados Unidos, férias é “vacation”. Na Inglaterra, eles dizem “holiday”. As duas estão certas!" },
+          speakSentences: [
+            { en: "I love the beach.", pt: "Eu adoro a praia.", tip: "“Beach” se fala “biitch”, com o som bem longo — é esse som longo que diferencia de outras palavras parecidas. Capricha no “ii”." },
+            { en: "The beach is beautiful and the water is warm today.", pt: "A praia está linda e a água está morna hoje.", tip: "“Beautiful” é “biú-ti-ful”, em três partes, com a força no começo. “Water” é “uó-ter”, com o T bem leve, quase um D." },
+            { en: "I don't swim in the sea at night.", pt: "Eu não nado no mar à noite.", tip: "Frase negativa com “don't” (“dôunt”). “Swim” é “suim”, bem curtinho, e “sea” é “sii”, com o som longo igual ao de “beach”." }
+          ],
+          questions: [
+            { type: "Traduza para o português", q: "“The beach is beautiful today.”", speak: "The beach is beautiful today.", options: ["A praia está longe hoje.", "A praia está linda hoje.", "A praia está cheia hoje.", "Hoje vou à praia."], correct: 1, why: "“Beach” é praia e “beautiful” é lindo(a)/bonito(a). “Today” é hoje. Frase perfeita para um dia de sol!" },
+            { type: "Traduza para o inglês", q: "“Estou de férias!”", speak: "I'm on vacation!", options: ["I'm at work!", "I'm on vacation!", "I'm tired!", "I'm on the beach!"], correct: 1, why: "“I'm on vacation!” é “Estou de férias!”. “I'm tired” seria “Estou cansado(a)” — nas férias, a gente descansa justamente para não ficar assim." },
+            { type: "Complete a frase", q: "“Let's go to the ___.”", speak: "Let's go to the beach.", options: ["beach", "kitchen", "office", "garage"], correct: 0, why: "“Let's go to the beach” é “Vamos à praia”. “Let's go” é o convite: “vamos!”. As outras opções são cozinha, escritório e garagem." },
+            { type: "Traduza para o português", q: "“Sunscreen”", speak: "Sunscreen", options: ["Óculos de sol", "Guarda-sol", "Protetor solar", "Toalha de praia"], correct: 2, why: "“Sunscreen” é protetor solar: “sun” (sol) + “screen” (proteção/tela). Item obrigatório na bolsa de praia!" },
+            { type: "Traduza para o português", q: "“I love traveling with my family.”", speak: "I love traveling with my family.", options: ["Eu adoro viajar com minha família.", "Eu viajo sozinho sempre.", "Minha família mora longe.", "Eu adoro cozinhar para minha família."], correct: 0, why: "“I love” é “eu adoro/amo”, “traveling” é viajando e “with my family”, com minha família. Viajar junto é tudo de bom!" }
+          ]
+        },
+        {
+          theme: "Família",
+          phrase: { en: "Family is everything.", pt: "Família é tudo.", tip: "Frase curtinha e cheia de verdade. “Everything” é “tudo” — e combina com família, café e boa prosa." },
+          speakSentences: [
+            { en: "I love my family.", pt: "Eu amo minha família.", tip: "“Family” se fala “fé-mi-li”, em três partes bem claras. É uma das palavras mais gostosas de dizer em inglês." },
+            { en: "My grandchildren are coming to dinner today.", pt: "Meus netos vêm para o jantar hoje.", tip: "“Grandchildren” é “grén-tchil-dren” — o D do meio quase some. “Dinner” é “dí-ner”, com a força no começo." },
+            { en: "Do you live near your family?", pt: "Você mora perto da sua família?", tip: "Pergunta com “Do you…?” — fala-se “du iu”, bem juntinho. “Near” é “nír” e “live” aqui é “liv”, com I curto: morar." }
+          ],
+          questions: [
+            { type: "Traduza para o português", q: "“My grandchildren are coming today.”", speak: "My grandchildren are coming today.", options: ["Meus filhos moram longe.", "Meus netos vêm hoje.", "Meus amigos chegam amanhã.", "Meus netos nasceram hoje."], correct: 1, why: "“Grandchildren” são os netos (netos e netas juntos). Só netos homens: “grandsons”. Só netas: “granddaughters”." },
+            { type: "Traduza para o inglês", q: "“A família está reunida.”", speak: "The family is together.", options: ["The family is far away.", "The family is together.", "The family is big.", "The family is traveling."], correct: 1, why: "“Together” é juntos/reunidos. “The family is together” — família reunida, do jeitinho que a gente gosta." },
+            { type: "Complete a frase", q: "“She is my ___.” (sua filha)", speak: "She is my daughter.", options: ["sister", "mother", "daughter", "aunt"], correct: 2, why: "“Daughter” é filha. “Sister” é irmã, “mother” é mãe e “aunt” é tia. E filho é “son”." },
+            { type: "Traduza para o português", q: "“Husband”", speak: "Husband", options: ["Irmão", "Marido", "Primo", "Sogro"], correct: 1, why: "“Husband” é marido/esposo. E esposa é “wife”. Irmão é “brother” e primo é “cousin”." },
+            { type: "Traduza para o português", q: "“Dinner is ready!”", speak: "Dinner is ready!", options: ["O almoço acabou!", "O jantar está pronto!", "A mesa está posta!", "O café está frio!"], correct: 1, why: "“Dinner” é jantar e “ready” é pronto. “Dinner is ready!” — pode chamar todo mundo para a mesa!" }
+          ]
+        },
+        {
+          theme: "No restaurante",
+          phrase: { en: "The bill, please.", pt: "A conta, por favor.", tip: "Na Inglaterra, a conta do restaurante é “the bill”. Nos Estados Unidos, muita gente pede “the check”. Os dois funcionam." },
+          speakSentences: [
+            { en: "The food is delicious.", pt: "A comida está deliciosa.", tip: "“Food” se fala “fuud”, com U longo. “Delicious” é “de-lí-châs”, com a força no “lí” — palavra perfeita para elogiar o prato." },
+            { en: "For dessert, I would like ice cream, please.", pt: "De sobremesa, eu gostaria de sorvete, por favor.", tip: "“Dessert” (sobremesa) tem a força no fim: “de-zârt”. Não confunda com “desert” (deserto), que tem a força no começo. “Ice cream” é “áis crim”, bem juntinho." },
+            { en: "I don't eat spicy food.", pt: "Eu não como comida apimentada.", tip: "Frase negativa com “don't”. “Spicy” é “spái-si” (apimentado) e “eat” é “iit”, com som longo. Frase útil para avisar o garçom!" }
+          ],
+          questions: [
+            { type: "Traduza para o português", q: "“The menu, please.”", speak: "The menu, please.", options: ["A conta, por favor.", "A mesa, por favor.", "O cardápio, por favor.", "A sobremesa, por favor."], correct: 2, why: "“Menu” é cardápio — igualzinho ao nosso “menu”. É a primeira frase de todo restaurante no exterior." },
+            { type: "Traduza para o inglês", q: "“A conta, por favor.”", speak: "The bill, please.", options: ["The bill, please.", "The table, please.", "The water, please.", "The dessert, please."], correct: 0, why: "“The bill, please” é “A conta, por favor”. “Water” é água e “dessert”, sobremesa — guarde também para a próxima visita." },
+            { type: "Complete a frase", q: "“I would like the grilled ___.”", speak: "I would like the grilled fish.", options: ["fish", "spoon", "table", "napkin"], correct: 0, why: "“Grilled fish” é peixe grelhado. “Spoon” é colher, “table” é mesa e “napkin” é guardanapo — coisas da mesa, mas não se comem!" },
+            { type: "Traduza para o português", q: "“Delicious”", speak: "Delicious", options: ["Apimentado", "Delicioso", "Caro", "Salgado"], correct: 1, why: "“Delicious” é delicioso. Depois de uma boa refeição, diga ao garçom: “It was delicious!” (Estava delicioso!)." },
+            { type: "Traduza para o português", q: "“For dessert, I'll have ice cream.”", speak: "For dessert, I'll have ice cream.", options: ["De entrada, vou querer uma salada.", "De sobremesa, vou querer sorvete.", "Para beber, vou querer um suco.", "Não quero sobremesa, obrigado."], correct: 1, why: "“Dessert” é sobremesa e “ice cream” é sorvete. “I'll have…” é “vou querer…” — jeito prático de fazer o pedido." }
+          ]
+        },
+        {
+          theme: "Na cidade e nas compras",
+          phrase: { en: "How much does it cost?", pt: "Quanto custa?", tip: "Pergunta de ouro em qualquer viagem. A resposta vem com número — e aí vale saber: “expensive” é caro, “cheap” é barato." },
+          speakSentences: [
+            { en: "I like this store.", pt: "Eu gosto desta loja.", tip: "“Store” se fala “stór”, com R bem marcado no fim. “This” começa com a língua entre os dentes: “dhis”." },
+            { en: "The store opens at nine in the morning.", pt: "A loja abre às nove da manhã.", tip: "“Opens” é “ôu-pens” e “nine” é “náin”. “Morning” é “mór-ning” — o final -ing sai pelo nariz, sem som de G." },
+            { en: "How much does it cost?", pt: "Quanto custa?", tip: "A pergunta de ouro das compras: “How much” se fala “rau mâtch”, bem juntinho. Decore o conjunto inteiro e use em qualquer loja." }
+          ],
+          questions: [
+            { type: "Traduza para o português", q: "“How much does it cost?”", speak: "How much does it cost?", options: ["Onde fica a loja?", "Quanto custa?", "Que horas abre?", "Você tem troco?"], correct: 1, why: "“How much…?” é “Quanto…?”. Essa é a pergunta número um de quem viaja e quer comprar uma lembrancinha." },
+            { type: "Traduza para o inglês", q: "“É muito caro.”", speak: "It's too expensive.", options: ["It's too expensive.", "It's too small.", "It's too far.", "It's too late."], correct: 0, why: "“Expensive” é caro e “too” é “demais/muito”. “It's too expensive” — e aí a gente pechincha ou procura outra loja!" },
+            { type: "Complete a frase", q: "“Can I pay by ___?”", speak: "Can I pay by card?", options: ["card", "bus", "hand", "smile"], correct: 0, why: "“Can I pay by card?” é “Posso pagar com cartão?”. “By bus” seria “de ônibus” — meio difícil pagar a conta assim!" },
+            { type: "Traduza para o português", q: "“On sale”", speak: "On sale", options: ["Esgotado", "Em promoção", "Novo na loja", "Só hoje"], correct: 1, why: "“On sale” é em promoção/liquidação. Viu uma placa “SALE” na vitrine? É desconto à vista!" },
+            { type: "Traduza para o português", q: "“The store opens at nine.”", speak: "The store opens at nine.", options: ["A loja fecha às nove.", "A loja é grande.", "A loja abre às nove.", "A loja fica na esquina."], correct: 2, why: "“Store” é loja e “opens” é abre. Fecha seria “closes”. Então: abre às nove — dá tempo de tomar o café primeiro." }
+          ]
+        },
+        {
+          theme: "No hotel",
+          phrase: { en: "I have a reservation.", pt: "Eu tenho uma reserva.", tip: "Chegou no hotel? Essa é a primeira frase na recepção. Depois é só mostrar o documento e relaxar." },
+          speakSentences: [
+            { en: "I have a reservation.", pt: "Eu tenho uma reserva.", tip: "“Reservation” se fala “re-zer-vêi-chân”, com a força no “vêi”. É quase igual à nossa “reserva” — só muda o ritmo." },
+            { en: "My room is on the third floor, near the elevator.", pt: "Meu quarto fica no terceiro andar, perto do elevador.", tip: "“Third” é “thârd”, com a língua entre os dentes no começo. “Floor” é “flór” e “elevator”, “é-le-vêi-ter”, em quatro partes." },
+            { en: "What time is breakfast?", pt: "Que horas é o café da manhã?", tip: "Pergunta com “What time” (“uót táim”). “Breakfast” se fala “brék-fâst”, bem rapidinho, com a força no começo." }
+          ],
+          questions: [
+            { type: "Traduza para o português", q: "“I have a reservation.”", speak: "I have a reservation.", options: ["Eu tenho uma reserva.", "Eu tenho uma pergunta.", "Eu estou perdido.", "Eu tenho fome."], correct: 0, why: "“Reservation” é reserva — a palavra é quase igual à nossa. “I have a reservation” resolve sua chegada em qualquer hotel." },
+            { type: "Traduza para o inglês", q: "“A chave do quarto, por favor.”", speak: "The room key, please.", options: ["The room key, please.", "The room number, please.", "The room service, please.", "The room window, please."], correct: 0, why: "“Key” é chave e “room” é quarto. Hoje a “chave” costuma ser um cartão — mas a frase continua a mesma." },
+            { type: "Complete a frase", q: "“The room is on the third ___.”", speak: "The room is on the third floor.", options: ["floor", "door", "roof", "wall"], correct: 0, why: "“Floor” é andar (e também chão/piso). “Third floor” é o terceiro andar. “Door” é porta — e a do quarto, a gente espera que esteja no andar certo!" },
+            { type: "Traduza para o português", q: "“Towel”", speak: "Towel", options: ["Travesseiro", "Cobertor", "Toalha", "Sabonete"], correct: 2, why: "“Towel” é toalha. Travesseiro é “pillow”, cobertor é “blanket” e sabonete é “soap” — vocabulário de hotel completo!" },
+            { type: "Traduza para o português", q: "“What time is breakfast?”", speak: "What time is breakfast?", options: ["Onde é o café da manhã?", "Que horas é o café da manhã?", "O café da manhã é bom?", "Tem café da manhã?"], correct: 1, why: "“What time…?” é “Que horas…?”. Pergunta essencial: ninguém merece perder o café da manhã do hotel!" }
+          ]
+        },
+        {
+          theme: "Conversa boa — Good Prosa",
+          phrase: { en: "Let's have a coffee and chat.", pt: "Vamos tomar um café e conversar.", tip: "“Chat” é bater papo, prosear. Essa frase é a cara da Good Prosa: café, conversa e inglês sem medo." },
+          speakSentences: [
+            { en: "Let's have a coffee.", pt: "Vamos tomar um café.", tip: "“Let's” se fala “léts”, bem curtinho — é o convite “vamos!”. “Coffee” é “có-fi”, com som aberto no começo." },
+            { en: "I like to chat with my friends every day.", pt: "Eu gosto de conversar com meus amigos todos os dias.", tip: "“Chat” é “tchét” (prosear) e “friends” é “frénds” — o I quase some. “Every day” é “év-ri dêi”, juntinho." },
+            { en: "I don't speak English very fast, but I try.", pt: "Eu não falo inglês muito rápido, mas eu tento.", tip: "Frase negativa e verdadeira para muita gente: “don't” é “dôunt” e “speak” é “spiik”, com som longo. “But I try” — mas eu tento. É isso que importa!" }
+          ],
+          questions: [
+            { type: "Traduza para o português", q: "“Nice to meet you!”", speak: "Nice to meet you!", options: ["Até amanhã!", "Prazer em conhecê-lo!", "Como vai você?", "Muito obrigado!"], correct: 1, why: "“Nice to meet you!” é “Prazer em conhecê-lo(a)!”. A resposta clássica: “Nice to meet you too!” (O prazer é meu!)." },
+            { type: "Traduza para o inglês", q: "“Como você está?”", speak: "How are you?", options: ["How old are you?", "Where are you?", "How are you?", "Who are you?"], correct: 2, why: "“How are you?” é “Como você está?”. Cuidado: “How old are you?” é “Quantos anos você tem?” — pergunta bem diferente!" },
+            { type: "Complete a frase", q: "“Thank you very ___.”", speak: "Thank you very much.", options: ["much", "more", "many", "most"], correct: 0, why: "“Thank you very much” é “Muito obrigado(a)”. “Much” acompanha o “very” nessa expressão fixa — é só guardar o conjunto." },
+            { type: "Traduza para o português", q: "“See you tomorrow!”", speak: "See you tomorrow!", options: ["Até amanhã!", "Até mais tarde!", "Boa sorte!", "Com licença!"], correct: 0, why: "“Tomorrow” é amanhã, então “See you tomorrow!” é “Até amanhã!”. E “See you later!” é “Até mais tarde!”." },
+            { type: "Traduza para o português", q: "“Let's have a coffee and chat.”", speak: "Let's have a coffee and chat.", options: ["Vamos tomar um café e conversar.", "Vamos fazer compras agora.", "Vamos dormir cedo hoje.", "Vamos ligar para ela depois."], correct: 0, why: "“Let's…” é “Vamos…”, “coffee” é café e “chat” é conversar/prosear. O convite perfeito, em qualquer idioma!" }
+          ]
+        }
+      ];
+
+      // ---------- Pick today's set from the date ----------
+      function dayNumber(d) {
+        return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+      }
+      var today = new Date();
+      var todayIdx = ((dayNumber(today) % SETS.length) + SETS.length) % SETS.length;
+      var set = SETS[todayIdx];
+
+      // Header + phrase of the day
+      var dateStr = today.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+      document.getElementById("todayDate").textContent = dateStr;
+      document.getElementById("themeName").textContent = "Tema de hoje: " + set.theme;
+      document.getElementById("phraseEn").textContent = "“" + set.phrase.en + "”";
+      document.getElementById("phrasePt").textContent = set.phrase.pt;
+      document.getElementById("phraseTip").textContent = set.phrase.tip;
+
+      // Coming days list (today + next 6 days)
+      var weekList = document.getElementById("weekList");
+      for (var off = 0; off < 7; off++) {
+        var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + off);
+        var s = SETS[(todayIdx + off) % SETS.length];
+        var when = off === 0 ? "Hoje" : (off === 1 ? "Amanhã" : d.toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "short" }).replace(".", ""));
+        var li = document.createElement("li");
+        if (off === 0) li.className = "today";
+        li.innerHTML = '<span class="when"></span><span class="what"></span>' + (off === 0 ? '<span class="tag">Jogar agora</span>' : "");
+        li.querySelector(".when").textContent = when;
+        li.querySelector(".what").textContent = s.theme;
+        weekList.appendChild(li);
+      }
+
+      // ---------- Game state ----------
+      var current = 0, score = 0, answered = false;
+      var letters = ["A", "B", "C", "D"];
+      var beanSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(25 12 12)" fill="#b5762e"/><path d="M9 4c4 5 2 11 6 16" transform="rotate(0 12 12)" stroke="#7a4a21" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+      var beanOffSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(25 12 12)" fill="none" stroke="#c9d8cd" stroke-width="2"/></svg>';
+
+      var elStart = document.getElementById("screenStart");
+      var elGame = document.getElementById("screenGame");
+      var elSpeakIntro = document.getElementById("screenSpeakIntro");
+      var elSpeak = document.getElementById("screenSpeak");
+      var elResult = document.getElementById("screenResult");
+      var elOptions = document.getElementById("options");
+      var elFeedback = document.getElementById("feedback");
+
+      function speak(text) {
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(text);
+            u.lang = "en-US";
+            u.rate = 0.88;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (e) { /* audio is a bonus; the game works without it */ }
+      }
+
+      function showQuestion() {
+        answered = false;
+        var q = set.questions[current];
+        document.getElementById("stepLabel").textContent = "Pergunta " + (current + 1) + " de " + set.questions.length;
+        document.getElementById("scoreChip").textContent = score + " pontos";
+        document.getElementById("trackFill").style.width = (current / set.questions.length * 100) + "%";
+
+        var dots = document.getElementById("dots");
+        dots.innerHTML = "";
+        for (var i = 0; i < set.questions.length; i++) {
+          var sp = document.createElement("span");
+          if (i < current) sp.className = "done";
+          else if (i === current) sp.className = "now";
+          dots.appendChild(sp);
+        }
+
+        document.getElementById("qType").textContent = q.type;
+        var qEl = document.getElementById("qText");
+        if (q.q.indexOf("___") >= 0) {
+          qEl.innerHTML = "";
+          var parts = q.q.split("___");
+          qEl.appendChild(document.createTextNode(parts[0]));
+          var blank = document.createElement("span");
+          blank.className = "blank";
+          blank.textContent = "______";
+          qEl.appendChild(blank);
+          qEl.appendChild(document.createTextNode(parts[1] || ""));
+        } else {
+          qEl.textContent = q.q;
+        }
+
+        document.getElementById("btnSpeak").onclick = function () { speak(q.speak); };
+
+        elFeedback.className = "feedback";
+        elOptions.innerHTML = "";
+        q.options.forEach(function (opt, idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "option";
+          b.innerHTML = '<span class="letter">' + letters[idx] + '</span><span></span>';
+          b.querySelector("span:last-child").textContent = opt;
+          b.addEventListener("click", function () { answer(idx, b); });
+          elOptions.appendChild(b);
+        });
+        elGame.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function answer(idx, btn) {
+        if (answered) return;
+        answered = true;
+        var q = set.questions[current];
+        var buttons = elOptions.querySelectorAll(".option");
+        var isRight = idx === q.correct;
+        if (isRight) score += 20;
+        buttons.forEach(function (b, i) {
+          b.disabled = true;
+          if (i === q.correct) b.classList.add("correct");
+          else if (i === idx) b.classList.add("wrong");
+          else b.classList.add("dim");
+        });
+        document.getElementById("scoreChip").textContent = score + " pontos";
+        document.getElementById("trackFill").style.width = ((current + 1) / set.questions.length * 100) + "%";
+
+        elFeedback.className = "feedback show " + (isRight ? "ok" : "no");
+        document.getElementById("fbTitle").textContent = isRight ? "Isso mesmo! Acertou!" : "Quase! A resposta certa é a " + letters[q.correct] + ".";
+        document.getElementById("fbText").textContent = q.why;
+        document.getElementById("btnNext").textContent = current === set.questions.length - 1 ? "Ir para a parte 2: falar em inglês" : "Próxima pergunta";
+        if (isRight) speak(q.speak);
+      }
+
+      // ---------- Part 2: speaking practice ----------
+      var speakIdx = 0, speakDone = 0, speakSkipped = false, speakPracticed = false;
+      var mediaRecorder = null, audioChunks = [], audioUrl = null, micStream = null;
+      var isRecording = false;
+      var playbackAudio = null;
+
+      function showSpeakIntro() {
+        elGame.classList.add("hidden");
+        elSpeakIntro.classList.remove("hidden");
+        elSpeakIntro.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function stopMic() {
+        if (micStream) { micStream.getTracks().forEach(function (tr) { tr.stop(); }); micStream = null; }
+      }
+
+      function showSpeakSentence() {
+        var s = set.speakSentences[speakIdx];
+        speakPracticed = false;
+        if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
+        document.getElementById("speakStepLabel").textContent = "Frase " + (speakIdx + 1) + " de " + set.speakSentences.length;
+        document.getElementById("speakThemeChip").textContent = set.theme;
+        document.getElementById("speakTrackFill").style.width = (speakIdx / set.speakSentences.length * 100) + "%";
+        document.getElementById("speakSentence").textContent = s.en;
+        document.getElementById("speakSentencePt").textContent = s.pt;
+        document.getElementById("speakTip").innerHTML = "";
+        var tipStrong = document.createElement("strong"); tipStrong.textContent = "Dica de pronúncia: ";
+        document.getElementById("speakTip").appendChild(tipStrong);
+        document.getElementById("speakTip").appendChild(document.createTextNode(s.tip));
+        document.getElementById("compareBox").className = "compare";
+        document.getElementById("btnPlayMine").classList.add("hidden");
+        var st = document.getElementById("recStatus");
+        st.className = "rec-status";
+        st.textContent = "Toque em gravar, leia a frase em voz alta e toque de novo para parar.";
+        document.getElementById("btnRecordLabel").textContent = "Gravar minha voz";
+        document.getElementById("btnRecord").classList.remove("recording");
+        document.getElementById("btnNextSpeak").textContent = speakIdx === set.speakSentences.length - 1 ? "Terminar e ver meu resultado" : "Próxima frase";
+        elSpeak.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function startSpeak() {
+        elSpeakIntro.classList.add("hidden");
+        elSpeak.classList.remove("hidden");
+        speakIdx = 0; speakDone = 0; speakSkipped = false;
+        showSpeakSentence();
+      }
+
+      function showCompare() {
+        var s = set.speakSentences[speakIdx];
+        var box = document.getElementById("compareBox");
+        box.className = "compare show";
+        document.getElementById("compareTarget").textContent = "“" + s.en + "”";
+        var verdict = document.getElementById("compareVerdict");
+        verdict.className = "verdict good";
+        verdict.textContent = "Agora compare: a sua voz e a pronúncia modelo, uma depois da outra.";
+      }
+
+      function finishRecording() {
+        isRecording = false;
+        speakPracticed = true;
+        document.getElementById("btnRecord").classList.remove("recording");
+        document.getElementById("btnRecordLabel").textContent = "Gravar de novo";
+        var st = document.getElementById("recStatus");
+        st.className = "rec-status";
+        st.textContent = "Pronto! Ouça a sua voz, ouça como se diz e compare.";
+        if (audioUrl) document.getElementById("btnPlayMine").classList.remove("hidden");
+        showCompare();
+      }
+
+      function toggleRecord() {
+        // Recording is fully local: MediaRecorder keeps the audio in this page
+        // only (a blob in memory) — nothing is uploaded or transcribed anywhere.
+        if (isRecording) {
+          if (mediaRecorder && mediaRecorder.state !== "inactive") { try { mediaRecorder.stop(); } catch (e) {} }
+          return;
+        }
+        audioChunks = [];
+        var st = document.getElementById("recStatus");
+        if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)) {
+          st.className = "rec-status";
+          st.textContent = "Este navegador não grava voz aqui. Você ainda pode ouvir como se diz e ler a frase em voz alta para praticar.";
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+          micStream = stream;
+          try {
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = function (ev) { if (ev.data && ev.data.size) audioChunks.push(ev.data); };
+            mediaRecorder.onstop = function () {
+              stopMic();
+              if (audioChunks.length) {
+                if (audioUrl) URL.revokeObjectURL(audioUrl);
+                audioUrl = URL.createObjectURL(new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" }));
+              }
+              finishRecording();
+            };
+            mediaRecorder.start();
+            isRecording = true;
+            document.getElementById("btnRecord").classList.add("recording");
+            document.getElementById("btnRecordLabel").textContent = "Parar a gravação";
+            st.className = "rec-status live";
+            st.textContent = "Gravando… leia a frase em voz alta.";
+          } catch (e) {
+            mediaRecorder = null; stopMic();
+            st.className = "rec-status";
+            st.textContent = "Não consegui acessar o microfone. Confira a permissão e tente de novo.";
+          }
+        }).catch(function () {
+          st.className = "rec-status";
+          st.textContent = "O microfone não foi permitido. Toque em Permitir quando o aparelho pedir — ou siga ouvindo o modelo e lendo em voz alta.";
+        });
+      }
+
+      function showResult() {
+        stopMic();
+        if (playbackAudio) { try { playbackAudio.pause(); } catch (e) {} }
+        elGame.classList.add("hidden");
+        elSpeakIntro.classList.add("hidden");
+        elSpeak.classList.add("hidden");
+        elResult.classList.remove("hidden");
+        var total = set.questions.length;
+        var right = score / 20;
+        document.getElementById("finalScore").textContent = score;
+
+        var beans = document.getElementById("beans");
+        beans.innerHTML = "";
+        for (var i = 0; i < total; i++) beans.innerHTML += i < right ? beanSVG : beanOffSVG;
+
+        var title, msg;
+        if (right === total) { title = "Perfeito! Café passado com louvor!"; msg = "Você acertou as 5 perguntas do tema “" + set.theme + "”. Guarde as frases de hoje e use na primeira oportunidade — é assim que o inglês entra na vida."; }
+        else if (right >= 3) { title = "Muito bem! Prosa boa!"; msg = "Você acertou " + right + " de " + total + " no tema “" + set.theme + "”. Releia as frases aqui embaixo: é a revisão que faz a diferença."; }
+        else if (right >= 1) { title = "Bom começo! Sem pressa."; msg = "Você acertou " + right + " de " + total + ". Inglês se aprende um cafezinho por vez — olhe as respostas certas aqui embaixo e amanhã tem tema novo."; }
+        else { title = "Valeu por tentar!"; msg = "Hoje o tema “" + set.theme + "” estava puxado — e tudo bem. As frases certas estão logo aqui embaixo para você guardar. Amanhã é outro tema, outra chance."; }
+        document.getElementById("resultTitle").textContent = title;
+        document.getElementById("resultMsg").textContent = msg;
+
+        var list = document.getElementById("reviewList");
+        list.innerHTML = "";
+        set.questions.forEach(function (q) {
+          var li = document.createElement("li");
+          var en = document.createElement("div");
+          en.className = "en";
+          var pt = document.createElement("div");
+          pt.className = "pt";
+          var answer = q.options[q.correct];
+          var promptPt = q.q.replace(/[“”"]/g, "").replace(/\s*\(no aeroporto\)\s*/, "").replace(/\s*\(sua filha\)\s*/, "");
+          if (q.type.indexOf("Complete") === 0) {
+            en.textContent = q.speak;
+            pt.textContent = "A palavra que completa é: " + answer;
+          } else if (q.type.indexOf("português") >= 0) {
+            en.textContent = q.speak;
+            pt.textContent = answer;
+          } else {
+            // Question was asked in Portuguese; the answer is the English phrase.
+            en.textContent = answer;
+            pt.textContent = promptPt;
+          }
+          li.appendChild(en);
+          li.appendChild(pt);
+          list.appendChild(li);
+        });
+
+        var sList = document.getElementById("speakReviewList");
+        sList.innerHTML = "";
+        set.speakSentences.forEach(function (s) {
+          var li = document.createElement("li");
+          var en = document.createElement("div"); en.className = "en"; en.textContent = s.en;
+          var pt = document.createElement("div"); pt.className = "pt"; pt.textContent = s.pt;
+          li.appendChild(en); li.appendChild(pt);
+          sList.appendChild(li);
+        });
+        document.getElementById("speakReviewNote").textContent = speakSkipped
+          ? "Você pulou a parte da fala hoje — sem problema. Amanhã dá para tentar: são só 3 frases, no seu ritmo."
+          : "Você praticou " + speakDone + " de " + set.speakSentences.length + " frases em voz alta. Repita as suas favoritas durante o dia: é a repetição que fixa a pronúncia.";
+        elResult.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      document.getElementById("btnStart").addEventListener("click", function () {
+        elStart.classList.add("hidden");
+        elGame.classList.remove("hidden");
+        current = 0; score = 0; speakDone = 0; speakSkipped = false;
+        showQuestion();
+      });
+      document.getElementById("btnNext").addEventListener("click", function () {
+        current++;
+        if (current >= set.questions.length) showSpeakIntro();
+        else showQuestion();
+      });
+      document.getElementById("btnStartSpeak").addEventListener("click", startSpeak);
+      document.getElementById("btnSkipSpeak").addEventListener("click", function () { speakSkipped = true; showResult(); });
+      document.getElementById("btnSkipSpeak2").addEventListener("click", function () {
+        if (isRecording) { if (mediaRecorder && mediaRecorder.state !== "inactive") { try { mediaRecorder.stop(); } catch (e) {} } isRecording = false; }
+        speakSkipped = speakDone === 0;
+        showResult();
+      });
+      document.getElementById("btnHearModel").addEventListener("click", function () { speakPracticed = true; speak(set.speakSentences[speakIdx].en); });
+      document.getElementById("btnRecord").addEventListener("click", toggleRecord);
+      document.getElementById("btnPlayMine").addEventListener("click", function () {
+        if (!audioUrl) return;
+        if (playbackAudio) { try { playbackAudio.pause(); } catch (e) {} }
+        playbackAudio = new Audio(audioUrl);
+        playbackAudio.play();
+      });
+      document.getElementById("btnNextSpeak").addEventListener("click", function () {
+        if (isRecording) return;
+        if (speakPracticed) speakDone++;
+        speakIdx++;
+        document.getElementById("speakTrackFill").style.width = (speakIdx / set.speakSentences.length * 100) + "%";
+        if (speakIdx >= set.speakSentences.length) showResult();
+        else showSpeakSentence();
+      });
+      document.getElementById("btnReplay").addEventListener("click", function () {
+        elResult.classList.add("hidden");
+        document.getElementById("toast").classList.remove("show");
+        elGame.classList.remove("hidden");
+        current = 0; score = 0; speakDone = 0; speakSkipped = false; speakIdx = 0;
+        showQuestion();
+      });
+      document.getElementById("btnCopy").addEventListener("click", function () {
+        var right = score / 20;
+        var text = "Fiz o Desafio do Dia do Doctor Paul English e acertei " + right + " de " + set.questions.length + " (" + score + " pontos)! Tema de hoje: " + set.theme + ". E ainda falei 3 frases em inglês em voz alta na parte 2! Inglês para 50+, uns minutinhos por dia. @doctorpaulenglish #InglesPara50Mais #GoodProsa";
+        var toast = document.getElementById("toast");
+        function done() { toast.classList.add("show"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    </script>
+  </body>
+</html>
