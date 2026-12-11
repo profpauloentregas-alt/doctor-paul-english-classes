@@ -41,9 +41,10 @@ h1,h2{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.15;margin:0}
 .feedback .fb-title{font-family:"Baloo 2",sans-serif;font-size:22px;font-weight:800;margin:0 0 6px}
 .result{text-align:center}
 .result .big-score{font-family:"Baloo 2",sans-serif;font-size:64px;font-weight:800;color:var(--green);line-height:1}
-.match-row{display:flex;gap:12px;align-items:center;margin:12px 0;font-size:19px;font-weight:700}
-.match-row .left{flex:1}
-.match-row select{flex:1.2;min-height:52px;font-size:18px;font-weight:700;border:2.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink)}
+.match-row{display:flex;gap:12px;align-items:center;margin:16px 0;font-size:19px;font-weight:700;flex-wrap:wrap}
+.match-row .left{flex:1 1 150px;min-width:0;overflow-wrap:break-word}
+.match-row select{flex:1 1 220px;min-width:0;max-width:100%;width:100%;min-height:52px;font-size:18px;font-weight:700;border:2.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink)}
+@media (max-width:560px){.match-row{flex-direction:column;align-items:stretch;gap:8px}.match-row .left{flex:none}.match-row select{flex:none;width:100%}}
 .match-row select.ok{border-color:var(--green);background:var(--green-soft)}
 .match-row select.no{border-color:var(--red);background:var(--red-soft)}
 .match-note{font-size:17px;color:var(--ink-soft);font-weight:600}
@@ -69,7 +70,6 @@ footer{margin-top:40px;text-align:center;color:var(--ink-soft);font-weight:600;f
 
   <section class="card">
     <h2>1. Assista ao vídeo (41 segundos)</h2>
-    <p class="small">Vídeo original da <strong>BBC Learning English</strong>, com o apresentador Darren Bett, sobre tempestades tropicais. O vídeo continua sendo da BBC — ele aparece aqui embutido, com o nome deles e o link para o original. Nada foi copiado para o site.</p>
     <div class="video">
       <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DgcSjbZBmBX/" data-version="14">
         <div style="padding:16px"><a href="https://www.instagram.com/reel/DgcSjbZBmBX/" target="_blank" rel="noopener">Ver o vídeo no Instagram — BBC Learning English</a></div>
