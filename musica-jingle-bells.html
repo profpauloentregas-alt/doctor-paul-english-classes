@@ -40,6 +40,11 @@ footer{text-align:center;color:var(--soft);font-size:15px;margin-top:26px}footer
 <p class="lyric">Dashing through the snow<br>In a one-horse open sleigh<br>O'er the fields we go<br>Laughing all the way<br>Bells on bobtail ring<br>Making spirits bright<br>What fun it is to ride and sing<br>A sleighing song tonight</p>
 <p class="lyric">Jingle bells, jingle bells<br>Jingle all the way<br>Oh, what fun it is to ride<br>In a one-horse open sleigh</p></div>
 
+<div class="card"><h2>Ouça e complete</h2>
+<p>Dê play na música e vá completando os espaços abaixo enquanto ela toca. 🎵</p>
+<p><button class="bigbtn" id="playBtn">▶ Tocar a música</button></p>
+<p style="color:var(--soft);font-weight:700">Versão instrumental feita aqui no site — a melodia é de domínio público.</p></div>
+
 <div class="card"><h2>Complete os espaços</h2><p>Qual palavra encaixa em cada verso?</p><div class="q"><p class="qtext">Dashing through the ____</p><div class="opts"><button class="opt" data-q="0" data-correct="0">rain</button><button class="opt" data-q="0" data-correct="1">snow</button><button class="opt" data-q="0" data-correct="0">sand</button></div><p class="why" id="why0" hidden>snow = neve</p></div><div class="q"><p class="qtext">In a one-horse open ____</p><div class="opts"><button class="opt" data-q="1" data-correct="1">sleigh</button><button class="opt" data-q="1" data-correct="0">train</button><button class="opt" data-q="1" data-correct="0">boat</button></div><p class="why" id="why1" hidden>sleigh = trenó</p></div><div class="q"><p class="qtext">O'er the fields we go, ____ all the way</p><div class="opts"><button class="opt" data-q="2" data-correct="0">crying</button><button class="opt" data-q="2" data-correct="0">sleeping</button><button class="opt" data-q="2" data-correct="1">laughing</button></div><p class="why" id="why2" hidden>laughing = rindo</p></div><div class="q"><p class="qtext">____ on bobtail ring</p><div class="opts"><button class="opt" data-q="3" data-correct="1">Bells</button><button class="opt" data-q="3" data-correct="0">Songs</button><button class="opt" data-q="3" data-correct="0">Lights</button></div><p class="why" id="why3" hidden>bells = sinos, guizos</p></div><div class="q"><p class="qtext">Making spirits ____</p><div class="opts"><button class="opt" data-q="4" data-correct="0">dark</button><button class="opt" data-q="4" data-correct="1">bright</button><button class="opt" data-q="4" data-correct="0">quiet</button></div><p class="why" id="why4" hidden>bright = alegre, brilhante</p></div><div class="q"><p class="qtext">A sleighing song ____</p><div class="opts"><button class="opt" data-q="5" data-correct="0">tomorrow</button><button class="opt" data-q="5" data-correct="0">yesterday</button><button class="opt" data-q="5" data-correct="1">tonight</button></div><p class="why" id="why5" hidden>tonight = esta noite</p></div>
 <p id="gapScore" style="font-weight:900;font-size:20px"></p></div>
 
@@ -88,4 +93,47 @@ document.querySelectorAll(".vocab").forEach(function(b){b.addEventListener("clic
  if("speechSynthesis" in window){speechSynthesis.cancel();setSpeaking(false);
   var u=new SpeechSynthesisUtterance(b.textContent);u.lang="en-US";u.rate=0.8;speechSynthesis.speak(u);}
 });});
+
+// Instrumental melody (public-domain composition), synthesized in the browser.
+var NOTE={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392.00,A4:440.00,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+var MELODY=[
+ ["G4",1],["E5",1],["D5",1],["C5",1],["G4",2],["G4",1],["G4",1],["G4",1],["E5",1],["D5",1],["C5",1],["A4",2],
+ ["A4",1],["F5",1],["E5",1],["D5",1],["B4",2],["G5",1],["G5",1],["F5",1],["D5",1],["E5",2],
+ ["G4",1],["E5",1],["D5",1],["C5",1],["G4",2],["G4",1],["G4",1],["G4",1],["E5",1],["D5",1],["C5",1],["A4",2],
+ ["A4",1],["A4",1],["F5",1],["E5",1],["D5",1],["G5",1],["G5",1],["G5",1],["G5",1],["A5",1],["G5",1],["F5",1],["D5",1],["C5",2],
+ ["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],["E5",1],["G5",1],["C5",1.5],["D5",0.5],["E5",3],
+ ["F5",1],["F5",1],["F5",1.5],["F5",0.5],["F5",1],["E5",1],["E5",1],["E5",0.5],["E5",0.5],["E5",1],["D5",1],["D5",1],["E5",1],["D5",1],["G5",2],
+ ["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],["E5",1],["G5",1],["C5",1.5],["D5",0.5],["E5",3],
+ ["F5",1],["F5",1],["F5",1.5],["F5",0.5],["F5",1],["E5",1],["E5",1],["E5",0.5],["E5",0.5],["G5",1],["G5",1],["F5",1],["D5",1],["C5",3]
+];
+NOTE.A5=880.00;
+var audioCtx=null,playing=false,playTimer=null,oscillators=[];
+var playBtn=document.getElementById("playBtn");
+function stopMusic(){
+  oscillators.forEach(function(o){try{o.stop();}catch(e){}});
+  oscillators=[];playing=false;clearTimeout(playTimer);
+  playBtn.textContent="▶ Tocar a música";
+}
+playBtn.addEventListener("click",function(){
+  if(playing){stopMusic();return;}
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  playing=true;playBtn.textContent="⏹ Parar a música";
+  var beat=0.42,t=audioCtx.currentTime+0.05,total=0;
+  MELODY.forEach(function(n){
+    var dur=n[1]*beat;
+    [1,2].forEach(function(h){
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type=h===1?"triangle":"sine";o.frequency.value=NOTE[n[0]]*h;
+      var vol=h===1?0.22:0.06;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(vol,t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.95);
+      o.connect(g);g.connect(audioCtx.destination);
+      o.start(t);o.stop(t+dur);oscillators.push(o);
+    });
+    t+=dur;total+=dur;
+  });
+  playTimer=setTimeout(stopMusic,(total+0.3)*1000);
+});
 </script></body></html>
