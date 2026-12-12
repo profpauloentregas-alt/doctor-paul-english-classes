@@ -60,17 +60,6 @@ footer{text-align:center;color:var(--soft);font-size:15px;margin-top:26px}footer
 <a href="jogo-diario.html">Joguinho Diário</a> · <a href="desafio-avancado.html">Desafio Avançado</a> · <a href="leitura-cora-coralina.html">Leitura da Semana</a> · <a href="index.html">Doctor Paul English Classes</a></footer>
 </div>
 <script>
-var sentences=["Dashing through the snow", "In a one-horse open sleigh", "O'er the fields we go", "Laughing all the way", "Bells on bobtail ring", "Making spirits bright", "What fun it is to ride and sing", "A sleighing song tonight", "Jingle bells, jingle bells", "Jingle all the way", "Oh what fun it is to ride", "In a one-horse open sleigh"];
-var speaking=false, listenBtn=document.getElementById("listenBtn");
-function setSpeaking(on){speaking=on;listenBtn.textContent=on?"⏹ Parar":"🔊 Ouvir a letra em inglês";}
-listenBtn.addEventListener("click",function(){
- if(!("speechSynthesis" in window)){alert("Seu aparelho não tem leitura em voz alta neste navegador.");return;}
- if(speaking){speechSynthesis.cancel();setSpeaking(false);return;}
- speechSynthesis.cancel();setSpeaking(true);
- sentences.forEach(function(t,i){var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=0.8;
-  if(i===sentences.length-1)u.onend=function(){setSpeaking(false);};
-  speechSynthesis.speak(u);});
-});
 var answered={},points=0;
 document.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){
  var q=b.dataset.q;if(answered[q])return;answered[q]=true;
@@ -85,7 +74,7 @@ document.getElementById("checkOrder").addEventListener("click",function(){
 });
 document.querySelectorAll(".vocab").forEach(function(b){b.addEventListener("click",function(){
  document.getElementById("vocabOut").textContent=b.textContent+" = "+b.dataset.pt;
- if("speechSynthesis" in window){speechSynthesis.cancel();setSpeaking(false);
+ if("speechSynthesis" in window){speechSynthesis.cancel();
   var u=new SpeechSynthesisUtterance(b.textContent);u.lang="en-US";u.rate=0.8;speechSynthesis.speak(u);}
 });});
 
