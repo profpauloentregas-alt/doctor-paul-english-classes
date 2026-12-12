@@ -119,16 +119,25 @@ footer a{color:var(--green);font-weight:800}
 </div>
 <script>
 var sentences=['Cora Coralina was a Brazilian poet.', 'Her real name was Ana Lins dos Guimarães Peixoto Bretas.', 'She was born in 1889, in the city of Goiás.', 'She started writing poems when she was a teenager.', 'Later, she married and moved to São Paulo.', 'She raised six children.', 'She also worked as a confectioner, making cakes.', 'Life was busy, but she never stopped writing.', 'In 1965, at the age of seventy-five, she published her first book.', 'The book was called Poemas dos Becos de Goiás e Estórias Mais.', 'Her second book came out in 1976.', 'Little by little, Brazil discovered her poems.', 'Today, she is one of the most important Brazilian writers.', 'Her house in Goiás is now a museum.', 'Cora teaches us a simple lesson: it is never too late to begin.'];
+var speaking=false;
+var listenBtn=document.getElementById("listenBtn");
+function setSpeaking(on){
+  speaking=on;
+  listenBtn.textContent=on?"⏹ Parar":"🔊 Ouvir em inglês";
+}
 function speakAll(){
   if(!("speechSynthesis" in window)){alert("Seu aparelho não tem leitura em voz alta neste navegador.");return;}
+  if(speaking){ speechSynthesis.cancel(); setSpeaking(false); return; }
   speechSynthesis.cancel();
-  sentences.forEach(function(t){
+  setSpeaking(true);
+  sentences.forEach(function(t,i){
     var u=new SpeechSynthesisUtterance(t);
     u.lang="en-US"; u.rate=0.8;
+    if(i===sentences.length-1){ u.onend=function(){ setSpeaking(false); }; }
     speechSynthesis.speak(u);
   });
 }
-document.getElementById("listenBtn").addEventListener("click",speakAll);
+listenBtn.addEventListener("click",speakAll);
 var toggle=document.getElementById("togglePt");
 toggle.addEventListener("click",function(){
   document.body.classList.toggle("hide-pt");
@@ -138,7 +147,7 @@ document.querySelectorAll(".vocab").forEach(function(b){
   b.addEventListener("click",function(){
     document.getElementById("vocabOut").textContent=b.textContent+" = "+b.dataset.pt;
     if("speechSynthesis" in window){
-      speechSynthesis.cancel();
+      speechSynthesis.cancel(); setSpeaking(false);
       var u=new SpeechSynthesisUtterance(b.textContent); u.lang="en-US"; u.rate=0.8; speechSynthesis.speak(u);
     }
   });
