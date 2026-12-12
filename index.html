@@ -48,23 +48,30 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
         <!-- Logomarca Principal -->
-        <a href="#" class="flex items-center gap-3 group">
+        <a href="#" class="flex items-center gap-3 group shrink-0">
           <img src="professor-paulo1.png" alt="Doctor Paul Logo" class="h-14 w-auto object-contain">
         </a>
 
         <!-- Links de Navegação -->
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700">
-          <a href="#good-prosa" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-warmgold-400/40 text-forest-950 font-bold hover:bg-warmgold-400/70 transition shadow-sm">
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] xl:text-sm font-medium text-slate-700 whitespace-nowrap">
+          <a href="#good-prosa" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-warmgold-400/40 text-forest-950 font-bold hover:bg-warmgold-400/70 transition shadow-sm whitespace-nowrap">
             <span>☕</span> Good Prosa 50+
           </a>
-          <a href="#sobre" class="hover:text-forest-green transition">Sobre o Doctor</a>
-          <a href="#metodologia" class="hover:text-forest-green transition">Metodologia & Planos</a>
-          <a href="#nivelamento" class="hover:text-forest-green transition">Nivelamento</a>
-          <a href="#amostra" class="hover:text-forest-green transition">Amostra Grátis</a>
-          <a href="jogo-diario.html" class="hover:text-forest-green transition">Joguinho Diário</a>
-          <a href="desafio-avancado.html" class="hover:text-forest-green transition">Desafio Avançado</a>
-          <a href="#faq" class="hover:text-forest-green transition">FAQ</a>
-          <a href="#contato" class="hover:text-forest-green transition">Contato</a>
+          <a href="#sobre" class="hover:text-forest-green transition whitespace-nowrap">Sobre</a>
+          <a href="#metodologia" class="hover:text-forest-green transition whitespace-nowrap">Planos</a>
+          <a href="#nivelamento" class="hover:text-forest-green transition whitespace-nowrap">Nivelamento</a>
+          <a href="#amostra" class="hover:text-forest-green transition whitespace-nowrap">Amostra</a>
+          <div class="relative group">
+            <button type="button" class="inline-flex items-center gap-1 hover:text-forest-green transition whitespace-nowrap cursor-pointer" aria-haspopup="true">Desafios <span class="text-[10px] leading-none">▾</span></button>
+            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block group-focus-within:block">
+              <div class="bg-white rounded-xl shadow-lg border border-cream-200 p-2 w-56 flex flex-col text-sm">
+                <a href="jogo-diario.html" class="px-3 py-2.5 rounded-lg hover:bg-cream-100 whitespace-nowrap">☕ Joguinho Diário</a>
+                <a href="desafio-avancado.html" class="px-3 py-2.5 rounded-lg hover:bg-cream-100 whitespace-nowrap">🎬 Desafio Avançado</a>
+              </div>
+            </div>
+          </div>
+          <a href="#faq" class="hover:text-forest-green transition whitespace-nowrap">FAQ</a>
+          <a href="#contato" class="hover:text-forest-green transition whitespace-nowrap">Contato</a>
         </nav>
 
         <!-- Botão do menu no celular -->
@@ -72,7 +79,7 @@
 
         <!-- Botão Área do Aluno -->
         <div class="flex items-center gap-3">
-          <button onclick="openMemberLogin()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest-green hover:bg-forest-800 text-white text-sm font-semibold shadow-md transition cursor-pointer">
+          <button onclick="openMemberLogin()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-forest-green hover:bg-forest-800 text-white text-[13px] xl:text-sm font-semibold shadow-md transition cursor-pointer whitespace-nowrap">
             <svg class="w-4 h-4 text-warmgold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
             <span>Área do Aluno</span>
           </button>
