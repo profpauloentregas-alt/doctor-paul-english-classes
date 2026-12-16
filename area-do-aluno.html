@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Área do Aluno — Doctor Paul English Classes</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--green:#14532d;--green2:#0e6b3a;--amber:#f59e0b;--amber-soft:#fef3c7;--bg:#fffaf0;--card:#fff;--ink:#1f2937;--soft:#6b7280;--line:#e5e7eb;--brown:#92400e;--shadow:0 10px 30px rgba(0,0,0,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 48px}
+.hero{background:var(--green);color:#fff;border-radius:24px;padding:26px 22px;text-align:center;box-shadow:var(--shadow)}
+h1{margin:6px 0;font-size:32px;line-height:1.2}h2{color:var(--green);margin-top:0}
+.badge{display:inline-block;background:var(--amber-soft);color:var(--brown);font-weight:900;font-size:15px;padding:7px 14px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:18px;box-shadow:var(--shadow)}
+label{font-weight:800;display:block;margin:14px 0 6px}
+input[type=text],input[type=password]{width:100%;font:inherit;font-size:19px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.bigbtn{font:inherit;font-weight:900;background:var(--green);color:#fff;border:0;border-radius:999px;padding:15px 26px;cursor:pointer;margin:10px 6px 0 0;display:inline-block;text-decoration:none}
+.bigbtn.alt{background:#fff;color:var(--green);border:2px solid var(--green)}
+.home{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0a4f2b;border:2px solid var(--green2);border-radius:999px;padding:10px 18px;font-weight:900;font-size:17px;text-decoration:none}
+footer{text-align:center;color:var(--soft);margin-top:26px;font-weight:700}footer a{color:var(--green)}
+.err{color:#b91c1c;font-weight:800}
+.atividade{display:block;border:2px solid var(--line);border-radius:18px;padding:18px;margin-top:14px;text-decoration:none;color:var(--ink);background:#fff}
+.atividade:hover{border-color:var(--green2)}
+.atividade .titulo{font-weight:900;font-size:22px;color:var(--green)}
+.atividade .desc{color:var(--soft);font-weight:700}
+</style></head><body>
+<div style="max-width:720px;margin:14px auto 0;padding:0 18px"><a class="home" href="index.html">🏠 Doctor Paul — página principal</a></div>
+<div class="wrap">
+
+<div id="loginCard" class="card">
+  <div style="text-align:center;font-size:52px">☕</div>
+  <h2 style="text-align:center">Área do Aluno</h2>
+  <p>Digite o usuário e a senha que o Doctor Paul te passou para ver as suas atividades.</p>
+  <label for="user">Usuário</label>
+  <input type="text" id="user" autocomplete="username" autocapitalize="none">
+  <label for="pass">Senha</label>
+  <input type="password" id="pass" autocomplete="current-password">
+  <p class="err" id="loginErr"></p>
+  <button class="bigbtn" id="loginBtn">Entrar</button>
+</div>
+
+<div id="area" style="display:none">
+  <div class="hero">
+    <div style="font-size:52px">☕</div>
+    <span class="badge">ÁREA DO ALUNO • DOCTOR PAUL</span>
+    <h1 id="ola">Olá!</h1>
+    <p>Aqui ficam as suas atividades. Faça no seu ritmo — suas respostas são salvas automaticamente neste aparelho.</p>
+    <button class="bigbtn alt" id="logoutBtn">Sair</button>
+  </div>
+  <div class="card">
+    <h2>📚 Suas atividades</h2>
+    <div id="lista"></div>
+  </div>
+</div>
+
+<footer>Doctor Paul English Classes • <a href="index.html">página principal</a></footer>
+</div>
+<script>
+function hashStr(s){var h=5381;for(var i=0;i<s.length;i++){h=((h*33)+s.charCodeAt(i))>>>0;}return h;}
+var AUTH_KEY="doctor-paul-aluno-auth";
+/* Cadastro de alunos: para adicionar um aluno, copie um bloco, troque nome/id/hash
+   (hash de "usuario:senha" com a função hashStr acima) e liste as atividades dele. */
+var ALUNOS=[
+  {id:"virginia",nome:"Virgínia",hash:2392818080,atividades:[
+    {titulo:"Is ignoring someone ever OK?",desc:"BBC 6 Minute English • Upper-Intermediate (B2/C1) • vocabulário, gramática e discussão",url:"atividade-virginia-ghosting.html"}
+  ]},
+  {id:"vinicius",nome:"Vinicius",hash:1590630508,atividades:[
+    {titulo:"Is ignoring someone ever OK?",desc:"BBC 6 Minute English • Upper-Intermediate (B2/C1) • vocabulário, gramática e discussão",url:"atividade-vinicius-ghosting.html"}
+  ]}
+];
+function alunoPorId(id){for(var i=0;i<ALUNOS.length;i++){if(ALUNOS[i].id===id)return ALUNOS[i];}return null;}
+function showArea(aluno){
+  document.getElementById("loginCard").style.display="none";
+  document.getElementById("area").style.display="block";
+  document.getElementById("ola").textContent="Olá, "+aluno.nome+"!";
+  var lista=document.getElementById("lista");lista.innerHTML="";
+  if(!aluno.atividades.length){lista.innerHTML="<p>Nenhuma atividade por enquanto. Fale com o Doctor Paul. ☕</p>";return;}
+  aluno.atividades.forEach(function(a){
+    var link=document.createElement("a");link.className="atividade";link.href=a.url;
+    link.innerHTML='<span class="titulo"></span><br><span class="desc"></span><br><span class="bigbtn">Abrir atividade →</span>';
+    link.querySelector(".titulo").textContent=a.titulo;
+    link.querySelector(".desc").textContent=a.desc;
+    lista.appendChild(link);
+  });
+}
+function tryLogin(){
+  var u=document.getElementById("user").value.trim().toLowerCase();
+  var p=document.getElementById("pass").value;
+  var h=hashStr(u+":"+p);
+  for(var i=0;i<ALUNOS.length;i++){
+    if(ALUNOS[i].hash===h){
+      try{localStorage.setItem(AUTH_KEY,ALUNOS[i].id);}catch(e){}
+      showArea(ALUNOS[i]);return;
+    }
+  }
+  document.getElementById("loginErr").textContent="Usuário ou senha não conferem. Confira e tente de novo — ou chame o Doctor Paul. ☕";
+}
+document.getElementById("loginBtn").addEventListener("click",tryLogin);
+document.getElementById("pass").addEventListener("keydown",function(e){if(e.key==="Enter")tryLogin();});
+document.getElementById("logoutBtn").addEventListener("click",function(){try{localStorage.removeItem(AUTH_KEY);}catch(e){} location.reload();});
+try{
+  var saved=localStorage.getItem(AUTH_KEY);
+  var aluno=saved?alunoPorId(saved):null;
+  if(aluno)showArea(aluno);
+}catch(e){}
+</script>
+</body></html>

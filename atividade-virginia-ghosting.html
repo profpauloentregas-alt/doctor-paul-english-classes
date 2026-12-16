@@ -50,7 +50,7 @@ small{color:var(--soft)}
     <p style="font-size:22px;font-weight:800;margin:4px 0">Is ignoring someone ever OK?</p>
     <p>Faça no seu ritmo. Suas respostas são salvas automaticamente neste aparelho — pode fechar e voltar depois.</p>
     <p id="saved">💾 Salvamento automático ligado</p>
-    <button class="bigbtn alt" id="logoutBtn">Sair</button>
+    <a class="bigbtn alt" href="area-do-aluno.html">← Minhas atividades</a> <button class="bigbtn alt" id="logoutBtn">Sair</button>
   </div>
 
   <div class="card">
@@ -115,13 +115,13 @@ function showActivity(){document.getElementById("loginCard").style.display="none
 function tryLogin(){
   var u=document.getElementById("user").value.trim().toLowerCase();
   var p=document.getElementById("pass").value;
-  if(hashStr(u+":"+p)===KEY_HASH){try{localStorage.setItem(AUTH_KEY,"1");}catch(e){} showActivity();}
+  if(hashStr(u+":"+p)===KEY_HASH){try{localStorage.setItem(AUTH_KEY,"1");localStorage.setItem("doctor-paul-aluno-auth","virginia");}catch(e){} showActivity();}
   else{document.getElementById("loginErr").textContent="Usuário ou senha não conferem. Confira e tente de novo — ou chame o Doctor Paul. ☕";}
 }
 document.getElementById("loginBtn").addEventListener("click",tryLogin);
 document.getElementById("pass").addEventListener("keydown",function(e){if(e.key==="Enter")tryLogin();});
-document.getElementById("logoutBtn").addEventListener("click",function(){try{localStorage.removeItem(AUTH_KEY);}catch(e){} location.reload();});
-try{if(localStorage.getItem(AUTH_KEY)==="1")showActivity();}catch(e){}
+document.getElementById("logoutBtn").addEventListener("click",function(){try{localStorage.removeItem(AUTH_KEY);localStorage.removeItem("doctor-paul-aluno-auth");}catch(e){} location.reload();});
+try{if(localStorage.getItem(AUTH_KEY)==="1"||localStorage.getItem("doctor-paul-aluno-auth")==="virginia")showActivity();}catch(e){}
 
 var answers={};
 try{answers=JSON.parse(localStorage.getItem(ANS_KEY)||"{}");}catch(e){answers={};}

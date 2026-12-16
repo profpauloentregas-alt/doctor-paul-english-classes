@@ -83,10 +83,10 @@
 
         <!-- Botão Área do Aluno -->
         <div class="flex items-center gap-3">
-          <button onclick="openMemberLogin()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-forest-green hover:bg-forest-800 text-white text-[13px] xl:text-sm font-semibold shadow-md transition cursor-pointer whitespace-nowrap">
+          <a href="area-do-aluno.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-forest-green hover:bg-forest-800 text-white text-[13px] xl:text-sm font-semibold shadow-md transition cursor-pointer whitespace-nowrap">
             <svg class="w-4 h-4 text-warmgold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
             <span>Área do Aluno</span>
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -811,7 +811,7 @@
               <svg class="w-5 h-5 text-forest-green transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
             <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
-              É um portal com vídeos exclusivos divididos por módulos, exercícios e materiais de apoio para estudar entre as aulas.
+              É o espaço do aluno no site: com o usuário e a senha que o Doctor Paul entrega, cada aluno entra e encontra as atividades preparadas para ele, para fazer no seu ritmo entre as aulas.
             </div>
           </div>
 
@@ -897,108 +897,6 @@
     </section>
   </main>
 
-  <!-- MODAL DE LOGIN & PORTAL MODULAR DA ÁREA DO ALUNO -->
-  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-forest-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative border border-cream-200 max-h-[90vh] overflow-y-auto">
-      <button onclick="closeMemberLogin()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 cursor-pointer">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-
-      <!-- TELA 1: LOGIN DO ALUNO -->
-      <div id="auth-screen">
-        <div class="w-12 h-12 rounded-xl bg-forest-900 text-warmgold-400 flex items-center justify-center font-serif font-bold text-xl mb-4">DP</div>
-        <h3 class="font-serif text-2xl font-bold text-forest-900">Área do Aluno</h3>
-        <p class="text-sm text-slate-600 mt-1">Insira seu e-mail cadastrado para acessar os módulos de estudo.</p>
-
-        <form onsubmit="handleMemberLogin(event)" class="mt-6 space-y-4">
-          <div>
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail Cadastrado</label>
-            <input id="login-email" type="email" value="" placeholder="Digite seu e-mail" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-forest-900 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Senha de Acesso</label>
-            <input id="login-pass" type="password" value="" placeholder="Digite sua senha" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-forest-900 text-sm">
-          </div>
-          <p id="login-error" class="hidden text-xs text-rose-600 font-medium">E-mail não cadastrado ou dados inválidos. Verifique seu e-mail cadastrado.</p>
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm transition cursor-pointer">
-            Entrar no Portal →
-          </button>
-        </form>
-      </div>
-
-      <!-- TELA 2: PORTAL DE ESTUDOS DIVIDIDO EM MÓDULOS (APÓS LOGIN) -->
-      <div id="portal-screen" class="hidden space-y-6">
-        <div class="flex items-center justify-between border-b border-cream-200 pb-4">
-          <div>
-            <span class="text-xs font-bold uppercase text-forest-green tracking-wider">Portal do Aluno • Doctor Paul</span>
-            <h3 id="student-welcome" class="font-serif text-2xl font-bold text-forest-900">Olá, bem-vindo(a)!</h3>
-          </div>
-          <button onclick="logoutPortal()" class="text-xs font-bold text-rose-600 hover:underline">Sair</button>
-        </div>
-
-        <!-- Seletor de Módulos (Abas) -->
-        <div class="flex flex-wrap gap-2">
-          <button onclick="switchModule('mod1')" id="btn-mod1" class="px-4 py-2 rounded-xl bg-forest-900 text-warmgold-400 font-bold text-xs transition">Módulo 1: Iniciante</button>
-          <button onclick="switchModule('mod2')" id="btn-mod2" class="px-4 py-2 rounded-xl bg-cream-100 text-forest-900 font-bold text-xs transition">Módulo 2: Intermediário</button>
-          <button onclick="switchModule('mod3')" id="btn-mod3" class="px-4 py-2 rounded-xl bg-cream-100 text-forest-900 font-bold text-xs transition">Módulo 3: Good Prosa (50+)</button>
-          <button onclick="switchModule('mod4')" id="btn-mod4" class="px-4 py-2 rounded-xl bg-cream-100 text-forest-900 font-bold text-xs transition">📚 Materiais & PDFs</button>
-        </div>
-
-        <!-- Conteúdo do Módulo 1 -->
-        <div id="content-mod1" class="module-content space-y-4">
-          <h4 class="font-bold text-forest-900 text-base">Vídeos Exclusivos • Módulo Iniciante</h4>
-          <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200 space-y-3">
-            <h5 class="font-bold text-sm text-forest-900">Aula 01: Primeiros Passos e Pronúncia Básica</h5>
-            <div class="aspect-video bg-forest-950 rounded-xl overflow-hidden">
-              <iframe class="w-full h-full" src="https://www.youtube.com/embed/26fcHQDC-G8" title="Aula 01" frameborder="0" allowfullscreen></iframe>
-            </div>
-            <p class="text-xs text-slate-600">Revisão prática da aula presencial da semana. Assista quantas vezes precisar!</p>
-          </div>
-        </div>
-
-        <!-- Conteúdo do Módulo 2 -->
-        <div id="content-mod2" class="module-content hidden space-y-4">
-          <h4 class="font-bold text-forest-900 text-base">Vídeos Exclusivos • Módulo Intermediário</h4>
-          <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200 space-y-3">
-            <h5 class="font-bold text-sm text-forest-900">Aula 01: Destravando a Conversação (Desafio do Lucas)</h5>
-            <div class="aspect-video bg-forest-950 rounded-xl overflow-hidden">
-              <iframe class="w-full h-full" src="https://www.youtube.com/embed/K5q2MMPaako" title="Aula 01 Intermediário" frameborder="0" allowfullscreen></iframe>
-            </div>
-            <p class="text-xs text-slate-600">Análise de vocabulário e compreensão auditiva com avatar de IA.</p>
-          </div>
-        </div>
-
-        <!-- Conteúdo do Módulo 3 (Good Prosa) -->
-        <div id="content-mod3" class="module-content hidden space-y-4">
-          <h4 class="font-bold text-forest-900 text-base">Encontros & Memórias • Good Prosa (50+)</h4>
-          <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200 space-y-3">
-            <h5 class="font-bold text-sm text-forest-900">Apresentação do Projeto</h5>
-            <div class="aspect-video bg-forest-950 rounded-xl overflow-hidden">
-              <iframe class="w-full h-full" src="https://www.youtube.com/embed/4GZyF2WTk4w" title="Good Prosa" frameborder="0" allowfullscreen></iframe>
-            </div>
-            <p class="text-xs text-slate-600">Material leve e descontraído focado em histórias de vida e viagens.</p>
-          </div>
-        </div>
-
-        <!-- Conteúdo do Módulo 4 (Materiais & PDFs) -->
-        <div id="content-mod4" class="module-content hidden space-y-4">
-          <h4 class="font-bold text-forest-900 text-base">Apostilas & Materiais para Download</h4>
-          <div class="space-y-2">
-            <a href="#" class="flex items-center justify-between p-4 rounded-2xl bg-cream-50 border border-cream-200 hover:border-forest-green transition">
-              <span class="text-sm font-semibold text-forest-900">📄 Apostila Capítulo 01 - Introdução e Cumprimentos.pdf</span>
-              <span class="text-xs font-bold text-forest-green bg-forest-green/10 px-3 py-1.5 rounded-xl">Baixar PDF</span>
-            </a>
-            <a href="#" class="flex items-center justify-between p-4 rounded-2xl bg-cream-50 border border-cream-200 hover:border-forest-green transition">
-              <span class="text-sm font-semibold text-forest-900">🎧 Guia de Áudio Listening - Exercício Prático.mp3</span>
-              <span class="text-xs font-bold text-forest-green bg-forest-green/10 px-3 py-1.5 rounded-xl">Baixar Áudio</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
   <!-- RODAPÉ -->
   <footer class="bg-forest-950 text-slate-400 border-t border-forest-900 py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
@@ -1014,54 +912,6 @@
   </footer>
 
   <script>
-    // Lista de e-mails autorizados (você pode adicionar mais alunos aqui no futuro!)
-    const authorizedEmails = ["profpauloentregas@gmail.com", "ernanialmeida1@gmail.com"];
-
-    function openMemberLogin() {
-      document.getElementById('login-email').value = '';
-      document.getElementById('login-pass').value = '';
-      if (document.getElementById('login-error')) {
-        document.getElementById('login-error').classList.add('hidden');
-      }
-      document.getElementById('login-modal').classList.remove('hidden');
-      document.getElementById('auth-screen').classList.remove('hidden');
-      document.getElementById('portal-screen').classList.add('hidden');
-    }
-    function closeMemberLogin() { document.getElementById('login-modal').classList.add('hidden'); }
-
-    function handleMemberLogin(e) {
-      e.preventDefault();
-      const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
-      const errorEl = document.getElementById('login-error');
-
-      if (authorizedEmails.includes(emailInput)) {
-        if (errorEl) errorEl.classList.add('hidden');
-        window.location.href = 'aluno.html';
-      } else {
-        if (errorEl) errorEl.classList.remove('hidden');
-      }
-    }
-    function logoutPortal() {
-      document.getElementById('portal-screen').classList.add('hidden');
-      document.getElementById('auth-screen').classList.remove('hidden');
-      document.getElementById('login-email').value = '';
-      document.getElementById('login-pass').value = '';
-    }
-
-    function switchModule(modId) {
-      document.querySelectorAll('.module-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById('content-' + modId).classList.remove('hidden');
-
-      ['mod1', 'mod2', 'mod3', 'mod4'].forEach(id => {
-        const btn = document.getElementById('btn-' + id);
-        if (id === modId) {
-          btn.className = "px-4 py-2 rounded-xl bg-forest-900 text-warmgold-400 font-bold text-xs transition";
-        } else {
-          btn.className = "px-4 py-2 rounded-xl bg-cream-100 text-forest-900 font-bold text-xs transition";
-        }
-      });
-    }
-
     // Menu do celular (abre/fecha a barra de navegação)
     function toggleMobileMenu() {
       document.getElementById('mobileMenu').classList.toggle('hidden');
