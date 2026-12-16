@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atividade da Virgínia — Is ignoring someone ever OK?</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--green:#14532d;--green2:#0e6b3a;--amber:#f59e0b;--amber-soft:#fef3c7;--bg:#fffaf0;--card:#fff;--ink:#1f2937;--soft:#6b7280;--line:#e5e7eb;--brown:#92400e;--shadow:0 10px 30px rgba(0,0,0,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 48px}
+.hero{background:var(--green);color:#fff;border-radius:24px;padding:26px 22px;text-align:center;box-shadow:var(--shadow)}
+h1{margin:6px 0;font-size:32px;line-height:1.2}h2{color:var(--green);margin-top:0}
+.badge{display:inline-block;background:var(--amber-soft);color:var(--brown);font-weight:900;font-size:15px;padding:7px 14px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:18px;box-shadow:var(--shadow)}
+label{font-weight:800;display:block;margin:14px 0 6px}
+input[type=text],input[type=password],select,textarea{width:100%;font:inherit;font-size:19px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.bigbtn{font:inherit;font-weight:900;background:var(--green);color:#fff;border:0;border-radius:999px;padding:15px 26px;cursor:pointer;margin:10px 6px 0 0;display:inline-block;text-decoration:none}
+.bigbtn.alt{background:#fff;color:var(--green);border:2px solid var(--green)}
+.bigbtn.amber{background:var(--amber);color:#451a03}
+.q{border-top:1px solid var(--line);padding:16px 0}.q:first-of-type{border-top:0}
+.expr{font-weight:900;font-size:21px;color:var(--green)}
+.fb{font-weight:800;margin-top:8px;min-height:1.4em}.fb.ok{color:#15803d}.fb.no{color:#b91c1c}
+select.right,input.right{border-color:#16a34a;background:#dcfce7}select.wrong,input.wrong{border-color:#dc2626;background:#fee2e2}
+#score{font-weight:900;font-size:23px;color:var(--green)}
+#saved{font-weight:800;color:var(--soft)}
+.model{display:none;background:var(--amber-soft);border-radius:14px;padding:14px 16px;margin-top:10px}
+.home{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0a4f2b;border:2px solid var(--green2);border-radius:999px;padding:10px 18px;font-weight:900;font-size:17px;text-decoration:none}
+footer{text-align:center;color:var(--soft);margin-top:26px;font-weight:700}footer a{color:var(--green)}
+.err{color:#b91c1c;font-weight:800}
+small{color:var(--soft)}
+</style></head><body>
+<div style="max-width:720px;margin:14px auto 0;padding:0 18px"><a class="home" href="index.html">🏠 Doctor Paul — página principal</a></div>
+<div class="wrap">
+
+<div id="loginCard" class="card">
+  <div style="text-align:center;font-size:52px">☕</div>
+  <h2 style="text-align:center">Área da aluna</h2>
+  <p>Esta atividade é só para você, Virgínia. Digite o usuário e a senha que o Doctor Paul te passou.</p>
+  <label for="user">Usuário</label>
+  <input type="text" id="user" autocomplete="username" autocapitalize="none">
+  <label for="pass">Senha</label>
+  <input type="password" id="pass" autocomplete="current-password">
+  <p class="err" id="loginErr"></p>
+  <button class="bigbtn" id="loginBtn">Entrar</button>
+</div>
+
+<div id="activity" style="display:none">
+  <div class="hero">
+    <div style="font-size:52px">☕</div>
+    <span class="badge">BBC 6 MINUTE ENGLISH • UPPER-INTERMEDIATE (B2/C1)</span>
+    <h1>Olá, Virgínia!</h1>
+    <p style="font-size:22px;font-weight:800;margin:4px 0">Is ignoring someone ever OK?</p>
+    <p>Faça no seu ritmo. Suas respostas são salvas automaticamente neste aparelho — pode fechar e voltar depois.</p>
+    <p id="saved">💾 Salvamento automático ligado</p>
+    <button class="bigbtn alt" id="logoutBtn">Sair</button>
+  </div>
+
+  <div class="card">
+    <h2>⚡ Quick Review</h2>
+    <p><strong>1. Modals of deduction &amp; speculation (past)</strong><br>
+    <em>must / might / may / could / can't + have + past participle</em> — graus de certeza ao interpretar ações passadas sem ter todos os fatos.<br>
+    <small>“I might have ignored someone's message before.” • “Steph must have felt deeply hurt when her friends went silent.”</small></p>
+    <p><strong>2. Conditionals with modal results</strong><br>
+    <em>If + present/past simple, might / can / could + base verb</em> — possibilidade e vulnerabilidade, em vez de certeza absoluta.<br>
+    <small>“If you're concerned about conflict, keeping distance can feel safer.” • “If someone is likely to lash out, ghosting might feel safer.”</small></p>
+  </div>
+
+  <div class="card"><h2>Practice 1 — Vocabulary: matching expressions</h2>
+    <p>Match each expression (1–6) with its definition (a–f).</p>
+    <div id="p1"></div>
+  </div>
+
+  <div class="card"><h2>Practice 2 — Vocabulary in context</h2>
+    <p>Complete the sentences using the correct form of the expressions from the box. Pay attention to verb tenses and separable phrasal verbs.</p>
+    <p><strong>Word bank:</strong> ghosting • exposed • put [it] down to • stick with • lash out • put yourself in [someone's] path</p>
+    <div id="p2"></div>
+  </div>
+
+  <div class="card"><h2>Practice 3 — Grammar: past speculation &amp; deduction</h2>
+    <p>Complete each sentence using an appropriate modal of deduction in the past (<em>must have, might/may have, can't/couldn't have</em>) and the correct form of the verb in brackets. Type the full form, e.g. <em>must have come</em>.</p>
+    <div id="p3"></div>
+  </div>
+
+  <div class="card"><h2>Practice 4 — Grammar: nuanced conditionals</h2>
+    <p>Rewrite or complete the sentences using a conditional structure with an appropriate modal verb (<em>might, can</em> or <em>could</em>) to express realistic possibility rather than certainty. Escreva do seu jeito — depois compare com uma resposta possível.</p>
+    <div id="p4"></div>
+  </div>
+
+  <div class="card"><h2>💬 Guided Discussion — preparing your perspective</h2>
+    <p>We will explore these questions during our conversation. Feel free to jot down brief notes or key phrases beforehand.</p>
+    <div id="disc"></div>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <p id="score">Pontos: 0 de 170</p>
+    <p>Quando terminar, envie uma cópia para você e outra para o Doctor Paul:</p>
+    <button class="bigbtn" id="copyBtn">📋 Copiar minhas respostas</button><br>
+    <button class="bigbtn alt" id="mailBtn">✉️ Enviar cópia para mim (e-mail)</button><br>
+    <button class="bigbtn amber" id="waBtn">💬 Enviar para o Doctor Paul (WhatsApp)</button>
+    <p class="fb ok" id="copyFb"></p>
+  </div>
+
+  <footer>
+    <a class="home" href="index.html">🏠 Conhecer o Doctor Paul English Classes</a>
+    <p>Material de estudo baseado em BBC 6 Minute English. Doctor Paul English Classes — inglês para 50+ em Atibaia.</p>
+  </footer>
+</div>
+</div>
+
+<script>
+"use strict";
+// Chave simples de acesso (não é segurança forte — só uma porta para a aluna)
+var KEY_HASH = 2392818080;
+function hashStr(s){var h=5381;for(var i=0;i<s.length;i++){h=((h*33)+s.charCodeAt(i))>>>0;}return h;}
+var AUTH_KEY="virginia-ghosting-auth", ANS_KEY="virginia-ghosting-answers";
+function showActivity(){document.getElementById("loginCard").style.display="none";document.getElementById("activity").style.display="block";}
+function tryLogin(){
+  var u=document.getElementById("user").value.trim().toLowerCase();
+  var p=document.getElementById("pass").value;
+  if(hashStr(u+":"+p)===KEY_HASH){try{localStorage.setItem(AUTH_KEY,"1");}catch(e){} showActivity();}
+  else{document.getElementById("loginErr").textContent="Usuário ou senha não conferem. Confira e tente de novo — ou chame o Doctor Paul. ☕";}
+}
+document.getElementById("loginBtn").addEventListener("click",tryLogin);
+document.getElementById("pass").addEventListener("keydown",function(e){if(e.key==="Enter")tryLogin();});
+document.getElementById("logoutBtn").addEventListener("click",function(){try{localStorage.removeItem(AUTH_KEY);}catch(e){} location.reload();});
+try{if(localStorage.getItem(AUTH_KEY)==="1")showActivity();}catch(e){}
+
+var answers={};
+try{answers=JSON.parse(localStorage.getItem(ANS_KEY)||"{}");}catch(e){answers={};}
+function save(){
+  try{localStorage.setItem(ANS_KEY,JSON.stringify(answers));}catch(e){}
+  var el=document.getElementById("saved"); el.textContent="💾 Salvo automaticamente ✓";
+}
+function norm(s){return (s||"").toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim().replace(/\.$/,"");}
+
+var scoreParts={p1:0,p2:0,p3:0};
+function updateScore(){
+  var total=scoreParts.p1+scoreParts.p2+scoreParts.p3;
+  document.getElementById("score").textContent="Pontos: "+total+" de 170";
+  return total;
+}
+
+/* Practice 1 */
+var defs=[
+ ["a","to react suddenly with anger, either verbally or physically"],
+ ["b","to remain in one's memory along with the emotions felt at the time"],
+ ["c","ending all communication with someone without offering an explanation"],
+ ["d","to place oneself in a situation where confrontation is likely"],
+ ["e","unprotected, defenceless, and emotionally vulnerable"],
+ ["f","to attribute the cause or explanation of a situation to a particular factor"]
+];
+var p1items=[
+ ["ghosting","c"],["exposed","e"],["put something down to","f"],
+ ["stick with (someone)","b"],["lash out","a"],["put yourself in someone's path","d"]
+];
+var p1=document.getElementById("p1");
+p1items.forEach(function(item,i){
+  var div=document.createElement("div");div.className="q";
+  var opts='<option value="">Escolha a definição…</option>'+defs.map(function(d){return '<option value="'+d[0]+'">'+d[0]+") "+d[1]+"</option>";}).join("");
+  div.innerHTML='<span class="expr">'+(i+1)+". "+item[0]+'</span><label>Definição:</label><select id="p1-'+i+'">'+opts+'</select><p class="fb" id="p1fb-'+i+'"></p>';
+  p1.appendChild(div);
+  var sel=div.querySelector("select");
+  if(answers["p1-"+i])sel.value=answers["p1-"+i];
+  function check(){
+    answers["p1-"+i]=sel.value;save();
+    var fb=document.getElementById("p1fb-"+i);
+    if(!sel.value){sel.className="";fb.textContent="";}
+    else if(sel.value===item[1]){sel.className="right";fb.className="fb ok";fb.textContent="✓ Correct! +10 pontos";}
+    else{sel.className="wrong";fb.className="fb no";fb.textContent="Ainda não — tente outra. 💪";}
+    scoreParts.p1=p1items.reduce(function(acc,it,j){return acc+(answers["p1-"+j]===it[1]?10:0);},0);
+    updateScore();
+  }
+  sel.addEventListener("change",check);check();
+});
+
+/* Practice 2 */
+var p2items=[
+ ["Even though several years have passed, the abrupt end of that friendship continues to ___ me whenever I visit that city.",
+  ["stick with","sticks with","stuck with","ghosting","lash out"],"stick with"],
+ ["Rather than confronting an unpredictable colleague directly, she chose to step back so as not to ___.",
+  ["put herself in his path","put yourself in someone's path","exposed","put it down to"],"put herself in his path"],
+ ["When a long-standing acquaintance stops replying without warning, it can leave you feeling remarkably ___ and uncertain.",
+  ["exposed","ghosting","stick with","lash out"],"exposed"],
+ ["At first, he was bewildered by the lack of response after the interview, though he eventually ___ poor internal organisation at the company.",
+  ["put it down to","puts it down to","put down to it","stick with"],"put it down to"],
+ ["People sometimes avoid difficult conversations because they fear the other person might ___ defensively when given honest feedback.",
+  ["lash out","lashes out","ghosting","exposed"],"lash out"],
+ ["While ___ is most frequently associated with modern dating apps, it occurs just as often in social circles and professional life.",
+  ["ghosting","exposed","stick with","lash out"],"ghosting"]
+];
+var p2=document.getElementById("p2");
+p2items.forEach(function(item,i){
+  var div=document.createElement("div");div.className="q";
+  var opts='<option value="">Escolha a expressão…</option>'+item[1].map(function(o){return '<option value="'+o+'">'+o+"</option>";}).join("");
+  div.innerHTML="<p><strong>"+(i+1)+".</strong> "+item[0]+'</p><select id="p2-'+i+'">'+opts+'</select><p class="fb" id="p2fb-'+i+'"></p>';
+  p2.appendChild(div);
+  var sel=div.querySelector("select");
+  if(answers["p2-"+i])sel.value=answers["p2-"+i];
+  function check(){
+    answers["p2-"+i]=sel.value;save();
+    var fb=document.getElementById("p2fb-"+i);
+    if(!sel.value){sel.className="";fb.textContent="";}
+    else if(sel.value===item[2]){sel.className="right";fb.className="fb ok";fb.textContent="✓ Correct! +10 pontos";}
+    else{sel.className="wrong";fb.className="fb no";fb.textContent="Ainda não — olhe o banco de palavras e tente outra. 💪";}
+    scoreParts.p2=p2items.reduce(function(acc,it,j){return acc+(answers["p2-"+j]===it[2]?10:0);},0);
+    updateScore();
+  }
+  sel.addEventListener("change",check);check();
+});
+
+/* Practice 3 */
+var p3items=[
+ ["Steph had trusted the couple who helped her settle into a new country; their sudden silence ___ (come) as a complete shock to her.",
+  ["must have come"],"must have come — certeza forte: o silêncio certamente foi um choque."],
+ ["We do not know for certain why they stopped replying; they ___ (feel) overwhelmed by personal matters, or they simply lacked the courage to speak openly.",
+  ["might have felt","may have felt","could have felt"],"might/may/could have felt — possibilidade, sem certeza."],
+ ["According to Dr. Freedman, direct rejection allows people to recover more quickly, so the prolonged uncertainty of ghosting ___ (be) easy for Steph to process.",
+  ["can't have been","couldn't have been","cannot have been"],"can't/couldn't have been — impossível ter sido fácil."],
+ ["He usually responds to messages within an hour, so he ___ (see) your text yet — perhaps his phone battery died.",
+  ["can't have seen","couldn't have seen","cannot have seen"],"can't/couldn't have seen — ele certamente ainda não viu."],
+ ["If someone avoids a face-to-face explanation out of fear of conflict, they ___ (experience) a hostile reaction in a previous relationship.",
+  ["might have experienced","may have experienced","could have experienced"],"might/may/could have experienced — possibilidade no passado."]
+];
+var p3=document.getElementById("p3");
+p3items.forEach(function(item,i){
+  var div=document.createElement("div");div.className="q";
+  div.innerHTML="<p><strong>"+(i+1)+".</strong> "+item[0]+'</p><input type="text" id="p3-'+i+'" placeholder="Ex.: must have come" autocapitalize="none"><p class="fb" id="p3fb-'+i+'"></p>';
+  p3.appendChild(div);
+  var inp=div.querySelector("input");
+  if(answers["p3-"+i])inp.value=answers["p3-"+i];
+  function check(showFb){
+    answers["p3-"+i]=inp.value;save();
+    var ok=item[1].indexOf(norm(inp.value))>=0;
+    var fb=document.getElementById("p3fb-"+i);
+    if(!norm(inp.value)){inp.className="";fb.textContent="";}
+    else if(ok){inp.className="right";fb.className="fb ok";fb.textContent="✓ Correct! +10 pontos — "+item[2];}
+    else{inp.className="wrong";fb.className="fb no";fb.textContent=showFb?("Quase! Gabarito: "+item[2]):"";}
+    scoreParts.p3=p3items.reduce(function(acc,it,j){return acc+(it[1].indexOf(norm(answers["p3-"+j]||""))>=0?10:0);},0);
+    updateScore();
+  }
+  inp.addEventListener("input",function(){check(false);});
+  inp.addEventListener("change",function(){check(true);});
+  inp.addEventListener("blur",function(){check(true);});
+  check(true);
+});
+
+/* Practice 4 */
+var p4items=[
+ ["You offer someone a polite, honest explanation. As a result, they have the chance to find closure. <em>If you…</em>",
+  "If you offer someone a polite, honest explanation, they might find closure."],
+ ["A person anticipates an aggressive reaction. Consequently, avoiding direct contact seems like the safest course of action. <em>If a person…</em>",
+  "If a person anticipates an aggressive reaction, avoiding direct contact might feel like the safest course of action."],
+ ["We rely exclusively on text messaging for sensitive conversations. Therefore, misunderstandings become far more likely. <em>If we…</em>",
+  "If we rely exclusively on text messaging for sensitive conversations, misunderstandings can become far more likely."],
+ ["You never receive an explanation from a close friend. In that case, the ambiguity lingers for months. <em>If you…</em>",
+  "If you never receive an explanation from a close friend, the ambiguity could linger for months."]
+];
+var p4=document.getElementById("p4");
+p4items.forEach(function(item,i){
+  var div=document.createElement("div");div.className="q";
+  div.innerHTML="<p><strong>"+(i+1)+".</strong> "+item[0]+'</p><textarea id="p4-'+i+'" placeholder="Write your sentence here…"></textarea><button class="bigbtn alt" type="button">👀 Ver uma resposta possível</button><div class="model"><strong>Resposta possível:</strong> '+item[1]+"</div>";
+  p4.appendChild(div);
+  var ta=div.querySelector("textarea");
+  if(answers["p4-"+i])ta.value=answers["p4-"+i];
+  ta.addEventListener("input",function(){answers["p4-"+i]=ta.value;save();});
+  div.querySelector("button").addEventListener("click",function(){
+    var m=div.querySelector(".model");m.style.display=(m.style.display==="block"?"none":"block");
+  });
+});
+
+/* Discussion */
+var discItems=[
+ ["1. Courtesy vs. self-protection: are there circumstances in which cutting off communication without an explanation is genuinely justified? Where should the boundary lie?",
+  "Consider: lashing out, personal safety, emotional boundaries, basic courtesy."],
+ ["2. Generational & cultural shifts: has modern digital communication altered how people handle awkward endings, or has avoiding difficult conversations always been part of human nature?",
+  "Consider: instant messaging, face-to-face accountability, social etiquette."],
+ ["3. Friendship & professional life: why might being ghosted by a close friend (as in Steph's account) or a prospective employer feel more unsettling than a romantic misunderstanding?",
+  "Consider: feeling exposed, putting it down to external factors, lingering doubts."]
+];
+var disc=document.getElementById("disc");
+discItems.forEach(function(item,i){
+  var div=document.createElement("div");div.className="q";
+  div.innerHTML="<p><strong>"+item[0]+"</strong><br><small>"+item[1]+'</small></p><textarea id="disc-'+i+'" placeholder="Your notes / key phrases…"></textarea>';
+  disc.appendChild(div);
+  var ta=div.querySelector("textarea");
+  if(answers["disc-"+i])ta.value=answers["disc-"+i];
+  ta.addEventListener("input",function(){answers["disc-"+i]=ta.value;save();});
+});
+
+updateScore();
+
+function buildText(){
+  var lines=[];
+  lines.push("Doctor Paul English Classes — Atividade da Virgínia");
+  lines.push("BBC 6 Minute English: Is ignoring someone ever OK?");
+  lines.push("Pontos (práticas corrigíveis): "+updateScore()+" de 170");
+  lines.push("");
+  lines.push("PRACTICE 1 — Matching expressions");
+  p1items.forEach(function(it,i){lines.push((i+1)+". "+it[0]+" → "+(answers["p1-"+i]||"(sem resposta)"));});
+  lines.push("");
+  lines.push("PRACTICE 2 — Vocabulary in context");
+  p2items.forEach(function(it,i){lines.push((i+1)+". "+(answers["p2-"+i]||"(sem resposta)"));});
+  lines.push("");
+  lines.push("PRACTICE 3 — Past speculation & deduction");
+  p3items.forEach(function(it,i){lines.push((i+1)+". "+(answers["p3-"+i]||"(sem resposta)"));});
+  lines.push("");
+  lines.push("PRACTICE 4 — Nuanced conditionals");
+  p4items.forEach(function(it,i){lines.push((i+1)+". "+(answers["p4-"+i]||"(sem resposta)"));});
+  lines.push("");
+  lines.push("GUIDED DISCUSSION — my notes");
+  discItems.forEach(function(it,i){lines.push((i+1)+". "+(answers["disc-"+i]||"(sem resposta)"));});
+  return lines.join("\n");
+}
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var text=buildText();
+  function done(){document.getElementById("copyFb").textContent="✓ Respostas copiadas! Agora é só colar onde quiser.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){document.getElementById("copyFb").textContent="Não consegui copiar automaticamente — me chama que a gente resolve. ☕";}
+    document.body.removeChild(ta);
+  }
+});
+document.getElementById("mailBtn").addEventListener("click",function(){
+  var subject=encodeURIComponent("Minhas respostas — Is ignoring someone ever OK? (Virgínia)");
+  var body=encodeURIComponent(buildText());
+  window.location.href="mailto:?subject="+subject+"&body="+body;
+});
+document.getElementById("waBtn").addEventListener("click",function(){
+  var text=encodeURIComponent("Olá, Doctor Paul! Terminei a atividade \"Is ignoring someone ever OK?\". Aqui estão minhas respostas:\n\n"+buildText());
+  window.open("https://wa.me/5511959156765?text="+text,"_blank");
+});
+</script>
+</body></html>
