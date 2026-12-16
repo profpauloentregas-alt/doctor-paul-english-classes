@@ -84,9 +84,9 @@ small{color:var(--soft)}
     <div id="p4"></div>
   </div>
 
-  <div class="card"><h2>💬 Guided Discussion — preparing your perspective</h2>
-    <p>We will explore these questions during our conversation. Feel free to jot down brief notes or key phrases beforehand.</p>
-    <div id="disc"></div>
+  <div class="card"><h2>💬 Let's talk! — perguntas simples para conversar</h2>
+    <p>Responda com frases curtas, do seu jeito — sem pressa e sem medo de errar. Use o começo de frase de cada pergunta como apoio, se ajudar. A gente conversa sobre elas na aula. ☕</p>
+    <div id="talk"></div>
   </div>
 
   <div class="card" style="text-align:center">
@@ -266,23 +266,27 @@ p4items.forEach(function(item,i){
   });
 });
 
-/* Discussion */
-var discItems=[
- ["1. Courtesy vs. self-protection: are there circumstances in which cutting off communication without an explanation is genuinely justified? Where should the boundary lie?",
-  "Consider: lashing out, personal safety, emotional boundaries, basic courtesy."],
- ["2. Generational & cultural shifts: has modern digital communication altered how people handle awkward endings, or has avoiding difficult conversations always been part of human nature?",
-  "Consider: instant messaging, face-to-face accountability, social etiquette."],
- ["3. Friendship & professional life: why might being ghosted by a close friend (as in Steph's account) or a prospective employer feel more unsettling than a romantic misunderstanding?",
-  "Consider: feeling exposed, putting it down to external factors, lingering doubts."]
+/* Let's talk — simple conversation questions */
+var talkItems=[
+ ["1. Have you ever been ghosted? How did you feel?",
+  "Yes, I have. I felt… / No, I haven't. I think I would feel…"],
+ ["2. Do you think ghosting is ever OK? Why?",
+  "I think ghosting is OK / is not OK because…"],
+ ["3. What would you say to a friend who ghosted you?",
+  "I would say: \"…\""],
+ ["4. Is it better to send a short, honest message or to say nothing? Why?",
+  "I think it is better to… because…"],
+ ["5. Have you ever ignored a message? Why?",
+  "Yes, I ignored a message because… / No, I always reply because…"]
 ];
-var disc=document.getElementById("disc");
-discItems.forEach(function(item,i){
+var talk=document.getElementById("talk");
+talkItems.forEach(function(item,i){
   var div=document.createElement("div");div.className="q";
-  div.innerHTML="<p><strong>"+item[0]+"</strong><br><small>"+item[1]+'</small></p><textarea id="disc-'+i+'" placeholder="Your notes / key phrases…"></textarea>';
-  disc.appendChild(div);
+  div.innerHTML="<p><strong>"+item[0]+"</strong><br><small>Começo de frase: <em>"+item[1]+'</em></small></p><textarea id="talk-'+i+'" style="min-height:80px" placeholder="Write a short answer…"></textarea>';
+  talk.appendChild(div);
   var ta=div.querySelector("textarea");
-  if(answers["disc-"+i])ta.value=answers["disc-"+i];
-  ta.addEventListener("input",function(){answers["disc-"+i]=ta.value;save();});
+  if(answers["talk-"+i])ta.value=answers["talk-"+i];
+  ta.addEventListener("input",function(){answers["talk-"+i]=ta.value;save();});
 });
 
 updateScore();
@@ -305,8 +309,8 @@ function buildText(){
   lines.push("PRACTICE 4 — Nuanced conditionals");
   p4items.forEach(function(it,i){lines.push((i+1)+". "+(answers["p4-"+i]||"(sem resposta)"));});
   lines.push("");
-  lines.push("GUIDED DISCUSSION — my notes");
-  discItems.forEach(function(it,i){lines.push((i+1)+". "+(answers["disc-"+i]||"(sem resposta)"));});
+  lines.push("LET'S TALK — my answers");
+  talkItems.forEach(function(it,i){lines.push(it[0]+" "+(answers["talk-"+i]||"(sem resposta)"));});
   return lines.join("\n");
 }
 document.getElementById("copyBtn").addEventListener("click",function(){
