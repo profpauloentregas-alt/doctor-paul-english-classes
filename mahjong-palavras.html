@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Mahjong de Palavras — Doctor Paul English</title>
+<meta name="description" content="Joguinho diário de mahjong com palavras em inglês: combine o desenho com a palavra, sem cronômetro e sem pressa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef6f0;--card:#fff;--ink:#173527;--soft:#4a6355;--line:#d7e6da;--green:#0e6b3a;--green-dark:#0a4f2b;--amber:#f5a800;--shadow:0 10px 30px rgba(14,80,43,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a13;--card:#16281d;--ink:#eef7f0;--soft:#b9cec0;--line:#2b4636;--green:#3fbf72;--green-dark:#8fe0ab;--amber:#ffc53d;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:19px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:20px 18px 48px}
+.home-pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--green-dark);border:2px solid var(--green);border-radius:999px;padding:10px 18px;font-weight:900;font-size:17px;text-decoration:none}
+.hero{background:#0e6b3a;color:#fff;border-radius:28px;padding:26px 24px;box-shadow:var(--shadow);margin-top:14px}
+.hero h1{font-family:"Baloo 2",sans-serif;font-size:clamp(30px,7vw,42px);margin:0;line-height:1.15}
+.hero h1 .hl{color:#ffd94d}
+.hero p{margin:10px 0 0;font-size:18px;color:#e6f4ea;font-weight:600}
+.theme{display:inline-block;margin-top:14px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);font-weight:900;padding:7px 14px;border-radius:999px;font-size:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px;margin-top:20px}
+.how{background:#ffd23f;color:#17301f;font-weight:900;font-size:19px;border-radius:16px;padding:14px 16px;line-height:1.4;text-align:center}
+#score{font-weight:900;font-size:19px;text-align:center;margin:16px 0 4px}
+#board{position:relative;width:100%;max-width:560px;height:560px;margin:10px auto;background:radial-gradient(circle at 50% 40%,#1d5c3a,#0f3d26);border-radius:20px}
+@media(max-width:480px){#board{height:520px}}
+.tile{position:absolute;width:21.5%;height:14.6%;background:linear-gradient(#fffdf4,#f3e9cf);color:#17301f;border-radius:12px;border:2px solid #c9b98a;box-shadow:3px 4px 0 rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;padding:2px;overflow:hidden;font-family:inherit}
+.tile .e{font-size:38px;line-height:1}
+.tile .w{font-weight:900;font-size:clamp(14px,4.2vw,19px);letter-spacing:.3px;text-align:center;word-break:break-word}
+.tile.blocked{filter:brightness(.78)}
+.tile.sel{outline:4px solid #ffd23f;transform:translateY(-4px)}
+.tile.gone{opacity:0;pointer-events:none;transform:scale(.6);transition:opacity .3s,transform .3s}
+#msg{min-height:32px;font-size:19px;font-weight:800;text-align:center;margin:10px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:2px solid var(--green);padding:14px 24px;font-size:18px;font-weight:900;background:var(--card);color:var(--green-dark);min-height:56px;cursor:pointer;font-family:inherit;text-decoration:none}
+.btn-primary{background:#0e6b3a;color:#fff}
+.done{display:none;background:#e2f2e6;border:2px solid var(--green);border-radius:16px;padding:18px;font-weight:800;text-align:center;margin-top:16px;color:#173527}
+.done.show{display:block}
+.archive h2{font-family:"Baloo 2",sans-serif;margin:0 0 6px;font-size:26px}
+.archive p{color:var(--soft);font-weight:600;margin:0 0 14px}
+.archive-list{display:grid;gap:10px}
+.archive-list a{display:flex;justify-content:space-between;gap:10px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font-weight:800;text-decoration:none;font-size:17px}
+.footer-btn{display:flex;justify-content:center;margin-top:28px}
+.footer-btn a{background:#0e6b3a;color:#fff;border-radius:999px;padding:16px 28px;font-weight:900;font-size:19px;text-decoration:none;text-align:center}
+</style>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<a class="home-pill" href="index.html">🏠 Doctor Paul — página principal</a>
+<header class="hero">
+<h1>🀄 Mahjong de <span class="hl">Palavras</span></h1>
+<p>Um joguinho para passar o tempo, com o inglês aparecendo de leve. Sem cronômetro, sem nota baixa — só café e boa prosa.</p>
+<span class="theme" id="themeLabel"></span>
+</header>
+
+<section class="card">
+<div class="how">👉 Pegue só as pecinhas das PONTAS 👈<br>Combine o desenho com a palavra em inglês.<br>Pecinha do meio, presa dos dois lados, não sai.</div>
+<div id="score"></div>
+<div id="board" aria-label="Tabuleiro do Mahjong de Palavras"></div>
+<div id="msg" role="status"></div>
+<div class="actions">
+<button class="btn" id="hintBtn" type="button">💡 Dica</button>
+<button class="btn" id="shuffleBtn" type="button">🔀 Embaralhar</button>
+<button class="btn" id="restartBtn" type="button">🔄 Recomeçar</button>
+</div>
+<div class="done" id="doneBox">
+<div style="font-size:24px">🏆 Você limpou o tabuleiro!</div>
+<p id="doneText"></p>
+<button class="btn btn-primary" id="copyBtn" type="button">📋 Copiar meu resultado</button>
+</div>
+</section>
+
+<section class="card archive">
+<h2>📅 Dias anteriores</h2>
+<p>Todo dia tem um tema novo, igual para todo mundo. Perdeu algum dia? É só tocar e jogar.</p>
+<div class="archive-list" id="archiveList"></div>
+</section>
+
+<div class="footer-btn"><a href="index.html">🏠 Conhecer o Doctor Paul English Classes</a></div>
+</div>
+
+<script>
+const THEMES=[
+{name:"Café da manhã",en:"breakfast",words:[["☕","COFFEE","café"],["🍞","BREAD","pão"],["🥛","MILK","leite"],["🍰","CAKE","bolo"],["🧀","CHEESE","queijo"],["🍯","HONEY","mel"],["🍵","TEA","chá"],["🥚","EGG","ovo"],["🍎","APPLE","maçã"],["🍌","BANANA","banana"],["🧈","BUTTER","manteiga"],["🥞","PANCAKE","panqueca"]]},
+{name:"Animais",en:"animals",words:[["🐶","DOG","cachorro"],["🐱","CAT","gato"],["🐦","BIRD","pássaro"],["🐟","FISH","peixe"],["🐴","HORSE","cavalo"],["🐮","COW","vaca"],["🐷","PIG","porco"],["🦆","DUCK","pato"],["🦋","BUTTERFLY","borboleta"],["🐝","BEE","abelha"],["🦁","LION","leão"],["🐘","ELEPHANT","elefante"]]},
+{name:"Em casa",en:"at home",words:[["🏠","HOUSE","casa"],["🚪","DOOR","porta"],["🪟","WINDOW","janela"],["🛏️","BED","cama"],["🪑","CHAIR","cadeira"],["🛋️","SOFA","sofá"],["💡","LAMP","luminária"],["📚","BOOK","livro"],["🔑","KEY","chave"],["🕰️","CLOCK","relógio"],["🧹","BROOM","vassoura"],["🛁","BATH","banho"]]},
+{name:"Viagem",en:"travel",words:[["✈️","PLANE","avião"],["🚗","CAR","carro"],["🚌","BUS","ônibus"],["🚂","TRAIN","trem"],["🧳","SUITCASE","mala"],["🗺️","MAP","mapa"],["📷","CAMERA","câmera"],["🏖️","BEACH","praia"],["🏨","HOTEL","hotel"],["🎫","TICKET","passagem"],["🧭","COMPASS","bússola"],["🌍","WORLD","mundo"]]},
+{name:"Tempo e clima",en:"weather",words:[["☀️","SUN","sol"],["🌧️","RAIN","chuva"],["☁️","CLOUD","nuvem"],["❄️","SNOW","neve"],["💨","WIND","vento"],["⛈️","STORM","tempestade"],["🌈","RAINBOW","arco-íris"],["🌡️","HOT","quente"],["🥶","COLD","frio"],["🌙","MOON","lua"],["⭐","STAR","estrela"],["🌅","MORNING","manhã"]]},
+{name:"O corpo",en:"the body",words:[["👁️","EYE","olho"],["👂","EAR","orelha"],["👃","NOSE","nariz"],["👄","MOUTH","boca"],["✋","HAND","mão"],["🦶","FOOT","pé"],["🦵","LEG","perna"],["💪","ARM","braço"],["❤️","HEART","coração"],["🦷","TOOTH","dente"],["💇","HAIR","cabelo"],["🧠","BRAIN","cérebro"]]},
+{name:"Roupas",en:"clothes",words:[["👕","SHIRT","camiseta"],["👗","DRESS","vestido"],["👖","PANTS","calça"],["👞","SHOE","sapato"],["🧦","SOCK","meia"],["🧥","COAT","casaco"],["👒","HAT","chapéu"],["🧣","SCARF","cachecol"],["🧤","GLOVE","luva"],["👓","GLASSES","óculos"],["⌚","WATCH","relógio de pulso"],["👜","BAG","bolsa"]]},
+{name:"Comida",en:"food",words:[["🍕","PIZZA","pizza"],["🍔","BURGER","hambúrguer"],["🍟","FRIES","batata frita"],["🥗","SALAD","salada"],["🍲","SOUP","sopa"],["🍗","CHICKEN","frango"],["🍚","RICE","arroz"],["🍝","PASTA","macarrão"],["🍦","ICE CREAM","sorvete"],["🍫","CHOCOLATE","chocolate"],["🍓","STRAWBERRY","morango"],["🍋","LEMON","limão"]]},
+{name:"Natureza",en:"nature",words:[["🌳","TREE","árvore"],["🌸","FLOWER","flor"],["🌿","LEAF","folha"],["🌊","SEA","mar"],["🏔️","MOUNTAIN","montanha"],["🏞️","RIVER","rio"],["🌻","SUNFLOWER","girassol"],["🍄","MUSHROOM","cogumelo"],["🪨","ROCK","pedra"],["🌱","PLANT","planta"],["🦉","OWL","coruja"],["🐢","TURTLE","tartaruga"]]},
+{name:"Música",en:"music",words:[["🎵","MUSIC","música"],["🎸","GUITAR","violão"],["🎹","PIANO","piano"],["🥁","DRUM","bateria"],["🎤","MICROPHONE","microfone"],["🎧","HEADPHONES","fone de ouvido"],["🎺","TRUMPET","trompete"],["🎻","VIOLIN","violino"],["📻","RADIO","rádio"],["🎶","SONG","canção"],["💃","DANCE","dança"],["🎼","MELODY","melodia"]]},
+{name:"Família",en:"family",words:[["👩","MOTHER","mãe"],["👨","FATHER","pai"],["👵","GRANDMA","avó"],["👴","GRANDPA","avô"],["👧","DAUGHTER","filha"],["👦","SON","filho"],["👶","BABY","bebê"],["👭","SISTER","irmã"],["👬","BROTHER","irmão"],["👪","FAMILY","família"],["🧑‍🤝‍🧑","FRIEND","amigo"],["🏡","HOME","lar"]]},
+{name:"Na cidade",en:"in the city",words:[["🏥","HOSPITAL","hospital"],["🏫","SCHOOL","escola"],["🏦","BANK","banco"],["🛒","MARKET","mercado"],["🌳","PARK","parque"],["🚦","TRAFFIC LIGHT","semáforo"],["🌉","BRIDGE","ponte"],["⛪","CHURCH","igreja"],["🎬","CINEMA","cinema"],["📮","MAIL","correio"],["🚲","BICYCLE","bicicleta"],["🏙️","CITY","cidade"]]},
+{name:"Praia e verão",en:"beach and summer",words:[["🏖️","BEACH","praia"],["🌊","WAVE","onda"],["🐚","SHELL","concha"],["🦀","CRAB","caranguejo"],["🩴","SANDAL","chinelo"],["🕶️","SUNGLASSES","óculos de sol"],["🧴","SUNSCREEN","protetor solar"],["⛱️","UMBRELLA","guarda-sol"],["🍦","ICE CREAM","sorvete"],["🏊","SWIM","nadar"],["⛵","BOAT","barco"],["🌴","PALM TREE","palmeira"]]},
+{name:"Jardim",en:"garden",words:[["🌷","TULIP","tulipa"],["🌹","ROSE","rosa"],["🌻","SUNFLOWER","girassol"],["🪴","POT","vaso"],["💧","WATER","água"],["🌱","SEED","semente"],["🦋","BUTTERFLY","borboleta"],["🐞","LADYBUG","joaninha"],["🌿","GRASS","grama"],["🍅","TOMATO","tomate"],["🥕","CARROT","cenoura"],["🧑‍🌾","GARDENER","jardineiro"]]}
+];
+
+function parseDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return isNaN(d)?null:d}
+function fmt(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmtBR(d){return d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}
+const params=new URLSearchParams(location.search);
+const today=new Date();today.setHours(0,0,0,0);
+const gameDate=parseDate(params.get("dia"))||today;
+const dayNum=Math.floor(Date.UTC(gameDate.getFullYear(),gameDate.getMonth(),gameDate.getDate())/86400000);
+const theme=THEMES[((dayNum%THEMES.length)+THEMES.length)%THEMES.length];
+const isToday=fmt(gameDate)===fmt(today);
+document.getElementById("themeLabel").textContent=(isToday?"📅 Hoje":"📅 "+fmtBR(gameDate))+" — tema: "+theme.name+" ("+theme.en+")";
+
+function seeded(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffleSeeded(arr,rnd){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+
+let tiles=[],sel=null,pairs=0,shuffles=0;
+const COLS=4,ROWS=6;
+function positions(){const p=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)p.push({x,y});return p}
+function freeIn(list,t){const left=list.some(o=>o!==t&&!o.gone&&o.y===t.y&&o.x===t.x-1);const right=list.some(o=>o!==t&&!o.gone&&o.y===t.y&&o.x===t.x+1);return !(left&&right)}
+function isFree(t){return !t.gone&&freeIn(tiles,t)}
+function buildBoard(seed){
+ const rnd=seeded(seed);
+ // ordem de retirada garantida: sempre existe um caminho até limpar o tabuleiro
+ const pool=positions().map(p=>({...p,gone:false}));
+ const removal=[];
+ while(pool.some(p=>!p.gone)){
+   const free=pool.filter(p=>!p.gone&&freeIn(pool,p));
+   const pick=free[Math.floor(rnd()*free.length)];
+   pick.gone=true;removal.push({x:pick.x,y:pick.y});
+ }
+ const order=shuffleSeeded(theme.words.map((w,i)=>i),rnd);
+ tiles=[];
+ order.forEach((wi,k)=>{
+   const w=theme.words[wi];
+   const a=removal[2*k],b=removal[2*k+1];
+   const picFirst=rnd()<0.5;
+   tiles.push({word:wi,kind:picFirst?"pic":"word",e:w[0],w:w[1],pt:w[2],x:a.x,y:a.y,gone:false});
+   tiles.push({word:wi,kind:picFirst?"word":"pic",e:w[0],w:w[1],pt:w[2],x:b.x,y:b.y,gone:false});
+ });
+ pairs=0;sel=null;
+}
+function render(){
+ const b=document.getElementById("board");b.innerHTML="";
+ tiles.forEach(t=>{
+   const d=document.createElement("button");d.type="button";
+   d.className="tile "+(t.gone?"gone":isFree(t)?"":"blocked")+(sel===t?" sel":"");
+   d.style.left=(3.5+t.x*23.8)+"%";d.style.top=(2+t.y*16.2)+"%";
+   d.setAttribute("aria-label",t.kind==="pic"?"Desenho: "+t.pt:"Palavra: "+t.w);
+   d.innerHTML=t.kind==="pic"?'<span class="e">'+t.e+"</span>":'<span class="w">'+t.w+"</span>";
+   d.onclick=()=>tap(t);b.appendChild(d);
+ });
+ document.getElementById("score").textContent="Pares encontrados: "+pairs+" de "+theme.words.length;
+}
+function possible(){const f=tiles.filter(isFree);return f.some(a=>f.some(b=>a!==b&&a.word===b.word&&a.kind!==b.kind))}
+function speak(word){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word.toLowerCase());u.lang="en-US";u.rate=0.8;speechSynthesis.speak(u)}catch(e){}}
+function setMsg(s){document.getElementById("msg").textContent=s}
+function tap(t){
+ if(t.gone)return;
+ if(!isFree(t)){setMsg("Essa está presa no meio. Pegue uma das pontas 👉👈");return}
+ if(sel===t){sel=null;render();return}
+ if(!sel){sel=t;render();return}
+ if(sel.word===t.word&&sel.kind!==t.kind){
+   sel.gone=t.gone=true;pairs++;speak(t.w);
+   setMsg("Isso! "+t.e+" "+t.w+" = "+t.pt+" 🎉");sel=null;render();
+   if(pairs===theme.words.length){
+     setMsg("Você limpou o tabuleiro! Parabéns! 🏆☕");
+     document.getElementById("doneText").textContent="Tema de "+(isToday?"hoje":fmtBR(gameDate))+": "+theme.name+" ("+theme.en+") — "+pairs+" pares encontrados"+(shuffles?" com "+shuffles+" embaralhada"+(shuffles>1?"s":""):" sem embaralhar")+".";
+     document.getElementById("doneBox").classList.add("show");
+   }else if(!possible())setMsg("Sem pares livres agora. Toque em 🔀 Embaralhar 🙂");
+ }else{setMsg("Essas duas não combinam. Tente outra 🙂");sel=t;render()}
+}
+document.getElementById("hintBtn").onclick=()=>{
+ const f=tiles.filter(isFree);
+ for(const a of f){const b=f.find(x=>x!==a&&x.word===a.word&&x.kind!==a.kind);
+   if(b){sel=a;setMsg("Dica: procure o par de "+(a.kind==="pic"?a.e:a.w)+" 🙂");render();return}}
+ setMsg("Sem pares livres agora. Toque em 🔀 Embaralhar 🙂");
+};
+document.getElementById("shuffleBtn").onclick=()=>{
+ const remaining=tiles.filter(t=>!t.gone);
+ if(!remaining.length)return;
+ shuffles++;
+ const rnd=seeded(dayNum*1000+shuffles*77+remaining.length);
+ // redistribui as pecinhas restantes garantindo caminho de saída
+ const spots=remaining.map(t=>({x:t.x,y:t.y,gone:false}));
+ const pool=spots.map(s=>({...s}));
+ const removal=[];
+ while(pool.some(p=>!p.gone)){
+   const free=pool.filter(p=>!p.gone&&freeIn(pool,p));
+   if(!free.length)break;
+   const pick=free[Math.floor(rnd()*free.length)];pick.gone=true;removal.push({x:pick.x,y:pick.y});
+ }
+ const byWord={};
+ remaining.forEach(t=>{(byWord[t.word]=byWord[t.word]||[]).push(t)});
+ const groups=shuffleSeeded(Object.values(byWord),rnd);
+ let idx=0;
+ groups.forEach(g=>{
+   if(g.length===2&&idx+1<removal.length){g[0].x=removal[idx].x;g[0].y=removal[idx].y;g[1].x=removal[idx+1].x;g[1].y=removal[idx+1].y;idx+=2}
+   else g.forEach(t=>{if(idx<removal.length){t.x=removal[idx].x;t.y=removal[idx].y;idx++}});
+ });
+ sel=null;setMsg("Embaralhado! Comece pelas pontas 👉👈");render();
+};
+document.getElementById("restartBtn").onclick=()=>{
+ shuffles=0;document.getElementById("doneBox").classList.remove("show");
+ buildBoard(dayNum*7919+13);setMsg("Comece pelas pecinhas das pontas 👉👈");render();
+};
+document.getElementById("copyBtn").onclick=async()=>{
+ const text="🀄 Mahjong de Palavras — Doctor Paul\nTema: "+theme.name+" ("+theme.en+")\nLimpei o tabuleiro: "+pairs+" pares! 🏆\nJogue também: https://doctor-paul-english-classes.vercel.app/mahjong-palavras.html"+(isToday?"":"?dia="+fmt(gameDate));
+ try{await navigator.clipboard.writeText(text);setMsg("Resultado copiado! É só colar onde quiser 📋")}
+ catch(e){setMsg(text)}
+};
+// arquivo: últimos 14 dias
+(function(){
+ const list=document.getElementById("archiveList");
+ for(let i=1;i<=14;i++){
+   const d=new Date(today);d.setDate(d.getDate()-i);
+   const dn=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+   const th=THEMES[((dn%THEMES.length)+THEMES.length)%THEMES.length];
+   const a=document.createElement("a");
+   a.href="mahjong-palavras.html?dia="+fmt(d);
+   a.innerHTML="<span>🀄 "+th.name+" ("+th.en+")</span><span>"+d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})+"</span>";
+   list.appendChild(a);
+ }
+})();
+buildBoard(dayNum*7919+13);
+setMsg("Comece pelas pecinhas das pontas 👉👈");
+render();
+</script>
+</body>
+</html>
