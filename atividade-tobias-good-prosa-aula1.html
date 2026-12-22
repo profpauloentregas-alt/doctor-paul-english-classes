@@ -118,6 +118,7 @@ table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border:1px solid v
     <p>Quando terminar, guarde sua cópia preenchida:</p>
     <button class="bigbtn" id="copyBtn">📋 Copiar minhas respostas</button><br>
     <button class="bigbtn alt" id="mailBtn">✉️ Enviar cópia para o meu e-mail</button><br>
+    <p style="margin:4px 0 0"><small>A cópia vai direto para o seu e-mail — e uma cópia também para o Doctor Paul, para ele corrigir com você. ☕</small></p>
     <button class="bigbtn alt" id="downloadBtn">⬇️ Baixar arquivo preenchido</button><br>
     <button class="bigbtn amber" id="waBtn">💬 Enviar para o Doctor Paul (WhatsApp)</button>
     <p class="fb ok" id="copyFb"></p>
@@ -361,9 +362,38 @@ document.getElementById("copyBtn").addEventListener("click",function(){
   }
 });
 document.getElementById("mailBtn").addEventListener("click",function(){
-  var subject=encodeURIComponent("Minhas respostas — Good Prosa, Aula 1 (Tobias)");
-  var body=encodeURIComponent(buildText());
-  window.location.href="mailto:tobiasismydogs2@gmail.com?subject="+subject+"&body="+body;
+  var btn=document.getElementById("mailBtn"),fb=document.getElementById("copyFb");
+  var alunoEmail="tobiasismydogs2@gmail.com";
+  btn.disabled=true;btn.textContent="✉️ Enviando…";
+  fb.textContent="Enviando sua cópia para "+alunoEmail+" …";
+  // Envio direto via FormSubmit (gratuito, sem conta): a cópia principal vai
+  // para o e-mail do Doctor Paul e o aluno recebe em cópia (_cc), sem abrir
+  // o aplicativo de e-mail dele. Exige ativação única do endereço do Doctor
+  // Paul no primeiro envio (link enviado para a caixa dele).
+  fetch("https://formsubmit.co/ajax/doctorpaulenglishclasses@gmail.com",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({
+      name:"Tobias (Good Prosa, Aula 1)",
+      email:alunoEmail,
+      _cc:alunoEmail,
+      _subject:"Minhas respostas — Good Prosa, Aula 1 (Tobias)",
+      _template:"basic",
+      _captcha:"false",
+      _honey:"",
+      respostas:buildText()
+    })
+  }).then(function(r){return r.json();}).then(function(data){
+    btn.disabled=false;btn.textContent="✉️ Enviar cópia para o meu e-mail";
+    if(data&&(data.success===true||data.success==="true")){
+      fb.textContent="✓ Cópia enviada para o seu e-mail! Se não aparecer em alguns minutos, olhe também o spam/lixo eletrônico. ☕";
+    }else{
+      fb.textContent="Não consegui enviar agora. Suas respostas continuam salvas neste aparelho — baixe o arquivo preenchido ou mande para o Doctor Paul no WhatsApp. ☕";
+    }
+  }).catch(function(){
+    btn.disabled=false;btn.textContent="✉️ Enviar cópia para o meu e-mail";
+    fb.textContent="Não consegui enviar agora (sem conexão?). Suas respostas continuam salvas neste aparelho — baixe o arquivo preenchido ou mande para o Doctor Paul no WhatsApp. ☕";
+  });
 });
 document.getElementById("downloadBtn").addEventListener("click",function(){
   var blob=new Blob([buildHtmlFile()],{type:"text/html;charset=utf-8"});
