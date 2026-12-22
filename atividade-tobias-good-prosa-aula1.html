@@ -370,9 +370,20 @@ document.getElementById("mailBtn").addEventListener("click",function(){
   // para o e-mail do Doctor Paul e o aluno recebe em cópia (_cc), sem abrir
   // o aplicativo de e-mail dele. Exige ativação única do endereço do Doctor
   // Paul no primeiro envio (link enviado para a caixa dele).
+  // Timeout de 15s: se o serviço de e-mail demorar ou não responder, o botão
+  // volta e a pessoa recebe uma saída, em vez de ficar presa no "Enviando…".
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},15000):null;
+  function finish(msg){
+    if(timer)clearTimeout(timer);
+    btn.disabled=false;btn.textContent="✉️ Enviar cópia para o meu e-mail";
+    fb.textContent=msg;
+  }
+  var failMsg="Não consegui enviar agora. Suas respostas continuam salvas neste aparelho — tente de novo em alguns minutos, baixe o arquivo preenchido ou mande para o Doctor Paul no WhatsApp. ☕";
   fetch("https://formsubmit.co/ajax/doctorpaulenglishclasses@gmail.com",{
     method:"POST",
     headers:{"Content-Type":"application/json","Accept":"application/json"},
+    signal:ctrl?ctrl.signal:undefined,
     body:JSON.stringify({
       name:"Tobias (Good Prosa, Aula 1)",
       email:alunoEmail,
@@ -383,16 +394,22 @@ document.getElementById("mailBtn").addEventListener("click",function(){
       _honey:"",
       respostas:buildText()
     })
-  }).then(function(r){return r.json();}).then(function(data){
-    btn.disabled=false;btn.textContent="✉️ Enviar cópia para o meu e-mail";
+  }).then(function(r){return r.text();}).then(function(txt){
+    var data=null;
+    try{data=JSON.parse(txt);}catch(e){/* resposta inesperada (ex.: HTML) */}
     if(data&&(data.success===true||data.success==="true")){
-      fb.textContent="✓ Cópia enviada para o seu e-mail! Se não aparecer em alguns minutos, olhe também o spam/lixo eletrônico. ☕";
+      finish("✓ Cópia enviada para o seu e-mail! Se não aparecer em alguns minutos, olhe também o spam/lixo eletrônico. ☕");
+    }else if(data&&data.message&&/activ/i.test(data.message)){
+      finish("Quase lá: o envio por e-mail ainda está sendo liberado pelo Doctor Paul. Suas respostas continuam salvas neste aparelho — baixe o arquivo preenchido ou mande para o Doctor Paul no WhatsApp. ☕");
     }else{
-      fb.textContent="Não consegui enviar agora. Suas respostas continuam salvas neste aparelho — baixe o arquivo preenchido ou mande para o Doctor Paul no WhatsApp. ☕";
+      finish(failMsg);
     }
-  }).catch(function(){
-    btn.disabled=false;btn.textContent="✉️ Enviar cópia para o meu e-mail";
-    fb.textContent="Não consegui enviar agora (sem conexão?). Suas respostas continuam salvas neste aparelho — baixe o arquivo preenchido ou mande para o Doctor Paul no WhatsApp. ☕";
+  }).catch(function(err){
+    if(err&&err.name==="AbortError"){
+      finish("O envio demorou demais e eu parei por aqui para você não ficar esperando. Suas respostas continuam salvas neste aparelho — tente de novo em alguns minutos, baixe o arquivo preenchido ou mande para o Doctor Paul no WhatsApp. ☕");
+    }else{
+      finish(failMsg);
+    }
   });
 });
 document.getElementById("downloadBtn").addEventListener("click",function(){
