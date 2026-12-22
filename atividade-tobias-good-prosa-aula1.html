@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aula 1 — Good Prosa • Tobias</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--green:#14532d;--green2:#0e6b3a;--amber:#f59e0b;--amber-soft:#fef3c7;--bg:#fffaf0;--card:#fff;--ink:#1f2937;--soft:#6b7280;--line:#e5e7eb;--brown:#92400e;--shadow:0 10px 30px rgba(0,0,0,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 48px}
+.hero{background:var(--green);color:#fff;border-radius:24px;padding:26px 22px;text-align:center;box-shadow:var(--shadow)}
+h1{margin:6px 0;font-size:32px;line-height:1.2}h2{color:var(--green);margin-top:0}
+.badge{display:inline-block;background:var(--amber-soft);color:var(--brown);font-weight:900;font-size:15px;padding:7px 14px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:18px;box-shadow:var(--shadow)}
+label{font-weight:800;display:block;margin:14px 0 6px}
+input[type=text],input[type=password],select,textarea{width:100%;font:inherit;font-size:19px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.bigbtn{font:inherit;font-weight:900;background:var(--green);color:#fff;border:0;border-radius:999px;padding:15px 26px;cursor:pointer;margin:10px 6px 0 0;display:inline-block;text-decoration:none}
+.bigbtn.alt{background:#fff;color:var(--green);border:2px solid var(--green)}
+.bigbtn.amber{background:var(--amber);color:#451a03}
+.q{border-top:1px solid var(--line);padding:16px 0}.q:first-of-type{border-top:0}
+.fb{font-weight:800;margin-top:8px;min-height:1.4em}.fb.ok{color:#15803d}.fb.no{color:#b91c1c}
+input.right{border-color:#16a34a;background:#dcfce7}input.wrong{border-color:#dc2626;background:#fee2e2}
+#score{font-weight:900;font-size:23px;color:var(--green)}
+#saved{font-weight:800}
+.model{display:none;background:var(--amber-soft);border-radius:14px;padding:14px 16px;margin-top:10px}
+.aviso{background:var(--amber-soft);border:2px solid var(--amber);border-radius:16px;padding:14px 16px;font-weight:700}
+.home{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0a4f2b;border:2px solid var(--green2);border-radius:999px;padding:10px 18px;font-weight:900;font-size:17px;text-decoration:none}
+footer{text-align:center;color:var(--soft);margin-top:26px;font-weight:700}footer a{color:var(--green)}
+.err{color:#b91c1c;font-weight:800}
+small{color:var(--soft)}
+.reading p{font-size:20px}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+</style><!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body>
+<div style="max-width:720px;margin:14px auto 0;padding:0 18px"><a class="home" href="index.html">🏠 Doctor Paul — página principal</a></div>
+<div class="wrap">
+
+<div id="loginCard" class="card">
+  <div style="text-align:center;font-size:52px">☕</div>
+  <h2 style="text-align:center">Área do aluno</h2>
+  <p>Esta atividade é só para você, Tobias. Digite o e-mail e a senha que o Doctor Paul te passou.</p>
+  <label for="user">E-mail</label>
+  <input type="text" id="user" autocomplete="username" autocapitalize="none">
+  <label for="pass">Senha</label>
+  <input type="password" id="pass" autocomplete="current-password">
+  <p class="err" id="loginErr"></p>
+  <button class="bigbtn" id="loginBtn">Entrar</button>
+</div>
+
+<div id="activity" style="display:none">
+  <div class="hero">
+    <div style="font-size:52px">☕</div>
+    <span class="badge">GOOD PROSA • AULA 1</span>
+    <h1>Olá, Tobias!</h1>
+    <p style="font-size:22px;font-weight:800;margin:4px 0">Stories from the Past</p>
+    <p>Faça no seu ritmo, sem pressa e sem medo de errar. Aqui você relê o texto da aula e faz exercícios extras de passado.</p>
+    <p id="saved">💾 Salvamento automático ligado</p>
+    <a class="bigbtn alt" href="area-do-aluno.html">← Minhas atividades</a> <button class="bigbtn alt" id="logoutBtn">Sair</button>
+  </div>
+
+  <div class="card aviso">
+    <p style="margin:0">📌 <strong>Importante:</strong> suas respostas são salvas <strong>neste aparelho</strong> (celular ou computador), não numa nuvem. Se trocar de aparelho, elas não vão junto. No fim da página, guarde sua cópia: copie, envie para o seu e-mail ou baixe o arquivo preenchido. ☕</p>
+  </div>
+
+  <div class="card reading">
+    <h2>📖 Reading — Amyr Klink, A Life Between Sky and Sea</h2>
+    <p>Releia com calma. Os verbos no passado estão em <strong>negrito</strong>.</p>
+    <p>Amyr Klink <strong>was born</strong> in São Paulo on September 25, 1955. His father <strong>was</strong> Lebanese and his mother <strong>was</strong> Swedish. When Amyr <strong>was</strong> two years old, his family <strong>moved</strong> to Paraty, by the sea.</p>
+    <p>He <strong>studied</strong> economics at USP and <strong>became</strong> an economist. But his real life <strong>happened</strong> on the water, in boats he <strong>designed</strong> and <strong>built</strong> himself.</p>
+    <p>In 1984, Amyr <strong>did</strong> something nobody <strong>did</strong> before: he <strong>crossed</strong> the South Atlantic Ocean alone, <strong>rowing</strong>. He <strong>left</strong> Lüderitz, in Namibia, on June 10, and <strong>arrived</strong> in Bahia on September 18 — 100 days later.</p>
+    <p>His boat <strong>was</strong> small and simple. He <strong>rowed</strong> every day, <strong>slept</strong> little, and <strong>wrote</strong> about the trip in his book <em>Cem Dias Entre Céu e Mar</em> (1985).</p>
+    <p>In 1989, he <strong>sailed</strong> on the Paratii in a trip of 642 days, from Antarctica to the Arctic. On the way, he <strong>spent</strong> seven and a half months <strong>trapped</strong> in the ice.</p>
+    <p>Between 1998 and 1999, he <strong>completed</strong> the first solo trip around Antarctica, in only 88 days. He <strong>told</strong> this story in <em>Mar Sem Fim</em>. In total, Amyr <strong>wrote</strong> seven books.</p>
+    <p>Today, in his seventies, Amyr Klink <strong>is</strong> still an active man, full of plans. In October 2026, a film about his rowing trip, <em>100 Dias</em>, <strong>arrived</strong> in cinemas. His life <strong>shows</strong> us: it is never too late to start a new story.</p>
+    <p><strong>Useful words:</strong> <em>row</em> = remar · <em>alone</em> = sozinho · <em>cross</em> = atravessar · <em>build / built</em> = construir / construiu · <em>trapped</em> = preso · <em>ice</em> = gelo · <em>sail</em> = velejar · <em>arrive</em> = chegar</p>
+  </div>
+
+  <div class="card">
+    <h2>✏️ Summary — The Past Simple</h2>
+    <p>Usamos o <strong>past simple</strong> para falar de coisas que já aconteceram e terminaram: histórias de vida, viagens, trabalhos antigos. Marcadores comuns: <em>yesterday, last year, in 2010, two years ago, when I was young</em>.</p>
+    <table>
+      <tr><th>Afirmativa — verbo no passado</th><th>Negativa — didn't + verbo normal</th><th>Pergunta — Did + verbo normal?</th></tr>
+      <tr><td>Amyr crossed the Atlantic alone.</td><td>Amyr didn't cross the Atlantic alone.</td><td>Did Amyr cross the Atlantic alone?</td></tr>
+      <tr><td>She lived in Paris.</td><td>She didn't live in Paris.</td><td>Where did she live?</td></tr>
+      <tr><td>They went to Japan.</td><td>They didn't go to Japan.</td><td>Where did they go?</td></tr>
+    </table>
+    <p><strong>O truque do <em>did</em>:</strong> quando o <em>did / didn't</em> entra, o verbo volta ao normal. É <strong><em>didn't cross</em></strong> — nunca <em>didn't crossed</em>. O <em>did</em> já carrega o passado sozinho.</p>
+    <table>
+      <tr><th>Regulares: verbo + -ed</th><th>Irregulares: mudam de forma</th><th>Verbo be no passado</th></tr>
+      <tr><td>cross → crossed</td><td>go → went · write → wrote</td><td>I / he / she <strong>was</strong></td></tr>
+      <tr><td>row → rowed</td><td>spend → spent · leave → left</td><td>you / we / they <strong>were</strong></td></tr>
+      <tr><td>move → moved</td><td>build → built · sleep → slept</td><td>Where were you born?</td></tr>
+    </table>
+  </div>
+
+  <div class="card"><h2>Practice 1 — Traduza para o inglês</h2>
+    <p>Frases do dia a dia, no passado: afirmações, negações e perguntas. Escreva do seu jeito — a correção aceita variações.</p>
+    <div id="p1"></div>
+  </div>
+
+  <div class="card"><h2>Practice 2 — Negar e perguntar</h2>
+    <p>Frases da história do Amyr. Transforme cada uma: primeiro negue, depois faça uma pergunta. Use <em>what, where, when, why</em> ou <em>how</em> quando der.</p>
+    <div id="p2"></div>
+  </div>
+
+  <div class="card"><h2>Practice 3 — Complete com o passado</h2>
+    <p>Use o verbo entre parênteses no passado simples.</p>
+    <div id="p3"></div>
+  </div>
+
+  <div class="card"><h2>💬 Your Turn — a sua história</h2>
+    <p>Complete com a sua vida de verdade, em frases curtas. Sem pressa — a gente conversa sobre elas na aula. ☕</p>
+    <div id="talk"></div>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <p id="score">Pontos: 0 de 190</p>
+    <p>Quando terminar, guarde sua cópia preenchida:</p>
+    <button class="bigbtn" id="copyBtn">📋 Copiar minhas respostas</button><br>
+    <button class="bigbtn alt" id="mailBtn">✉️ Enviar cópia para o meu e-mail</button><br>
+    <button class="bigbtn alt" id="downloadBtn">⬇️ Baixar arquivo preenchido</button><br>
+    <button class="bigbtn amber" id="waBtn">💬 Enviar para o Doctor Paul (WhatsApp)</button>
+    <p class="fb ok" id="copyFb"></p>
+    <p><a class="bigbtn alt" href="area-do-aluno.html">← Minhas atividades</a></p>
+  </div>
+
+  <footer>
+    <a class="home" href="index.html">🏠 Conhecer o Doctor Paul English Classes</a>
+    <p>Good Prosa — Doctor Paul English Classes, inglês em pequenos grupos 50+ em Atibaia.</p>
+  </footer>
+</div>
+</div>
+
+<script>
+"use strict";
+// Chave simples de acesso (não é segurança forte — só uma porta para o aluno)
+var KEY_HASH = 76664775;
+function hashStr(s){var h=5381;for(var i=0;i<s.length;i++){h=((h*33)+s.charCodeAt(i))>>>0;}return h;}
+var AUTH_KEY="tobias-good-prosa-aula1-auth", ANS_KEY="tobias-good-prosa-aula1-answers";
+function showActivity(){document.getElementById("loginCard").style.display="none";document.getElementById("activity").style.display="block";}
+function tryLogin(){
+  var u=document.getElementById("user").value.trim().toLowerCase();
+  var p=document.getElementById("pass").value;
+  if(hashStr(u+":"+p)===KEY_HASH){try{localStorage.setItem(AUTH_KEY,"1");localStorage.setItem("doctor-paul-aluno-auth","tobias");}catch(e){} showActivity();}
+  else{document.getElementById("loginErr").textContent="E-mail ou senha não conferem. Confira e tente de novo — ou chame o Doctor Paul. ☕";}
+}
+document.getElementById("loginBtn").addEventListener("click",tryLogin);
+document.getElementById("pass").addEventListener("keydown",function(e){if(e.key==="Enter")tryLogin();});
+document.getElementById("logoutBtn").addEventListener("click",function(){try{localStorage.removeItem(AUTH_KEY);localStorage.removeItem("doctor-paul-aluno-auth");}catch(e){} location.reload();});
+try{if(localStorage.getItem(AUTH_KEY)==="1"||localStorage.getItem("doctor-paul-aluno-auth")==="tobias")showActivity();}catch(e){}
+
+var answers={};
+try{answers=JSON.parse(localStorage.getItem(ANS_KEY)||"{}");}catch(e){answers={};}
+function save(){
+  try{localStorage.setItem(ANS_KEY,JSON.stringify(answers));}catch(e){}
+  document.getElementById("saved").textContent="💾 Salvo automaticamente neste aparelho ✓";
+}
+function norm(s){return (s||"").toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim().replace(/[.?!]+$/,"");}
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+var scoreParts={p1:0,p2:0,p3:0};
+function updateScore(){
+  var total=scoreParts.p1+scoreParts.p2+scoreParts.p3;
+  document.getElementById("score").textContent="Pontos: "+total+" de 190";
+  return total;
+}
+
+/* Practice 1 — tradução (5 do handout + 3 extras) */
+var p1items=[
+ ["Eu comprei um celular semana passada.",
+  ["i bought a cell phone last week","i bought a mobile phone last week","i bought a phone last week","i bought a cellphone last week"],
+  "I bought a cell phone last week."],
+ ["Ela não me ligou ontem.",
+  ["she didn't call me yesterday","she did not call me yesterday","she didn't phone me yesterday"],
+  "She didn't call me yesterday."],
+ ["Você viajou no ano passado?",
+  ["did you travel last year","did you go on a trip last year","did you travel in the last year"],
+  "Did you travel last year?"],
+ ["Nós não fomos à praia no domingo.",
+  ["we didn't go to the beach on sunday","we did not go to the beach on sunday"],
+  "We didn't go to the beach on Sunday."],
+ ["Onde você morou quando era jovem?",
+  ["where did you live when you were young","where did you live when you were younger"],
+  "Where did you live when you were young?"],
+ ["Eu acordei cedo hoje de manhã.",
+  ["i woke up early this morning","i got up early this morning"],
+  "I woke up early this morning."],
+ ["Ele não trabalhou na sexta-feira.",
+  ["he didn't work on friday","he did not work on friday"],
+  "He didn't work on Friday."],
+ ["O que você fez no fim de semana?",
+  ["what did you do on the weekend","what did you do at the weekend","what did you do last weekend"],
+  "What did you do on the weekend?"]
+];
+var p1=document.getElementById("p1");
+p1items.forEach(function(item,i){
+  var div=document.createElement("div");div.className="q";
+  div.innerHTML="<p><strong>"+(i+1)+".</strong> "+item[0]+'</p><input type="text" id="p1-'+i+'" placeholder="Write in English…" autocapitalize="sentences"><p class="fb" id="p1fb-'+i+'"></p>';
+  p1.appendChild(div);
+  var inp=div.querySelector("input");
+  if(answers["p1-"+i])inp.value=answers["p1-"+i];
+  function check(showFb){
+    answers["p1-"+i]=inp.value;save();
+    var ok=item[1].indexOf(norm(inp.value))>=0;
+    var fb=document.getElementById("p1fb-"+i);
+    if(!norm(inp.value)){inp.className="";fb.textContent="";}
+    else if(ok){inp.className="right";fb.className="fb ok";fb.textContent="✓ Correct! +10 pontos";}
+    else{inp.className="wrong";fb.className="fb no";fb.textContent=showFb?("Quase! Uma forma certa: "+item[2]):"";}
+    scoreParts.p1=p1items.reduce(function(acc,it,j){return acc+(it[1].indexOf(norm(answers["p1-"+j]||""))>=0?10:0);},0);
+    updateScore();
+  }
+  inp.addEventListener("input",function(){check(false);});
+  inp.addEventListener("change",function(){check(true);});
+  inp.addEventListener("blur",function(){check(true);});
+  check(true);
+});
+
+/* Practice 2 — negar e perguntar */
+var p2items=[
+ ["Amyr crossed the Atlantic alone.",
+  ["amyr didn't cross the atlantic alone","amyr did not cross the atlantic alone","he didn't cross the atlantic alone"],
+  "Amyr didn't cross the Atlantic alone.",
+  ["did amyr cross the atlantic alone","when did amyr cross the atlantic","how did amyr cross the atlantic","where did amyr cross the atlantic"],
+  "Did Amyr cross the Atlantic alone? / When did Amyr cross the Atlantic?"],
+ ["He built his own boat.",
+  ["he didn't build his own boat","he did not build his own boat","amyr didn't build his own boat"],
+  "He didn't build his own boat.",
+  ["did he build his own boat","what did he build","did amyr build his own boat"],
+  "Did he build his own boat? / What did he build?"],
+ ["Amyr wrote seven books.",
+  ["amyr didn't write seven books","amyr did not write seven books","he didn't write seven books"],
+  "Amyr didn't write seven books.",
+  ["did amyr write seven books","how many books did amyr write","what did amyr write"],
+  "Did Amyr write seven books? / How many books did Amyr write?"]
+];
+var p2=document.getElementById("p2");
+p2items.forEach(function(item,i){
+  var div=document.createElement("div");div.className="q";
+  div.innerHTML="<p><strong>"+(i+1)+".</strong> <em>"+item[0]+'</em></p>'
+    +'<label>Negue (didn\'t…):</label><input type="text" id="p2n-'+i+'" placeholder="Write the negative…" autocapitalize="sentences"><p class="fb" id="p2n-fb-'+i+'"></p>'
+    +'<label>Pergunte (Did…? / Where…?):</label><input type="text" id="p2q-'+i+'" placeholder="Write the question…" autocapitalize="sentences"><p class="fb" id="p2q-fb-'+i+'"></p>';
+  p2.appendChild(div);
+  [["p2n-",item[1],item[2]],["p2q-",item[3],item[4]]].forEach(function(part){
+    var inp=div.querySelector("#"+part[0]+i);
+    if(answers[part[0]+i])inp.value=answers[part[0]+i];
+    function check(showFb){
+      answers[part[0]+i]=inp.value;save();
+      var ok=part[1].indexOf(norm(inp.value))>=0;
+      var fb=document.getElementById(part[0]+"fb-"+i);
+      if(!norm(inp.value)){inp.className="";fb.textContent="";}
+      else if(ok){inp.className="right";fb.className="fb ok";fb.textContent="✓ Correct! +10 pontos";}
+      else{inp.className="wrong";fb.className="fb no";fb.textContent=showFb?("Quase! Uma forma certa: "+part[2]):"";}
+      scoreParts.p2=p2items.reduce(function(acc,it,j){
+        return acc+(it[1].indexOf(norm(answers["p2n-"+j]||""))>=0?10:0)+(it[3].indexOf(norm(answers["p2q-"+j]||""))>=0?10:0);
+      },0);
+      updateScore();
+    }
+    inp.addEventListener("input",function(){check(false);});
+    inp.addEventListener("change",function(){check(true);});
+    inp.addEventListener("blur",function(){check(true);});
+    check(true);
+  });
+});
+
+/* Practice 3 — completar */
+var p3items=[
+ ["Amyr __________ (be) born in São Paulo in 1955.",["was"],"was"],
+ ["His family __________ (move) to Paraty when he was two.",["moved"],"moved"],
+ ["In 1984, he __________ (row) across the Atlantic alone.",["rowed"],"rowed"],
+ ["He __________ (spend) seven and a half months in the ice.",["spent"],"spent"],
+ ["Did Amyr __________ (travel) alone or with friends?",["travel"],"travel — depois do did, o verbo volta ao normal!"]
+];
+var p3=document.getElementById("p3");
+p3items.forEach(function(item,i){
+  var div=document.createElement("div");div.className="q";
+  div.innerHTML="<p><strong>"+(i+1)+".</strong> "+item[0]+'</p><input type="text" id="p3-'+i+'" placeholder="Write the verb…" autocapitalize="none"><p class="fb" id="p3fb-'+i+'"></p>';
+  p3.appendChild(div);
+  var inp=div.querySelector("input");
+  if(answers["p3-"+i])inp.value=answers["p3-"+i];
+  function check(showFb){
+    answers["p3-"+i]=inp.value;save();
+    var ok=item[1].indexOf(norm(inp.value))>=0;
+    var fb=document.getElementById("p3fb-"+i);
+    if(!norm(inp.value)){inp.className="";fb.textContent="";}
+    else if(ok){inp.className="right";fb.className="fb ok";fb.textContent="✓ Correct! +10 pontos";}
+    else{inp.className="wrong";fb.className="fb no";fb.textContent=showFb?("Quase! Resposta: "+item[2]):"";}
+    scoreParts.p3=p3items.reduce(function(acc,it,j){return acc+(it[1].indexOf(norm(answers["p3-"+j]||""))>=0?10:0);},0);
+    updateScore();
+  }
+  inp.addEventListener("input",function(){check(false);});
+  inp.addEventListener("change",function(){check(true);});
+  inp.addEventListener("blur",function(){check(true);});
+  check(true);
+});
+
+/* Your Turn — a sua história */
+var talkItems=[
+ ["I was born in…","I was born in Atibaia. / I was born in São Paulo in 1960."],
+ ["When I was young, I…","When I was young, I lived in… / I worked as a…"],
+ ["One day, I…","One day, I traveled to… / I met…"],
+ ["Last year, I…","Last year, I visited… / I started…"],
+ ["Yesterday, I…","Yesterday, I walked in the park. / I cooked lunch for my family."]
+];
+var talk=document.getElementById("talk");
+talkItems.forEach(function(item,i){
+  var div=document.createElement("div");div.className="q";
+  div.innerHTML="<p><strong>"+(i+1)+". "+item[0]+"</strong><br><small>Exemplo: <em>"+item[1]+'</em></small></p><textarea id="talk-'+i+'" placeholder="Write your sentence…"></textarea>';
+  talk.appendChild(div);
+  var ta=div.querySelector("textarea");
+  if(answers["talk-"+i])ta.value=answers["talk-"+i];
+  ta.addEventListener("input",function(){answers["talk-"+i]=ta.value;save();});
+});
+
+updateScore();
+
+function buildText(){
+  var lines=[];
+  lines.push("Doctor Paul English Classes — Good Prosa, Aula 1 (Tobias)");
+  lines.push("Stories from the Past — Amyr Klink");
+  lines.push("Pontos (práticas corrigíveis): "+updateScore()+" de 190");
+  lines.push("");
+  lines.push("PRACTICE 1 — Traduza para o inglês");
+  p1items.forEach(function(it,i){lines.push((i+1)+". "+it[0]+" → "+(answers["p1-"+i]||"(sem resposta)"));});
+  lines.push("");
+  lines.push("PRACTICE 2 — Negar e perguntar");
+  p2items.forEach(function(it,i){
+    lines.push((i+1)+". "+it[0]);
+    lines.push("   Negativa: "+(answers["p2n-"+i]||"(sem resposta)"));
+    lines.push("   Pergunta: "+(answers["p2q-"+i]||"(sem resposta)"));
+  });
+  lines.push("");
+  lines.push("PRACTICE 3 — Complete com o passado");
+  p3items.forEach(function(it,i){lines.push((i+1)+". "+it[0]+" → "+(answers["p3-"+i]||"(sem resposta)"));});
+  lines.push("");
+  lines.push("YOUR TURN — a minha história");
+  talkItems.forEach(function(it,i){lines.push(it[0]+" "+(answers["talk-"+i]||"(sem resposta)"));});
+  return lines.join("\n");
+}
+function buildHtmlFile(){
+  var rows="";
+  function section(title,items){rows+="<h2>"+esc(title)+"</h2>";items.forEach(function(t){rows+="<p>"+esc(t)+"</p>";});}
+  section("Practice 1 — Traduza para o inglês",p1items.map(function(it,i){return (i+1)+". "+it[0]+" → "+(answers["p1-"+i]||"(sem resposta)");}));
+  section("Practice 2 — Negar e perguntar",p2items.map(function(it,i){return (i+1)+". "+it[0]+" | Negativa: "+(answers["p2n-"+i]||"(sem resposta)")+" | Pergunta: "+(answers["p2q-"+i]||"(sem resposta)");}));
+  section("Practice 3 — Complete com o passado",p3items.map(function(it,i){return (i+1)+". "+it[0]+" → "+(answers["p3-"+i]||"(sem resposta)");}));
+  section("Your Turn — a minha história",talkItems.map(function(it,i){return it[0]+" "+(answers["talk-"+i]||"(sem resposta)");}));
+  return "<!DOCTYPE html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+    +"<title>Good Prosa — Aula 1 preenchida (Tobias)</title>"
+    +"<style>body{font-family:system-ui,sans-serif;font-size:19px;line-height:1.55;max-width:760px;margin:0 auto;padding:24px 16px;color:#1f2937}h1{color:#14532d}h2{color:#14532d;margin-top:28px}</style></head><body>"
+    +"<h1>☕ Good Prosa — Aula 1 (Tobias)</h1><p><strong>Stories from the Past — Amyr Klink</strong><br>Pontos (práticas corrigíveis): "+updateScore()+" de 190</p>"
+    +rows+"<p><small>Doctor Paul English Classes — inglês em pequenos grupos 50+ em Atibaia.</small></p></body></html>";
+}
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var text=buildText();
+  function done(){document.getElementById("copyFb").textContent="✓ Respostas copiadas! Agora é só colar onde quiser.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){document.getElementById("copyFb").textContent="Não consegui copiar automaticamente — me chama que a gente resolve. ☕";}
+    document.body.removeChild(ta);
+  }
+});
+document.getElementById("mailBtn").addEventListener("click",function(){
+  var subject=encodeURIComponent("Minhas respostas — Good Prosa, Aula 1 (Tobias)");
+  var body=encodeURIComponent(buildText());
+  window.location.href="mailto:tobiasismydogs2@gmail.com?subject="+subject+"&body="+body;
+});
+document.getElementById("downloadBtn").addEventListener("click",function(){
+  var blob=new Blob([buildHtmlFile()],{type:"text/html;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="good-prosa-aula1-tobias-preenchida.html";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  document.getElementById("copyFb").textContent="✓ Arquivo baixado! Guarde no seu e-mail ou na sua pasta. ☕";
+});
+document.getElementById("waBtn").addEventListener("click",function(){
+  var text=encodeURIComponent("Olá, Doctor Paul! Terminei a Aula 1 do Good Prosa. Aqui estão minhas respostas:\n\n"+buildText());
+  window.open("https://wa.me/5511959156765?text="+text,"_blank");
+});
+</script>
+</body></html>
